@@ -1,4 +1,4 @@
-Package: dapR
+ackage: dapR
 Title: Differential abundance of peptides and proteins
 Version: 0.0.0.9000
 Authors@R: c(person("James", "Eapen", , "james.eapen@vai.org", role = c("aut", "cre")),
@@ -7,6 +7,18 @@ Authors@R: c(person("James", "Eapen", , "james.eapen@vai.org", role = c("aut", "
 Description: An analysis pipeline to get differential abundance of peptides or proteins
              from proteomics data with limpa. Provides functions for QC and blank
              filtering. Model fitting is done with limpa and results may be plotted as volcano plots.
+Depends:
+  R (>= 4.6)
+Imports:
+  collapse,
+  data.table,
+  ggplot2,
+  limpa,
+  rlang,
+  stringi,
+Suggests:
+  knitr,
+  testthat
 License: GPL (>= 3)
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
