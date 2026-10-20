@@ -1,2 +1,4 @@
 ^LICENSE\.md$
-_*
+^_.*
+air.toml
+flake.*
