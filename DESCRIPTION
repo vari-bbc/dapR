@@ -1,4 +1,4 @@
-ackage: dapR
+Package: dapR
 Title: Differential abundance of peptides and proteins
 Version: 0.0.0.9000
 Authors@R: c(person("James", "Eapen", , "james.eapen@vai.org", role = c("aut", "cre")),
@@ -22,4 +22,4 @@ Suggests:
 License: GPL (>= 3)
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
-RoxygenNote: 7.0.0
+Config/roxygen2/version: 8.1.1
