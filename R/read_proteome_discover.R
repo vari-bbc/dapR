@@ -20,6 +20,7 @@
 #' @export
 #' @concept import
 read_proteome_discover <- function(filename, is_batched, re_batch, re_condition) {
+  Sample <- EG.TotalQuantity <- NULL
   raw <- setDT(readxl::read_excel(filename)) |>
     setnames(
       c("Annotated Sequence", "Protein Accessions", "q-Value"),
