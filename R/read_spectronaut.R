@@ -25,7 +25,8 @@ read_spectronaut <- function(filename, is_batched, re_batch, re_condition) {
     setnames(
       c("EG.TotalQuantity (Settings)"),
       c("EG.TotalQuantity")
-    )
+    ) |>
+    fsubset(!is.na(`EG.TotalQuantity`))
   raw <- fmutate(
     raw,
     "Sample" = R.FileName,
