@@ -20,7 +20,7 @@
 #' @concept import
 #' @export
 read_spectronaut <- function(filename, is_batched, re_batch, re_condition) {
-  Sample <- NULL
+  Sample <- EG.TotalQuantity <- NULL
   raw <- fread(filename, showProgress = TRUE) |>
     setnames(
       c("EG.TotalQuantity (Settings)"),
@@ -35,7 +35,8 @@ read_spectronaut <- function(filename, is_batched, re_batch, re_condition) {
       is_batched,
       stringi::stri_extract_first_regex(Sample, re_batch),
       NA
-    )
+    ),
+    "EG.TotalQuantity" <- log2(EG.TotalQuantity)
   )
   select_cols <- c(
     "R.FileName",
