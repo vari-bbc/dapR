@@ -29,7 +29,7 @@ read_proteome_discover <- function(filename, is_batched, re_batch, re_condition)
     fmutate(
       "EG.IsImputed" = FALSE,
       "Sample" = R.FileName,
-      "Batch" = stringi::stri_extract_all_regex(Sample, re_batch),
+      "Batch" = stringi::stri_extract_first_regex(Sample, re_batch),
       "Group" = stringi::stri_extract_first_regex(Sample, re_condition) |>
         stringi::stri_replace_all_regex("[^A-Za-z0-9]+", "_")
     )
