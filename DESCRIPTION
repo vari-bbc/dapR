@@ -10,6 +10,7 @@ Description: An analysis pipeline to get differential abundance of peptides or p
 Depends:
   R (>= 4.6)
 Imports:
+  cli,
   collapse,
   data.table,
   ggplot2,
