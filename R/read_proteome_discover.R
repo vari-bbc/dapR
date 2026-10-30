@@ -5,7 +5,7 @@
 #' @param re_batch,re_condition Regex to extract the Batch and Condition labels
 #'
 #' @importFrom data.table setcolorder setDT setnames
-#' @importFrom collapse fmutate
+#' @importFrom collapse fmutate fselect
 #'
 #' @returns tidy `data.table` with
 #' - "R.FileName",
@@ -36,17 +36,19 @@ read_proteome_discover <- function(filename, is_batched, re_batch, re_condition)
       "EG.TotalQuantity" = log2(EG.TotalQuantity)
     )
 
-  select_cols <- c(
-    "Sample",
-    "Group",
-    "Batch",
-    "EG.PrecursorId",
-    "PG.ProteinAccessions",
-    "EG.IsImputed",
-    "EG.Qvalue",
-    "EG.TotalQuantity"
+  fselect(
+    tidy,
+    c(
+      "Sample",
+      "Group",
+      "Batch",
+      "EG.PrecursorId",
+      "PG.ProteinAccessions",
+      "EG.IsImputed",
+      "EG.Qvalue",
+      "EG.TotalQuantity"
+    )
   )
-  setcolorder(tidy, select_cols)
 }
 
 #' Pivot Proteome Discover data to long form

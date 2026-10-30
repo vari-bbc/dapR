@@ -5,7 +5,7 @@
 #' @param re_batch,re_condition Regex to extract the Batch and Condition labels
 #'
 #' @importFrom data.table fread setcolorder
-#' @importFrom collapse get_vars
+#' @importFrom collapse fmutate fselect
 #'
 #' @returns tidy `data.table` with
 #' - "R.FileName": filename of the raw data used to uniquely identify a sample,
@@ -36,20 +36,21 @@ read_spectronaut <- function(filename, is_batched, re_batch, re_condition) {
       stringi::stri_extract_first_regex(Sample, re_batch),
       NA
     ),
-    "EG.TotalQuantity" <- log2(EG.TotalQuantity)
+    "EG.TotalQuantity" = log2(EG.TotalQuantity)
   )
-  select_cols <- c(
-    "Sample",
-    "Group",
-    "Batch",
-    "EG.PrecursorId",
-    "PG.ProteinAccessions",
-    "PG.Genes",
-    "EG.IsImputed",
-    "EG.Qvalue",
-    "EG.TotalQuantity"
+
+  fselect(
+    raw,
+    c(
+      "Sample",
+      "Group",
+      "Batch",
+      "EG.PrecursorId",
+      "PG.ProteinAccessions",
+      "PG.Genes",
+      "EG.IsImputed",
+      "EG.Qvalue",
+      "EG.TotalQuantity"
+    )
   )
-  tidy <- get_vars(raw, select_cols)
-  setcolorder(tidy, select_cols)
-  tidy
 }
