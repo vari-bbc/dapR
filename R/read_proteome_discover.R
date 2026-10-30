@@ -37,7 +37,6 @@ read_proteome_discover <- function(filename, is_batched, re_batch, re_condition)
     )
 
   select_cols <- c(
-    "R.FileName",
     "Sample",
     "Group",
     "Batch",

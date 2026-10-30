@@ -39,7 +39,6 @@ read_spectronaut <- function(filename, is_batched, re_batch, re_condition) {
     "EG.TotalQuantity" <- log2(EG.TotalQuantity)
   )
   select_cols <- c(
-    "R.FileName",
     "Sample",
     "Group",
     "Batch",

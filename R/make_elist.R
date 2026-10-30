@@ -12,7 +12,7 @@
 make_elist <- function(input_data) {
   mat_long <- get_vars(
     input_data,
-    c("R.FileName", "EG.PrecursorId", "EG.TotalQuantity")
+    c("Sample", "EG.PrecursorId", "EG.TotalQuantity")
   ) |>
     funique()
   settransform(mat_long, "EG.TotalQuantity" = log2(`EG.TotalQuantity`))
@@ -21,7 +21,7 @@ make_elist <- function(input_data) {
     mat_long,
     how = "wider",
     ids = "EG.PrecursorId",
-    names = "R.FileName"
+    names = "Sample"
   ) |>
     as.matrix(rownames = "EG.PrecursorId")
 
@@ -33,8 +33,8 @@ make_elist <- function(input_data) {
   setDF(genes, rownames = as.character(genes$EG.PrecursorId))
   genes[["EG.PrecursorId"]] <- NULL
 
-  targets <- get_vars(input_data, c("R.FileName", "Group")) |> funique()
-  setDF(targets, rownames = as.character(targets$R.FileName))
-  targets[["R.FileName"]] <- NULL
+  targets <- get_vars(input_data, c("Sample", "Group")) |> funique()
+  setDF(targets, rownames = as.character(targets$Sample))
+  targets[["Sample"]] <- NULL
   new("EList", list(E = mat, genes = genes, targets = targets))
 }
