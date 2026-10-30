@@ -26,13 +26,17 @@ read_proteome_discover <- function(filename, is_batched, re_batch, re_condition)
       c("Annotated Sequence", "Protein Accessions", "q-Value"),
       c("EG.PrecursorId", "PG.ProteinAccessions", "EG.Qvalue")
     )
+
   tidy <- .pivot_pd_longer(raw) |>
     fmutate(
       "EG.IsImputed" = FALSE,
       "Sample" = R.FileName,
       "Batch" = stringi::stri_extract_first_regex(Sample, re_batch),
-      "Group" = stringi::stri_extract_first_regex(Sample, re_condition) |>
-        stringi::stri_replace_all_regex("[^A-Za-z0-9]+", "_"),
+      "Group" = stringi::stri_replace_all_regex(
+        stringi::stri_extract_first_regex(Sample, re_condition),
+        "[^A-Za-z1-9]+",
+        "_"
+      ),
       "EG.TotalQuantity" = log2(EG.TotalQuantity)
     )
 
