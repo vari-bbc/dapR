@@ -35,7 +35,7 @@ read_data <- function(
     "pd" = read_proteome_discover,
     "proteome discover" = read_proteome_discover
   )
-  input_data <- reader_fun(
+  reader_fun(
     filename = filename,
     is_batched = is_batched,
     re_batch = re_batch,
