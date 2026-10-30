@@ -108,7 +108,6 @@ get_blank_drop_table <- function(input_data, re_blank, fc_threshold = 5) {
 #'
 #' @export
 drop_blank_filtered <- function(input_data, drop_table, blanks) {
-  Sample <- value <- NULL
-  copy(input_data)[drop_table, on = c("Sample", "EG.PrecursorId", "Batch"), value := NA] |>
-    fsubset(Sample %notin% blanks)
+  EG.TotalQuantity <- NULL
+  copy(input_data)[drop_table, on = c("Sample", "EG.PrecursorId", "Batch"), EG.TotalQuantity := NA]
 }
