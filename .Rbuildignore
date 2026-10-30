@@ -1,4 +1,5 @@
 ^LICENSE\.md$
 ^_.*
 air.toml
+jarl.toml
 flake.*
