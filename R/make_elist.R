@@ -15,7 +15,6 @@ make_elist <- function(input_data) {
     c("Sample", "EG.PrecursorId", "EG.TotalQuantity")
   ) |>
     funique()
-  settransform(mat_long, "EG.TotalQuantity" = log2(`EG.TotalQuantity`))
 
   mat <- pivot(
     mat_long,
