@@ -20,7 +20,7 @@
 #' @concept qc
 #' @export
 filter_blanks <- function(input_data, re_blank, fc_threshold = 5) {
-  drop_table <- blanks <- NULL
+  drop_table <- blanks <- n_samples <- n_peptides <- n_batches <- NULL
 
   # get list with values to drop and the blanks
   .c(drop_table, blanks) %=% get_blank_drop_table(input_data, re_blank, fc_threshold)
@@ -83,7 +83,7 @@ get_blank_drop_table <- function(input_data, re_blank, fc_threshold = 5) {
 #' @concept qc
 #' @keywords internal
 .get_batch_drop_table <- function(batch_data, blanks, fc_threshold) {
-  Sample <- EG.TotalQuantity <- NULL
+  Sample <- EG.TotalQuantity <- EG.PrecursorId <- max_blank <- NULL
   non_na_blanks <- fsubset(batch_data, Sample %in% blanks & !is.na(EG.TotalQuantity)) |>
     fgroup_by(EG.PrecursorId) |>
     fsummarize(max_blank = max(EG.TotalQuantity))
@@ -106,7 +106,7 @@ get_blank_drop_table <- function(input_data, re_blank, fc_threshold = 5) {
 #' blank samples removed
 #'
 #' @importFrom collapse fsubset
-#' @importFrom data.table copy
+#' @importFrom data.table copy :=
 #'
 #' @export
 drop_blank_filtered <- function(input_data, drop_table, blanks) {

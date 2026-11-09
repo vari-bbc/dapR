@@ -8,6 +8,8 @@
 #'
 #' @return A vector of colors named by the experimental group
 #'
+#' @importFrom stats setNames
+#'
 #' @export
 #' @keywords internal
 get_annotation_colors <- function(

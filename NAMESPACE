@@ -37,6 +37,7 @@ importFrom(collapse,
 importFrom(data.table,
   "%ilike%",
   "%like%",
+  ":=",
   .SD,
   copy,
   fread,
@@ -56,7 +57,6 @@ importFrom(ggplot2,
   labs,
   position_dodge,
   scale_color_manual,
-  scale_fill_discrete,
   scale_fill_manual,
   scale_x_discrete,
   scale_y_continuous,
@@ -64,3 +64,4 @@ importFrom(ggplot2,
 )
 importFrom(methods,new)
 importFrom(rlang,.data)
+importFrom(stats,setNames)

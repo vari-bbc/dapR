@@ -20,7 +20,7 @@
 #' @concept import
 #' @export
 read_spectronaut <- function(filename, is_batched, re_batch, re_condition) {
-  Sample <- EG.TotalQuantity <- NULL
+  Sample <- EG.TotalQuantity <- R.FileName <- R.Condition <- NULL
   raw <- fread(filename, showProgress = TRUE) |>
     setnames(
       c("EG.TotalQuantity (Settings)"),
