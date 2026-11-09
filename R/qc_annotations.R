@@ -1,0 +1,140 @@
+#' Count uniquely annotated proteins and peptides
+#'
+#' @param input_data Input dataset
+#'
+#' @return `list` of `data.tables`:
+#' - `n_peptides_by_unique`: peptide and protein counts by Sample, Group and
+#' uniqueness, specified by the `is_unique` column
+#' - `n_peptides_by_group`: peptide counts by Sample and Group
+#' - `n_proteins_by_group`: protein counts by Sample and Group
+#'
+#' @importFrom collapse fgroup_by fnunique fsubset fsum fsummarise
+#'
+#' @export
+count_annotations <- function(input_data) {
+  PG.ProteinAccessions <- EG.PrecursorId <- n_peptides <- n_proteins <- NULL
+
+  unique_or_not <- fsubset(input_data, !is.na(PG.ProteinAccessions)) |>
+    fmutate(is_unique = !grepl(";", PG.ProteinAccessions, fixed = TRUE))
+
+  # get unique counts at each level with full dataset
+  n_peptides_by_unique <- fgroup_by(unique_or_not, c("Sample", "Group", "is_unique")) |>
+    fsummarise(
+      n_peptides = fnunique(EG.PrecursorId),
+      n_proteins = fnunique(PG.ProteinAccessions)
+    )
+
+  # then aggregate the smaller summary within Sample and Group
+  by_group <- fgroup_by(n_peptides_by_unique, c("Sample", "Group"))
+  list(
+    n_peptides_by_unique = n_peptides_by_unique,
+    n_peptides_by_group = fsummarise(by_group, n_peptides = fsum(n_peptides)),
+    n_proteins_by_group = fsummarise(by_group, n_proteins = fsum(n_proteins))
+  )
+}
+
+
+#' Get counts table of all proteins and unique and non-unique peptides
+#'
+#' @param counts Annotation count tables from `count_annotations()`
+#'
+#' @return a `data.table` with proteins and unique and non-unique peptides
+#'
+#' @importFrom collapse pivot join
+#' @importFrom data.table setnames
+#'
+#' @export
+get_annotation_table <- function(counts) {
+  peptides_by_unique <- pivot(
+    counts$n_peptides_by_unique,
+    how = "wider",
+    ids = c("Sample", "Group"),
+    names = "is_unique",
+    values = "n_peptides"
+  )
+  setnames(peptides_by_unique, c("FALSE", "TRUE"), c("Non-unique peptides", "Unique peptides"))
+  res <- join(peptides_by_unique, counts$n_proteins_by_group, on = c("Sample", "Group"), verbose = FALSE)
+}
+
+#' Plot uniquely annotated features
+#'
+#' @param counts Counts from `count_annotations()`
+#' @param kind Whether to plot `"peptides"` or `"proteins"`
+#' @param plot_by Whether to plot Sample annotations at the `"Group"` level or
+#' based on whether the annotation `"is_unique"` at the Sample level
+#' @param label_counts Whether to add the counts as labels above the bars
+#' @param re_sample A regular expression applied to the sample column to format
+#' the x axis in the plot
+#'
+#' @return `ggplot` bar plot of protein and peptide counts colored by uniqueness
+#'
+#' @importFrom ggplot2 ggplot aes coord_flip element_blank geom_bar geom_label geom_text labs position_dodge scale_color_manual scale_fill_manual scale_x_discrete scale_y_continuous theme
+#' @importFrom rlang .data
+#' @inheritParams get_annotation_colors re_blank pal blank_color
+#'
+#' @export
+plot_annotations <- function(
+  counts,
+  kind = c("peptide", "protein"),
+  plot_by = c("Group", "is_unique"),
+  label_counts = FALSE,
+  re_sample = NULL,
+  re_blank = "PB|Process_Blank|Process Blank",
+  pal = pals::tol(),
+  blank_color = "#666666"
+) {
+  kind <- match.arg(kind)
+  plot_by <- match.arg(plot_by)
+  kind_col <- paste0("n_", kind, "s")
+  legend_title <- switch(plot_by, Group = "Group", is_unique = "")
+
+  # set up color labels for unique vs non unique
+  if (plot_by == "is_unique") {
+    counts$is_unique <- ifelse(
+      counts$is_unique,
+      paste("Unique", kind, "annotation"),
+      paste("Non-unique", kind, "annotation")
+    )
+  }
+
+  # get colors, with specific blank color only when blanks are present
+  # shouldn't be when plotting by uniqueness
+  colors <- get_annotation_colors(
+    counts,
+    column = plot_by,
+    pal = pal,
+    blank_color = blank_color,
+    re_blank = re_blank
+  )
+
+  p <- ggplot(counts, aes(x = .data$Sample, y = .data[[kind_col]], fill = .data[[plot_by]])) +
+    geom_bar(stat = "identity", position = "dodge") +
+    labs(
+      y = NULL,
+      title = paste0("Number of ", stringi::stri_trans_totitle(kind), "s detected per Sample"),
+      fill = legend_title
+    ) +
+    scale_fill_manual(values = colors) +
+    scale_y_continuous(expand = c(0, 0)) +
+    theme(legend.position = "bottom") +
+    coord_flip()
+
+  if (!is.null(re_sample)) {
+    p <- p + scale_x_discrete(labels = \(x) stringi::stri_extract_first_regex(x, re_sample))
+  }
+
+  if (label_counts) {
+    p <- p +
+      geom_text(
+        aes(label = .data[[kind_col]], hjust = -0.15, color = .data[[plot_by]]),
+        fontface = 2,
+        position = position_dodge(0.5)
+      )
+  }
+
+  if (label_counts) {
+    p <- p + scale_color_manual(values = colors)
+  }
+
+  p
+}
