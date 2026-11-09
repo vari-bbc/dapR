@@ -58,6 +58,8 @@ get_blank_drop_table <- function(input_data, re_blank, fc_threshold = 5) {
 
   cli::cli_progress_step("Identifying blank samples")
   blanks <- funique(fsubset(input_data, Sample %ilike% re_blank)[["Sample"]])
+  cli::cli_progress_cleanup()
+
   if (length(blanks) == 0) {
     cli::cli_abort("No blanks were found in this dataset using the pattern: {.str {re_blank}}")
   }
