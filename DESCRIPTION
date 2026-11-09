@@ -13,6 +13,7 @@ Imports:
   cli,
   collapse,
   data.table,
+  ggforce,
   ggplot2,
   limpa,
   limma,

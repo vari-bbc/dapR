@@ -3,7 +3,9 @@
 export(drop_blank_filtered)
 export(filter_blanks)
 export(get_blank_drop_table)
+export(get_median_by_condition)
 export(make_elist)
+export(plot_median_by_condition)
 export(read_data)
 export(read_proteome_discover)
 export(read_spectronaut)
@@ -13,13 +15,16 @@ importFrom(collapse,
   .c,
   dapply,
   fgroup_by,
+  fmedian,
   fmutate,
   fnunique,
   fselect,
   fsubset,
+  fsummarise,
   fsummarize,
   funique,
   get_vars,
+  group_by_vars,
   join,
   pivot,
   settransform
@@ -35,4 +40,14 @@ importFrom(data.table,
   setcolorder,
   setnames
 )
+importFrom(ggplot2,
+  aes,
+  labs,
+  position_dodge,
+  scale_fill_discrete,
+  scale_color_manual,
+  scale_x_discrete,
+  theme
+)
 importFrom(methods,new)
+importFrom(rlang,.data)
