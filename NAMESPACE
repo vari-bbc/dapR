@@ -7,9 +7,11 @@ export(get_annotation_colors)
 export(get_annotation_table)
 export(get_blank_drop_table)
 export(get_median_by_condition)
+export(get_pca)
 export(make_elist)
 export(plot_annotations)
 export(plot_median_by_condition)
+export(plot_pca)
 export(read_data)
 export(read_proteome_discover)
 export(read_spectronaut)
@@ -32,6 +34,7 @@ importFrom(collapse,
   group_by_vars,
   join,
   pivot,
+  replace_na,
   settransform
 )
 importFrom(data.table,
@@ -39,6 +42,7 @@ importFrom(data.table,
   "%like%",
   ":=",
   .SD,
+  as.data.table,
   copy,
   fread,
   setDF,
@@ -52,6 +56,8 @@ importFrom(ggplot2,
   element_blank,
   geom_bar,
   geom_label,
+  geom_line,
+  geom_point,
   geom_text,
   ggplot,
   labs,
@@ -60,8 +66,12 @@ importFrom(ggplot2,
   scale_fill_manual,
   scale_x_discrete,
   scale_y_continuous,
+  stat_ellipse,
   theme
 )
 importFrom(methods,new)
 importFrom(rlang,.data)
-importFrom(stats,setNames)
+importFrom(stats,
+  prcomp,
+  setNames
+)

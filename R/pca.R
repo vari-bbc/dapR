@@ -1,0 +1,102 @@
+#' Get PCA of the dataset
+#'
+#' @param elist EList object
+#'
+#' @return List containing PCA object and the variance explained
+#'
+#' @importFrom collapse replace_na
+#' @importFrom data.table as.data.table
+#' @importFrom stats prcomp
+#'
+#' @export
+get_pca <- function(elist) {
+  nona <- replace_na(elist$E, 0)
+  pca <- prcomp(t(nona))
+  pca_pd <- merge(as.data.frame(pca$x), elist$targets, by = "row.names")
+  colnames(pca_pd)[1] <- "Sample"
+  list(pca = as.data.table(pca_pd), varex = summary(pca)$importance[2, ] * 100)
+}
+
+#' Plot PCA
+#'
+#' PCA scatter plot with blanks and QC pool observations marked with a border
+#'
+#' @param pca The PCA and variance explained data from `get_pca()`
+#' @param x,y The principal components (prefixed with "PC") to plot on the X and Y axes
+#' @param color_by The column by which to color the points (using `aes(fill = ...)`)
+#' @param point_size The size of the [`ggplot2::geom_point()`]
+#' @param point_alpha The transparency of the [`ggplot2::geom_point()`]
+#' @param ellipse_alpha The transparency of the [`ggplot2::stat_ellipse()`]
+#' @param regex_label The regular expression used on the Sample column to
+#' produce labels for the points on the PCA plot. The default behaviour is to
+#' extract the Sample identifier from the Group label to the end of the string.
+#'
+#' @returns A named list where `pca` is the PCA data and `varex` which contains
+#' the percent variance explained for each PC.
+#'
+#' @importFrom collapse fmutate
+#' @importFrom ggplot2 ggplot aes geom_line geom_point labs scale_color_manual scale_fill_manual stat_ellipse
+#' @importFrom rlang .data
+#'
+#' @export
+plot_pca <- function(
+  pca,
+  x = "PC1",
+  y = "PC2",
+  color_by = "Group",
+  point_size = 3,
+  point_alpha = 0.8,
+  ellipse_alpha = 0.5,
+  regex_label = NULL
+) {
+  Sample <- NULL
+  stopifnot(
+    "PCA must contain PCA data and variance explained - use get_pca()" = {
+      names(pca) == c("pca", "varex")
+    }
+  )
+
+  pd <- pca$pca
+  regex_label <- regex_label %||% sprintf(".*(%s)", paste(funique(pd$Group), collapse = "|"))
+  pd <- fmutate(pd, label = gsub(regex_label, "\\1", Sample))
+  xaxis <- x
+  yaxis <- y
+  group_colors <- get_annotation_colors(pd)
+
+  ggplot(
+    pd,
+    aes(
+      x = .data[[xaxis]],
+      y = .data[[yaxis]],
+      color = .data$Group
+    )
+  ) +
+    geom_point(
+      size = point_size,
+      alpha = point_alpha
+    ) +
+    ggrepel::geom_label_repel(
+      aes(label = .data$label),
+      max.overlaps = Inf,
+      show.legend = FALSE,
+      fill = scales::alpha(c("white"), 0.5),
+      fontface = 2
+    ) +
+    stat_ellipse(
+      aes(fill = .data[[color_by]]),
+      geom = "polygon",
+      na.rm = TRUE,
+      show.legend = FALSE,
+      alpha = ellipse_alpha
+    ) +
+    geom_line(aes(y = 0), color = "black") +
+    geom_line(aes(x = 0), color = "black") +
+    scale_color_manual(values = group_colors) +
+    scale_fill_manual(values = group_colors) +
+    labs(
+      x = sprintf("%s (%.2f%%)", x, pca$varex[x]),
+      y = sprintf("%s (%.2f%%)", y, pca$varex[y]),
+      title = sprintf("PCA: %s vs %s", x, y),
+      color = color_by
+    )
+}
