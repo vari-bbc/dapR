@@ -78,7 +78,12 @@ get_blank_drop_table <- function(input_data, re_blank, fc_threshold = 5, .solo =
     cli::cli_abort("No blanks were found in this dataset using the pattern: {.str {re_blank}}")
   }
 
-  drop_table <- input_data[, .get_batch_drop_table(.SD, blanks, log2(fc_threshold)), by = "Batch"]
+  if (all(is.na(input_data$Batch))) {
+    drop_table <- input_data[, .get_batch_drop_table(.SD, blanks, log2(fc_threshold)), by = "Batch"]
+  } else {
+    drop_table <- input_data[, .get_batch_drop_table(.SD, blanks, log2(fc_threshold))]
+  }
+
   if (nrow(drop_table) == 0) {
     cli::cli_alert_info("No intensities found below a fold-change threshold of {fc_threshold}.")
   } else if (.solo) {
