@@ -31,6 +31,12 @@ make_elist <- function(input_data) {
   genes <- get_vars(input_data, genes_cols) |> funique()
   setDF(genes, rownames = as.character(genes$EG.PrecursorId))
   genes[["EG.PrecursorId"]] <- NULL
+  stopifnot(
+    "The rownames of EList$E don't match with those of EList$genes. This is a bug that needs fixing." = identical(
+      rownames(mat),
+      rownames(genes)
+    )
+  )
 
   targets <- get_vars(input_data, c("Sample", "Group")) |> funique()
   setDF(targets, rownames = as.character(targets$Sample))
