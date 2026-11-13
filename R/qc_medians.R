@@ -11,6 +11,7 @@
 #' @export
 get_median_by_condition <- function(input_data, group_by = c("peptide", "protein")) {
   EG.TotalQuantity <- NULL
+  group_by <- match.arg(group_by)
   group_by <- switch(group_by, peptide = "EG.PrecursorId", protein = "PG.ProteinAccessions")
 
   group_by_vars(input_data, c("Group", group_by)) |>
