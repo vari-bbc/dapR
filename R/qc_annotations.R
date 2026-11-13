@@ -129,11 +129,8 @@ plot_annotations <- function(
         aes(label = .data[[kind_col]], hjust = -0.15, color = .data[[plot_by]]),
         fontface = 2,
         position = position_dodge(0.5)
-      )
-  }
-
-  if (label_counts) {
-    p <- p + scale_color_manual(values = colors)
+      ) +
+      scale_color_manual(values = colors)
   }
 
   p
