@@ -21,33 +21,43 @@
 #' @export
 filter_blanks <- function(input_data, re_blank, fc_threshold = 5) {
   drop_table <- blanks <- NULL
+  is_batched <- !all(is.na(input_data$Batch))
+
   # get list with values to drop and the blanks
-  .c(drop_table, blanks) %=% get_blank_drop_table(input_data, re_blank, fc_threshold, .solo = FALSE)
+  .c(drop_table, blanks) %=% get_blank_drop_table(input_data, re_blank, fc_threshold, .solo = FALSE, is_batched)
   if (nrow(drop_table) == 0) {
     cli::cli_alert_info("No blanks were filtered. Returning input data")
     return(input_data)
   }
   res <- drop_blank_filtered(input_data, drop_table, blanks)
-  .count_blanks(drop_table, .solo = FALSE)
+  .count_blanks(drop_table, is_batched, .solo = FALSE)
   res
 }
 
 #' Inform user about the number of peptides, samples and batches that contain data below the blank fold-change threshold
 #'
 #' @param drop_table a `data.table` containing data falling below the fold-change threshold
-#' @inheritParams get_blank_drop_table .solo
+#' @inheritParams get_blank_drop_table is_batched .solo
 #'
 #' @returns NONE, prints an alert with counts of peptides, samples and batches
 #'
 #' @importFrom collapse %=% .c dapply fselect fnunique
 #'
 #' @keywords internal
-.count_blanks <- function(drop_table, .solo) {
+.count_blanks <- function(drop_table, is_batched, .solo) {
   n_samples <- n_peptides <- n_batches <- NULL
+
   .c(n_samples, n_peptides, n_batches) %=%
     dapply(fselect(drop_table, c("Sample", "EG.PrecursorId", "Batch")), fnunique)
+
   verb <- ifelse(.solo, "Identified", "Filtered")
-  cli::cli_alert_info("{verb} {n_peptides} peptides across {n_samples} samples and {n_batches} batches")
+  batch_msg <- ifelse(
+    is_batched,
+    glue::glue("and {n_batches} batches"),
+    "and the full dataset as no batches were found"
+  )
+  msg <- "{verb} {n_peptides} peptide{?s} across {n_samples} samples {batch_msg}"
+  cli::cli_alert_info(msg)
 }
 
 #' Identify data that falls under the provided threshold by batch across batches
@@ -55,6 +65,7 @@ filter_blanks <- function(input_data, re_blank, fc_threshold = 5) {
 #' @inherit filter_blanks details
 #'
 #' @inheritParams filter_blanks
+#' @param is_batched Whether the data contains batches
 #' @param .solo Whether `get_blank_drop_table()` was called directly (`TRUE`)
 #' or through `filter_blanks()` (`FALSE`). Used for formatting alerts.
 #'
@@ -67,8 +78,9 @@ filter_blanks <- function(input_data, re_blank, fc_threshold = 5) {
 #' @importFrom data.table %like% %ilike% .SD
 #'
 #' @export
-get_blank_drop_table <- function(input_data, re_blank, fc_threshold = 5, .solo = TRUE) {
+get_blank_drop_table <- function(input_data, re_blank, fc_threshold = 5, is_batched = NULL, .solo = TRUE) {
   Sample <- NULL
+  is_batched <- is_batched %||% !all(is.na(input_data$Batch))
 
   cli::cli_progress_step("Identifying blank samples")
   blanks <- funique(fsubset(input_data, Sample %ilike% re_blank)[["Sample"]])
@@ -78,7 +90,7 @@ get_blank_drop_table <- function(input_data, re_blank, fc_threshold = 5, .solo =
     cli::cli_abort("No blanks were found in this dataset using the pattern: {.str {re_blank}}")
   }
 
-  if (all(is.na(input_data$Batch))) {
+  if (is_batched) {
     drop_table <- input_data[, .get_batch_drop_table(.SD, blanks, log2(fc_threshold)), by = "Batch"]
   } else {
     drop_table <- input_data[, .get_batch_drop_table(.SD, blanks, log2(fc_threshold))]
@@ -87,7 +99,7 @@ get_blank_drop_table <- function(input_data, re_blank, fc_threshold = 5, .solo =
   if (nrow(drop_table) == 0) {
     cli::cli_alert_info("No intensities found below a fold-change threshold of {fc_threshold}.")
   } else if (.solo) {
-    .count_blanks(drop_table, .solo = TRUE)
+    .count_blanks(drop_table, is_batched, .solo = TRUE)
   }
   list(
     # split by Batch and blank filter on each batch data.table, referenced by .SD

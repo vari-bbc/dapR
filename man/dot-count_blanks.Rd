@@ -4,10 +4,12 @@
 \alias{.count_blanks}
 \title{Inform user about the number of peptides, samples and batches that contain data below the blank fold-change threshold}
 \usage{
-.count_blanks(drop_table, .solo)
+.count_blanks(drop_table, is_batched, .solo)
 }
 \arguments{
 \item{drop_table}{a \code{data.table} containing data falling below the fold-change threshold}
+
+\item{is_batched}{Whether the data contains batches}
 
 \item{.solo}{Whether \code{get_blank_drop_table()} was called directly (\code{TRUE})
 or through \code{filter_blanks()} (\code{FALSE}). Used for formatting alerts.}

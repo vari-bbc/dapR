@@ -4,7 +4,13 @@
 \alias{get_blank_drop_table}
 \title{Identify data that falls under the provided threshold by batch across batches}
 \usage{
-get_blank_drop_table(input_data, re_blank, fc_threshold = 5, .solo = TRUE)
+get_blank_drop_table(
+  input_data,
+  re_blank,
+  fc_threshold = 5,
+  is_batched = NULL,
+  .solo = TRUE
+)
 }
 \arguments{
 \item{input_data}{\code{data.table} from \code{read_data()} (or helpers \code{read_proteome_discover()}/\code{read_spectronaut()})}
@@ -12,6 +18,8 @@ get_blank_drop_table(input_data, re_blank, fc_threshold = 5, .solo = TRUE)
 \item{re_blank}{Regular expression used to extract blank identifier}
 
 \item{fc_threshold}{Fold change threshold comparted to blanks below which data are filtered out}
+
+\item{is_batched}{Whether the data contains batches}
 
 \item{.solo}{Whether \code{get_blank_drop_table()} was called directly (\code{TRUE})
 or through \code{filter_blanks()} (\code{FALSE}). Used for formatting alerts.}
