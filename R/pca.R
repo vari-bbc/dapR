@@ -14,7 +14,10 @@ get_pca <- function(elist) {
   pca <- prcomp(t(nona))
   pca_pd <- merge(as.data.frame(pca$x), elist$targets, by = "row.names")
   colnames(pca_pd)[1] <- "Sample"
-  list(pca = as.data.table(pca_pd), varex = summary(pca)$importance[2, ] * 100)
+  list(
+    pca = as.data.table(pca_pd),
+    varex = summary(pca)$importance["Proportion of Variance", ] * 100
+  )
 }
 
 #' Plot PCA
