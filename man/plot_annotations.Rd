@@ -16,7 +16,7 @@ plot_annotations(
 )
 }
 \arguments{
-\item{counts}{Counts from \code{count_annotations()}}
+\item{counts}{One counts \code{data.table} element from \code{count_annotations()} output}
 
 \item{kind}{Whether to plot \code{"peptides"} or \code{"proteins"}}
 

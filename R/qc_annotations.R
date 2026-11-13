@@ -58,7 +58,7 @@ get_annotation_table <- function(counts) {
 
 #' Plot uniquely annotated features
 #'
-#' @param counts Counts from `count_annotations()`
+#' @param counts One counts `data.table` element from `count_annotations()` output
 #' @param kind Whether to plot `"peptides"` or `"proteins"`
 #' @param plot_by Whether to plot Sample annotations at the `"Group"` level or
 #' based on whether the annotation `"is_unique"` at the Sample level
