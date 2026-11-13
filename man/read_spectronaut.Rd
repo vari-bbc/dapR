@@ -7,7 +7,7 @@
 read_spectronaut(filename, is_batched, re_batch, re_condition)
 }
 \arguments{
-\item{filename}{File path to Proteome Discover \code{.xlsx} file}
+\item{filename}{File path to Spectronaut CSV file}
 
 \item{is_batched}{Whether there are batches in the data}
 

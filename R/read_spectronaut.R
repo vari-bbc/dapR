@@ -1,6 +1,6 @@
 #' Read data from Spectronaut
 #'
-#' @param filename File path to Proteome Discover `.xlsx` file
+#' @param filename File path to Spectronaut CSV file
 #' @param is_batched Whether there are batches in the data
 #' @param re_batch,re_condition Regex to extract the Batch and Condition labels
 #'
