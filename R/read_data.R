@@ -29,6 +29,10 @@ read_data <- function(
   stopifnot("Please specify batch regex with `re_batch`" = !is.null(re_batch))
   stopifnot("Please specify condition or group regex with `re_condition`" = !is.null(re_condition))
 
+  if (!is_batched) {
+    cli::cli_alert_info("`is_batched` is set to FALSE: batch column will be set to NA")
+  }
+
   reader_fun <- switch(
     type,
     "spectronaut" = read_spectronaut,
