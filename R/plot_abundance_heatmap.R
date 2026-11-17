@@ -45,7 +45,6 @@ plot_abundance_heatmap <- function(elist, ...) {
 #' Heatmap plotter helper
 #'
 #' @param mat Data matrix
-#' @inheritParams plot_abundance_heatmap pal
 #' @inheritDotParams pheatmap::pheatmap -mat -color
 #'
 #' @return `pheatmap` of abundances
