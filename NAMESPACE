@@ -3,6 +3,7 @@
 export(count_annotations)
 export(drop_blank_filtered)
 export(filter_blanks)
+export(filter_zero_var)
 export(get_annotation_colors)
 export(get_annotation_table)
 export(get_blank_drop_table)
