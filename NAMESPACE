@@ -11,6 +11,7 @@ export(get_dpc)
 export(get_median_by_condition)
 export(get_pca)
 export(make_elist)
+export(plot_abundance_heatmap)
 export(plot_annotations)
 export(plot_median_by_condition)
 export(plot_pca)
@@ -72,6 +73,7 @@ importFrom(ggplot2,
   theme
 )
 importFrom(methods,new)
+importFrom(pheatmap,pheatmap)
 importFrom(rlang,.data)
 importFrom(stats,
   prcomp,

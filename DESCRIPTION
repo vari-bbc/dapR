@@ -23,6 +23,7 @@ Imports:
   matrixStats,
   methods,
   pals,
+  pheatmap,
   readxl,
   rlang,
   scales,
