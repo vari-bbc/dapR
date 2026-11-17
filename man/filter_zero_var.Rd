@@ -4,10 +4,13 @@
 \alias{filter_zero_var}
 \title{Filter elist object for zero variance peptides}
 \usage{
-filter_zero_var(elist)
+filter_zero_var(elist, zero_var_rows = NULL)
 }
 \arguments{
 \item{elist}{EList object, usually post imputation with \code{limpa::dpcQuant()}}
+}
+\value{
+EList with zero variance peptides removed
 }
 \description{
 Filter elist object for zero variance peptides
