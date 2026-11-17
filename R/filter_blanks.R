@@ -82,7 +82,7 @@ get_blank_drop_table <- function(input_data, re_blank, fc_threshold = 5, is_batc
   Sample <- NULL
   is_batched <- is_batched %||% !all(is.na(input_data$Batch))
 
-  cli::cli_progress_step("Identifying blank samples")
+  cli::cli_progress_step("Identifying blank samples", msg_done = "Identified blank samples")
   blanks <- funique(fsubset(input_data, Sample %ilike% re_blank)[["Sample"]])
   cli::cli_progress_cleanup()
 
