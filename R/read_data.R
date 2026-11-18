@@ -7,6 +7,7 @@
 #' @param re_condition Regular expression used to extract condition identifier
 #' from proteome discover into a `Group` column. With Spectronaut, it uses the
 #' `R.Condition` column.
+#' @param group_order Levels to set the `Group` column for downstream plotting
 #'
 #' @concept import
 #' @export
@@ -19,7 +20,8 @@ read_data <- function(
   ),
   is_batched = NULL,
   re_batch = NULL,
-  re_condition = NULL
+  re_condition = NULL,
+  group_order = NULL
 ) {
   type <- tolower(match.arg(type))
 
@@ -39,10 +41,14 @@ read_data <- function(
     "pd" = read_proteome_discover,
     "proteome discover" = read_proteome_discover
   )
-  reader_fun(
+  res <- reader_fun(
     filename = filename,
     is_batched = is_batched,
     re_batch = re_batch,
     re_condition = re_condition
   )
+  if (!is.null(group_order)) {
+    res$Group <- factor(res$Group, levels = group_order)
+  }
+  res
 }

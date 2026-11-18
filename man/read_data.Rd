@@ -9,7 +9,8 @@ read_data(
   type = c("spectronaut", "pd", "proteome discover"),
   is_batched = NULL,
   re_batch = NULL,
-  re_condition = NULL
+  re_condition = NULL,
+  group_order = NULL
 )
 }
 \arguments{
@@ -24,6 +25,8 @@ read_data(
 \item{re_condition}{Regular expression used to extract condition identifier
 from proteome discover into a \code{Group} column. With Spectronaut, it uses the
 \code{R.Condition} column.}
+
+\item{group_order}{Levels to set the \code{Group} column for downstream plotting}
 }
 \description{
 Read proteomics data
