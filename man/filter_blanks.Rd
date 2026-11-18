@@ -4,7 +4,7 @@
 \alias{filter_blanks}
 \title{Blank filter data by batch}
 \usage{
-filter_blanks(input_data, re_blank, fc_threshold = 5)
+filter_blanks(input_data, re_blank, fc_threshold = 3)
 }
 \arguments{
 \item{input_data}{\code{data.table} from \code{read_data()} (or helpers \code{read_proteome_discover()}/\code{read_spectronaut()})}

@@ -4,14 +4,14 @@
 \alias{read_proteome_discover}
 \title{Read data from Proteome Discover}
 \usage{
-read_proteome_discover(filename, is_batched, re_batch, re_condition)
+read_proteome_discover(filename, is_batched, re_condition)
 }
 \arguments{
 \item{filename}{File path to Proteome Discover \code{.xlsx} file}
 
 \item{is_batched}{Whether there are batches in the data}
 
-\item{re_batch, re_condition}{Regex to extract the Batch and Condition labels}
+\item{re_condition}{Regex to extract the Condition label}
 }
 \value{
 tidy \code{data.table} with
@@ -21,7 +21,6 @@ tidy \code{data.table} with
 \item "PG.ProteinAccessions",
 \item "EG.Qvalue",
 \item "EG.IsImputed",
-\item "EG.TotalQuantity (Settings)",
 \item "Sample"
 \item "Batch"
 }

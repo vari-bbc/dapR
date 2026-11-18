@@ -25,6 +25,7 @@ read_data <- function(
   re_condition = NULL,
   group_order = NULL
 ) {
+  Sample <- EG.TotalQuantity <- NULL
   type <- tolower(match.arg(type))
 
   stopifnot(
@@ -32,10 +33,6 @@ read_data <- function(
   )
   stopifnot("Please specify batch regex with `re_batch`" = !is.null(re_batch))
   stopifnot("Please specify condition or group regex with `re_condition`" = !is.null(re_condition))
-
-  if (!is_batched) {
-    cli::cli_alert_info("`is_batched` is set to FALSE: batch column will be set to NA")
-  }
 
   reader_fun <- switch(
     type,
@@ -46,9 +43,21 @@ read_data <- function(
   res <- reader_fun(
     filename = filename,
     is_batched = is_batched,
-    re_batch = re_batch,
     re_condition = re_condition
   )
+
+  if (is_batched) {
+    res <- fmutate(
+      res,
+      "Batch" = stringi::stri_extract_first_regex(Sample, re_batch)
+    )
+  } else {
+    cli::cli_alert_info("`is_batched` is set to FALSE: batch column will not be populated")
+  }
+  settransform(res, "EG.TotalQuantity" = log2(EG.TotalQuantity))
+
+  setcolorder(res, "Batch", after = "Group")
+
   if (!is.null(group_order)) {
     unique_groups <- funique(res$Group)
     group_presence <- unique_groups %in% group_order

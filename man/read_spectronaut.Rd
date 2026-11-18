@@ -4,14 +4,14 @@
 \alias{read_spectronaut}
 \title{Read data from Spectronaut}
 \usage{
-read_spectronaut(filename, is_batched, re_batch, re_condition)
+read_spectronaut(filename, is_batched, re_condition)
 }
 \arguments{
 \item{filename}{File path to Spectronaut CSV file}
 
 \item{is_batched}{Whether there are batches in the data}
 
-\item{re_batch, re_condition}{Regex to extract the Batch and Condition labels}
+\item{re_condition}{Regex to extract the Condition label}
 }
 \value{
 tidy \code{data.table} with
@@ -21,7 +21,6 @@ tidy \code{data.table} with
 \item "PG.ProteinAccessions": Protein Accessions,
 \item "EG.Qvalue": Q value of the elution group,
 \item "EG.IsImputed": Whether the elution group data point is imputed,
-\item "EG.TotalQuantity (Settings)": Total detected peptide quantity in elution group,
 \item "Sample": Same as the FileName
 \item "Batch": Batch as
 }

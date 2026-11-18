@@ -2,7 +2,7 @@
 #'
 #' @param filename File path to Proteome Discover `.xlsx` file
 #' @param is_batched Whether there are batches in the data
-#' @param re_batch,re_condition Regex to extract the Batch and Condition labels
+#' @param re_condition Regex to extract the Condition label
 #'
 #' @importFrom data.table setcolorder setDT setnames
 #' @importFrom collapse fmutate fselect
@@ -13,14 +13,13 @@
 #' - "PG.ProteinAccessions",
 #' - "EG.Qvalue",
 #' - "EG.IsImputed",
-#' - "EG.TotalQuantity (Settings)",
 #' - "Sample"
 #' - "Batch"
 #'
 #' @export
 #' @concept import
-read_proteome_discover <- function(filename, is_batched, re_batch, re_condition) {
-  Sample <- EG.TotalQuantity <- R.FileName <- NULL
+read_proteome_discover <- function(filename, is_batched, re_condition) {
+  Sample <- R.FileName <- NULL
   raw <- setDT(readxl::read_excel(filename)) |>
     setnames(
       c("Annotated Sequence", "Protein Accessions", "q-Value"),
@@ -31,17 +30,11 @@ read_proteome_discover <- function(filename, is_batched, re_batch, re_condition)
     fmutate(
       "EG.IsImputed" = FALSE,
       "Sample" = R.FileName,
-      "Batch" = ifelse(
-        is_batched,
-        stringi::stri_extract_first_regex(Sample, re_batch),
-        NA
-      ),
       "Group" = stringi::stri_replace_all_regex(
         stringi::stri_extract_first_regex(Sample, re_condition),
         "[^A-Za-z1-9]+",
         "_"
-      ),
-      "EG.TotalQuantity" = log2(EG.TotalQuantity)
+      )
     )
 
   fselect(
@@ -49,7 +42,6 @@ read_proteome_discover <- function(filename, is_batched, re_batch, re_condition)
     c(
       "Sample",
       "Group",
-      "Batch",
       "EG.PrecursorId",
       "PG.ProteinAccessions",
       "EG.IsImputed",
