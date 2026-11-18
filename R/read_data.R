@@ -9,6 +9,8 @@
 #' `R.Condition` column.
 #' @param group_order Levels to set the `Group` column for downstream plotting
 #'
+#' @importFrom collapse funique
+#'
 #' @concept import
 #' @export
 read_data <- function(
@@ -48,6 +50,13 @@ read_data <- function(
     re_condition = re_condition
   )
   if (!is.null(group_order)) {
+    unique_groups <- funique(res$Group)
+    group_presence <- unique_groups %in% group_order
+    if (!all(group_presence)) {
+      cli::cli_alert_danger("Groups in dataset not in `group_order`:")
+      cli::cli_ul(unique_groups[!group_presence])
+      stop("`group_order` does not contain all groups in dataset")
+    }
     res$Group <- factor(res$Group, levels = group_order)
   }
   res
