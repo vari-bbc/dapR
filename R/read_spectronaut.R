@@ -38,7 +38,8 @@ read_spectronaut <- function(filename, is_batched, re_condition) {
       "PG.ProteinAccessions",
       "PG.Genes",
       "EG.IsImputed",
-      "EG.Qvalue"
+      "EG.Qvalue",
+      "EG.TotalQuantity"
     )
   )
 }

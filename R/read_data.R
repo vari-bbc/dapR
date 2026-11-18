@@ -46,15 +46,14 @@ read_data <- function(
     is_batched = is_batched,
     re_condition = re_condition
   )
-  res$`EG.TotalQuantity` <- log2(EG.TotalQuantity)
+  res$`EG.TotalQuantity` <- log2(res$`EG.TotalQuantity`)
 
   if (is_batched) {
     res$Batch <- stringi::stri_extract_first_regex(Sample, re_batch)
+    setcolorder(res, "Batch", after = "Group")
   } else {
     cli::cli_alert_info("`is_batched` is set to FALSE: batch column will not be populated")
   }
-
-  setcolorder(res, "Batch", after = "Group")
 
   if (!is.null(group_order)) {
     unique_groups <- funique(res$Group)
