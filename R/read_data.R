@@ -10,6 +10,7 @@
 #' @param group_order Levels to set the `Group` column for downstream plotting
 #'
 #' @importFrom collapse funique
+#' @importFrom data.table setcolorder
 #'
 #' @concept import
 #' @export
@@ -45,16 +46,13 @@ read_data <- function(
     is_batched = is_batched,
     re_condition = re_condition
   )
+  res$`EG.TotalQuantity` <- log2(EG.TotalQuantity)
 
   if (is_batched) {
-    res <- fmutate(
-      res,
-      "Batch" = stringi::stri_extract_first_regex(Sample, re_batch)
-    )
+    res$Batch <- stringi::stri_extract_first_regex(Sample, re_batch)
   } else {
     cli::cli_alert_info("`is_batched` is set to FALSE: batch column will not be populated")
   }
-  settransform(res, "EG.TotalQuantity" = log2(EG.TotalQuantity))
 
   setcolorder(res, "Batch", after = "Group")
 
