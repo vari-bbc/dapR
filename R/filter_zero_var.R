@@ -1,6 +1,8 @@
 #' Filter elist object for zero variance peptides
 #'
 #' @param elist EList object, usually post imputation with `limpa::dpcQuant()`
+#' @param zero_var_rows Rows with zero variance. Can be specified if
+#' `get_zero_var_rows()` was already run.
 #'
 #' @return EList with zero variance peptides removed
 #' @export

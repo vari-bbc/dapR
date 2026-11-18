@@ -8,6 +8,9 @@ filter_zero_var(elist, zero_var_rows = NULL)
 }
 \arguments{
 \item{elist}{EList object, usually post imputation with \code{limpa::dpcQuant()}}
+
+\item{zero_var_rows}{Rows with zero variance. Can be specified if
+\code{get_zero_var_rows()} was already run.}
 }
 \value{
 EList with zero variance peptides removed
