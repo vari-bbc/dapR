@@ -19,7 +19,7 @@
 #'
 #' @concept qc
 #' @export
-filter_blanks <- function(input_data, re_blank, fc_threshold = 5) {
+filter_blanks <- function(input_data, re_blank, fc_threshold = 3) {
   drop_table <- blanks <- NULL
   is_batched <- !all(is.na(input_data$Batch))
 
