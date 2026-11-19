@@ -6,14 +6,27 @@
 #' heatmap.
 #'
 #' @param elist EList object
+#' @param group_pal,batch_pal Colors for the group and batch annotations
+#' @param blank_color Color for the blank sample
+#' @param re_blank Regular expression to identify blank sample
 #' @inheritDotParams pheatmap::pheatmap -mat -annotation_col -annotation_colors
 #'
 #' @return `pheatmap` of abundances
 #'
 #' @export
-plot_abundance_heatmap <- function(elist, ...) {
+plot_abundance_heatmap <- function(
+  elist,
+  group_pal = pals::tol(),
+  batch_pal = pals::glasbey(),
+  blank_color = "#66666",
+  re_blank = "PB|Process_Blank|Process Blank",
+  ...
+) {
   anno_df <- elist$targets
-  annotation_colors <- list(Group = get_annotation_colors(elist$targets))
+  annotation_colors <- list(
+    Group = get_annotation_colors(elist$targets, "Group", group_pal, blank_color, re_blank),
+    Batch = get_annotation_colors(elist$targets, "Batch", batch_pal, blank_color, re_blank)
+  )
 
   tryCatch(
     .plot_heatmap(

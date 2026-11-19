@@ -4,10 +4,23 @@
 \alias{plot_abundance_heatmap}
 \title{Plot peptide abundance}
 \usage{
-plot_abundance_heatmap(elist, ...)
+plot_abundance_heatmap(
+  elist,
+  group_pal = pals::tol(),
+  batch_pal = pals::glasbey(),
+  blank_color = "#66666",
+  re_blank = "PB|Process_Blank|Process Blank",
+  ...
+)
 }
 \arguments{
 \item{elist}{EList object}
+
+\item{group_pal, batch_pal}{Colors for the group and batch annotations}
+
+\item{blank_color}{Color for the blank sample}
+
+\item{re_blank}{Regular expression to identify blank sample}
 
 \item{...}{
   Arguments passed on to \code{\link[pheatmap:pheatmap]{pheatmap::pheatmap}}
