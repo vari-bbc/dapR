@@ -15,13 +15,13 @@
 #' @returns inputData without the peptides that don't meet the threshold and
 #' without the blanks used for filtering
 #'
-#' @importFrom collapse %=% .c dapply fselect fnunique
+#' @importFrom collapse %=% .c fselect fnunique
 #'
 #' @concept qc
 #' @export
 filter_blanks <- function(input_data, re_blank, fc_threshold = 3) {
   drop_table <- blanks <- NULL
-  is_batched <- !all(is.na(input_data$Batch))
+  is_batched <- "Batch" %in% colnames(input_data)
 
   # get list with values to drop and the blanks
   .c(drop_table, blanks) %=% get_blank_drop_table(input_data, re_blank, fc_threshold, .solo = FALSE, is_batched)
@@ -29,7 +29,7 @@ filter_blanks <- function(input_data, re_blank, fc_threshold = 3) {
     cli::cli_alert_info("No blanks were filtered. Returning input data")
     return(input_data)
   }
-  res <- drop_blank_filtered(input_data, drop_table, blanks)
+  res <- drop_blank_filtered(input_data, drop_table, blanks, is_batched)
   .count_blanks(drop_table, is_batched, .solo = FALSE)
   res
 }
@@ -41,22 +41,20 @@ filter_blanks <- function(input_data, re_blank, fc_threshold = 3) {
 #'
 #' @returns NONE, prints an alert with counts of peptides, samples and batches
 #'
-#' @importFrom collapse %=% .c dapply fselect fnunique
+#' @importFrom collapse dapply fselect fnunique
 #'
 #' @keywords internal
 .count_blanks <- function(drop_table, is_batched, .solo) {
-  n_samples <- n_peptides <- n_batches <- NULL
-
-  .c(n_samples, n_peptides, n_batches) %=%
-    dapply(fselect(drop_table, c("Sample", "EG.PrecursorId", "Batch")), fnunique)
+  count_cols <- c("Sample", "EG.PrecursorId", if (is_batched) "Batch" else NULL)
+  counts <- dapply(fselect(drop_table, count_cols), fnunique)
 
   verb <- ifelse(.solo, "Identified", "Filtered")
   batch_msg <- ifelse(
     is_batched,
-    glue::glue("and {n_batches} batches"),
+    glue::glue("and {counts['Batch']} batches"),
     "and the full dataset as no batches were found"
   )
-  msg <- "{verb} {n_peptides} peptide{?s} across {n_samples} samples {batch_msg}"
+  msg <- "{verb} {counts['Sample']} peptide{?s} across {counts['EG.PrecursorId']} samples {batch_msg}"
   cli::cli_alert_info(msg)
 }
 
@@ -80,7 +78,7 @@ filter_blanks <- function(input_data, re_blank, fc_threshold = 3) {
 #' @export
 get_blank_drop_table <- function(input_data, re_blank, fc_threshold = 5, is_batched = NULL, .solo = TRUE) {
   Sample <- NULL
-  is_batched <- is_batched %||% !all(is.na(input_data$Batch))
+  is_batched <- is_batched %||% "Batch" %in% colnames(input_data)
 
   cli::cli_progress_step("Identifying blank samples", msg_done = "Identified blank samples")
   blanks <- funique(fsubset(input_data, Sample %ilike% re_blank)[["Sample"]])
@@ -146,8 +144,10 @@ get_blank_drop_table <- function(input_data, re_blank, fc_threshold = 5, is_batc
 #' @importFrom data.table copy :=
 #'
 #' @export
-drop_blank_filtered <- function(input_data, drop_table, blanks) {
+drop_blank_filtered <- function(input_data, drop_table, blanks, is_batched) {
   EG.TotalQuantity <- Sample <- NULL
-  copy(input_data)[drop_table, on = c("Sample", "EG.PrecursorId", "Batch"), EG.TotalQuantity := NA] |>
+  drop_cols <- c("Sample", "EG.PrecursorId", if (is_batched) "Batch" else NULL)
+
+  copy(input_data)[drop_table, on = drop_cols, EG.TotalQuantity := NA] |>
     fsubset(Sample %notin% blanks)
 }

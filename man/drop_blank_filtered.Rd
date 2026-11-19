@@ -4,7 +4,7 @@
 \alias{drop_blank_filtered}
 \title{Drop data that fails to meet the blank fold change threshold as found by \code{get_blank_drop_table()}}
 \usage{
-drop_blank_filtered(input_data, drop_table, blanks)
+drop_blank_filtered(input_data, drop_table, blanks, is_batched)
 }
 \arguments{
 \item{input_data}{\code{data.table} from \code{read_data()} (or helpers \code{read_proteome_discover()}/\code{read_spectronaut()})}
