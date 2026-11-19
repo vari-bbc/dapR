@@ -134,6 +134,7 @@ get_blank_drop_table <- function(input_data, re_blank, fc_threshold = 5, is_batc
 #' column of the match to NA, returning only non-blank data
 #'
 #' @inheritParams filter_blanks input_data
+#' @inheritParams get_blank_drop_table is_batched
 #' @param blanks Vector of blank samples
 #' @param drop_table `data.table` of data points that don't meet the blank fold threshold from `get_blank_drop_table()`
 #'

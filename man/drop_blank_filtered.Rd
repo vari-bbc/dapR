@@ -12,6 +12,8 @@ drop_blank_filtered(input_data, drop_table, blanks, is_batched)
 \item{drop_table}{\code{data.table} of data points that don't meet the blank fold threshold from \code{get_blank_drop_table()}}
 
 \item{blanks}{Vector of blank samples}
+
+\item{is_batched}{Whether the data contains batches}
 }
 \value{
 filtered \code{input_data} where values in \code{drop_table} are set to NA and
