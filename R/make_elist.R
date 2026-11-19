@@ -38,7 +38,11 @@ make_elist <- function(input_data) {
     )
   )
 
-  targets <- get_vars(input_data, c("Sample", "Group")) |> funique()
+  target_cols <- c("Sample", "Group")
+  if ("Batch" %in% colnames(input_data)) {
+    target_cols <- c(target_cols, "Batch")
+  }
+  targets <- get_vars(input_data, target_cols) |> funique()
   setDF(targets, rownames = as.character(targets$Sample))
   targets[["Sample"]] <- NULL
   new("EList", list(E = mat, genes = genes, targets = targets))
