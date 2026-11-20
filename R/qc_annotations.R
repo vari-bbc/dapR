@@ -8,7 +8,7 @@
 #' - `n_peptides_by_group`: peptide counts by Sample and Group
 #' - `n_proteins_by_group`: protein counts by Sample and Group
 #'
-#' @importFrom collapse fgroup_by fnunique fsubset fsum fsummarise
+#' @importFrom collapse fgroup_by fnunique funique fsubset fsum fsummarise join
 #'
 #' @export
 count_annotations <- function(input_data) {
@@ -26,11 +26,16 @@ count_annotations <- function(input_data) {
 
   # then aggregate the smaller summary within Sample and Group
   by_group <- fgroup_by(n_peptides_by_unique, c("Sample", "Group"))
-  list(
+  counts_list <- list(
     n_peptides_by_unique = n_peptides_by_unique,
     n_peptides_by_group = fsummarise(by_group, n_peptides = fsum(n_peptides)),
     n_proteins_by_group = fsummarise(by_group, n_proteins = fsum(n_proteins))
   )
+  if ("Batch" %in% colnames(input_data)) {
+    batches <- funique(fselect(input_data, c("Sample", "Batch")))
+    counts_list <- Map(\(d) join(d, batches, on = "Sample", verbose = 0), counts_list)
+  }
+  counts_list
 }
 
 
@@ -60,15 +65,16 @@ get_annotation_table <- function(counts) {
 #'
 #' @param counts One counts `data.table` element from `count_annotations()` output
 #' @param kind Whether to plot `"peptides"` or `"proteins"`
-#' @param plot_by Whether to plot Sample annotations at the `"Group"` level or
+#' @param color_by Whether to color annotations at the `"Group"` level or
 #' based on whether the annotation `"is_unique"` at the Sample level
 #' @param label_counts Whether to add the counts as labels above the bars
+#' @param facet_batch Whether to add faceting if batches are present
 #' @param re_sample A regular expression applied to the sample column to format
 #' the x axis in the plot
 #'
 #' @return `ggplot` bar plot of protein and peptide counts colored by uniqueness
 #'
-#' @importFrom ggplot2 ggplot aes coord_flip element_blank geom_bar geom_label geom_text labs position_dodge scale_color_manual scale_fill_manual scale_x_discrete scale_y_continuous theme
+#' @importFrom ggplot2 ggplot aes coord_flip element_blank facet_wrap geom_bar geom_label geom_text labs margin position_dodge scale_color_manual scale_fill_manual scale_x_discrete scale_y_continuous theme theme_classic
 #' @importFrom rlang .data
 #' @inheritParams get_annotation_colors re_blank pal blank_color
 #'
@@ -76,20 +82,24 @@ get_annotation_table <- function(counts) {
 plot_annotations <- function(
   counts,
   kind = c("peptide", "protein"),
-  plot_by = c("Group", "is_unique"),
+  color_by = c("Group", "is_unique"),
   label_counts = FALSE,
+  facet_batch = FALSE,
   re_sample = NULL,
   re_blank = "PB|Process_Blank|Process Blank",
   pal = pals::tol(),
   blank_color = "#666666"
 ) {
   kind <- match.arg(kind)
-  plot_by <- match.arg(plot_by)
+  color_by <- match.arg(color_by)
   kind_col <- paste0("n_", kind, "s")
-  legend_title <- switch(plot_by, Group = "Group", is_unique = "")
+  legend_title <- switch(color_by, Group = "Group", is_unique = "")
+  if (facet_batch && is.null(counts$Batch)) {
+    stop('`facet_batches` set to TRUE, but the data does not contain a `Batch` column')
+  }
 
   # set up color labels for unique vs non unique
-  if (plot_by == "is_unique") {
+  if (color_by == "is_unique") {
     counts$is_unique <- ifelse(
       counts$is_unique,
       paste("Unique", kind, "annotation"),
@@ -101,13 +111,13 @@ plot_annotations <- function(
   # shouldn't be when plotting by uniqueness
   colors <- get_annotation_colors(
     counts,
-    column = plot_by,
+    column = color_by,
     pal = pal,
     blank_color = blank_color,
     re_blank = re_blank
   )
 
-  p <- ggplot(counts, aes(x = .data$Sample, y = .data[[kind_col]], fill = .data[[plot_by]])) +
+  p <- ggplot(counts, aes(x = .data$Sample, y = .data[[kind_col]], fill = .data[[color_by]])) +
     geom_bar(stat = "identity", position = "dodge") +
     labs(
       y = NULL,
@@ -116,8 +126,17 @@ plot_annotations <- function(
     ) +
     scale_fill_manual(values = colors) +
     scale_y_continuous(expand = c(0, 0)) +
-    theme(legend.position = "bottom") +
     coord_flip()
+
+  if (facet_batch) {
+    p <- p +
+      facet_wrap(
+        ~ .data$Batch,
+        scales = "free_y",
+        ncol = 1,
+        strip.position = "left"
+      )
+  }
 
   if (!is.null(re_sample)) {
     p <- p + scale_x_discrete(labels = \(x) stringi::stri_extract_first_regex(x, re_sample))
@@ -126,12 +145,18 @@ plot_annotations <- function(
   if (label_counts) {
     p <- p +
       geom_text(
-        aes(label = .data[[kind_col]], hjust = -0.15, color = .data[[plot_by]]),
+        aes(label = .data[[kind_col]], hjust = -0.15, color = .data[[color_by]]),
         fontface = 2,
         position = position_dodge(0.5)
       ) +
       scale_color_manual(values = colors)
   }
 
-  p
+  p +
+    theme_classic() +
+    theme(
+      plot.margin = margin(t = 10, r = 75, b = 10, l = 10),
+      strip.background = element_blank(),
+      legend.position = "bottom"
+    )
 }

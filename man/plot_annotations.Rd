@@ -7,8 +7,9 @@
 plot_annotations(
   counts,
   kind = c("peptide", "protein"),
-  plot_by = c("Group", "is_unique"),
+  color_by = c("Group", "is_unique"),
   label_counts = FALSE,
+  facet_batch = FALSE,
   re_sample = NULL,
   re_blank = "PB|Process_Blank|Process Blank",
   pal = pals::tol(),
@@ -20,10 +21,12 @@ plot_annotations(
 
 \item{kind}{Whether to plot \code{"peptides"} or \code{"proteins"}}
 
-\item{plot_by}{Whether to plot Sample annotations at the \code{"Group"} level or
+\item{color_by}{Whether to color annotations at the \code{"Group"} level or
 based on whether the annotation \code{"is_unique"} at the Sample level}
 
 \item{label_counts}{Whether to add the counts as labels above the bars}
+
+\item{facet_batch}{Whether to add faceting if batches are present}
 
 \item{re_sample}{A regular expression applied to the sample column to format
 the x axis in the plot}

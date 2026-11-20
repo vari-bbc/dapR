@@ -59,6 +59,7 @@ importFrom(ggplot2,
   aes,
   coord_flip,
   element_blank,
+  facet_wrap,
   geom_bar,
   geom_label,
   geom_line,
@@ -66,13 +67,15 @@ importFrom(ggplot2,
   geom_text,
   ggplot,
   labs,
+  margin,
   position_dodge,
   scale_color_manual,
   scale_fill_manual,
   scale_x_discrete,
   scale_y_continuous,
   stat_ellipse,
-  theme
+  theme,
+  theme_classic
 )
 importFrom(methods,new)
 importFrom(pheatmap,pheatmap)
