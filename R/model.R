@@ -1,7 +1,8 @@
 #' Get the Detection Probability Curve, with a progress indicator
 #'
 #' Just a wrapper for `limpa::dpc()` that shows a spinner as feedback. Uses a
-#' background process to run the function.
+#' background process to run the function. To use additional arguments, run
+#' `limpa::dpc()` directly.
 #'
 #' @param elist EList object
 #'

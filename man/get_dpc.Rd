@@ -14,5 +14,6 @@ limpa DPC
 }
 \description{
 Just a wrapper for \code{limpa::dpc()} that shows a spinner as feedback. Uses a
-background process to run the function.
+background process to run the function. To use additional arguments, run
+\code{limpa::dpc()} directly.
 }
