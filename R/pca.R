@@ -26,7 +26,7 @@ get_pca <- function(elist) {
 #'
 #' @param pca The PCA and variance explained data from `get_pca()`
 #' @param x,y The principal components (prefixed with "PC") to plot on the X and Y axes
-#' @param color_by The column by which to color the points (using `aes(fill = ...)`)
+#' @param color_by The column (`"Group"` or `"Batch"`) by which to color the points (using `aes(fill = ...)`)
 #' @param point_size The size of the [`ggplot2::geom_point()`]
 #' @param point_alpha The transparency of the [`ggplot2::geom_point()`]
 #' @param ellipse_alpha The transparency of the [`ggplot2::stat_ellipse()`]
@@ -46,7 +46,7 @@ plot_pca <- function(
   pca,
   x = "PC1",
   y = "PC2",
-  color_by = "Group",
+  color_by = c("Group", "Batch"),
   point_size = 3,
   point_alpha = 0.8,
   ellipse_alpha = 0.5,
@@ -58,20 +58,28 @@ plot_pca <- function(
       names(pca) == c("pca", "varex")
     }
   )
+  color_by <- match.arg(color_by)
+  if (color_by == "Batch" && is.null(pca$pca$Batch)) {
+    stop("The data does not contain batches")
+  }
 
   pd <- pca$pca
-  regex_label <- regex_label %||% sprintf(".*(%s)", paste(funique(pd$Group), collapse = "|"))
+  regex_label <- regex_label %||% sprintf(".*(%s)", paste(funique(pd[[color_by]]), collapse = "|"))
   pd <- fmutate(pd, label = gsub(regex_label, "\\1", Sample))
   xaxis <- x
   yaxis <- y
-  group_colors <- get_annotation_colors(pd)
+  group_colors <- get_annotation_colors(
+    pd,
+    color_by,
+    pal = if (color_by == "Group") pals::tol() else pals::glasbey()
+  )
 
   ggplot(
     pd,
     aes(
       x = .data[[xaxis]],
       y = .data[[yaxis]],
-      color = .data$Group
+      color = .data[[color_by]]
     )
   ) +
     geom_point(

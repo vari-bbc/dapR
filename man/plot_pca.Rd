@@ -8,7 +8,7 @@ plot_pca(
   pca,
   x = "PC1",
   y = "PC2",
-  color_by = "Group",
+  color_by = c("Group", "Batch"),
   point_size = 3,
   point_alpha = 0.8,
   ellipse_alpha = 0.5,
@@ -20,7 +20,7 @@ plot_pca(
 
 \item{x, y}{The principal components (prefixed with "PC") to plot on the X and Y axes}
 
-\item{color_by}{The column by which to color the points (using \code{aes(fill = ...)})}
+\item{color_by}{The column (\code{"Group"} or \code{"Batch"}) by which to color the points (using \code{aes(fill = ...)})}
 
 \item{point_size}{The size of the \code{\link[ggplot2:geom_point]{ggplot2::geom_point()}}}
 
