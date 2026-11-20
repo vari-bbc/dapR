@@ -12,9 +12,9 @@
 #'
 #' @export
 count_annotations <- function(input_data) {
-  PG.ProteinAccessions <- EG.PrecursorId <- n_peptides <- n_proteins <- NULL
+  PG.ProteinAccessions <- EG.PrecursorId <- EG.TotalQuantity <- n_peptides <- n_proteins <- NULL
 
-  unique_or_not <- fsubset(input_data, !is.na(PG.ProteinAccessions)) |>
+  unique_or_not <- fsubset(input_data, !is.na(PG.ProteinAccessions) & !is.na(EG.TotalQuantity)) |>
     fmutate(is_unique = !grepl(";", PG.ProteinAccessions, fixed = TRUE))
 
   # get unique counts at each level with full dataset
