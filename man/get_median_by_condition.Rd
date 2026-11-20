@@ -4,13 +4,18 @@
 \alias{get_median_by_condition}
 \title{Get abundances by condition and peptide or protein}
 \usage{
-get_median_by_condition(input_data, group_by = c("peptide", "protein"))
+get_median_by_condition(
+  input_data,
+  group_by = c("Group", "Batch"),
+  level = c("peptide", "protein")
+)
 }
 \arguments{
 \item{input_data}{tidy proteome dataset, \code{data.table}}
 
-\item{group_by}{Whether to group abundances by \code{"peptide"} or \code{"protein"} in
-addition to the group/condition}
+\item{group_by}{Whether to compute medians by \code{"Group"} or \code{"Batch"}}
+
+\item{level}{Whether to compute medians by \code{"peptide"} or \code{"protein"}}
 }
 \value{
 \code{data.table} of median abundances by condition

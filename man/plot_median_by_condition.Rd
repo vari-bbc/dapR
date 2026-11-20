@@ -6,8 +6,8 @@
 \usage{
 plot_median_by_condition(
   input_data,
-  group_by = c("peptide", "protein"),
-  order_groups = NULL,
+  group_by = c("Group", "Batch"),
+  level = c("peptide", "protein"),
   re_blank = "PB|Process_Blank|Process Blank",
   pal = pals::tol(),
   blank_color = "#666666"
@@ -16,9 +16,9 @@ plot_median_by_condition(
 \arguments{
 \item{input_data}{Median abundances by peptide or protein}
 
-\item{group_by}{Median abundances by peptide or protein}
+\item{group_by}{Whether to compute medians by \code{"Group"} or \code{"Batch"}}
 
-\item{order_groups}{Vector of Group names to factor and order the \code{Group} column by}
+\item{level}{Whether to compute medians by \code{"peptide"} or \code{"protein"}}
 
 \item{re_blank}{Regular expression to identify blanks}
 
