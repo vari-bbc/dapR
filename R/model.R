@@ -19,3 +19,91 @@ get_dpc <- function(elist) {
   bg$cleanup()
   res
 }
+
+#' Get differentially abundant proteins
+#'
+#' See also `?limma::contrasts.fit` and `?limma::eBayes`
+#'
+#' @param elist protein-level EList produced by dpcQuant().
+#' @param contrasts Character vector of contrasts of interest (`A - B`) used to
+#' build the design matrix
+#' @param is_protein_level Whether this analysis is at the protein-level and
+#' not at the peptide level
+#' @param is_batched Whether the data contains batches
+#' @param is_paired Whether the data is paired
+#' @param re_pair Regular expression to identify pairs from the `Sample` name
+#' @inheritParams limma::eBayes trend robust
+#'
+#' @importFrom data.table rbindlist
+#' @importFrom stats setNames
+#'
+#' @return Combined `limma::topTable` for each contrast
+#' @export
+get_diff_abundance <- function(
+  elist,
+  contrasts,
+  is_protein_level,
+  is_batched,
+  is_paired,
+  re_pair = NULL,
+  plot = TRUE,
+  trend = TRUE,
+  robust = TRUE
+) {
+  if (is_batched && is.null(elist$targets$Batch)) {
+    cli::cli_abort("`is_batched` set to TRUE but `elist$targets` does not contain a `Batch` column")
+  }
+
+  # TODO: get this interaction working
+  if (is_paired && is_batched) {
+    cli::cli_abort("dapR does not currently support modelling both batches and pairs")
+  }
+
+  if (is_paired && is.null(re_pair)) {
+    cli::cli_abort(c(
+      "`re_pair` = NULL and `is_paired = TRUE`",
+      "Please provide an regular expression with `re_pair` to parse paired samples"
+    ))
+  }
+
+  group <- as.character(elist$targets$Group)
+  design <- stats::model.matrix(~ 0 + group)
+  colnames(design) <- gsub("group", "", colnames(design), fixed = TRUE)
+
+  de_args <- list(
+    y = elist,
+    design = design,
+    block = NULL,
+    sample.weights = TRUE,
+    plot = plot
+  )
+
+  if (is_paired) {
+    de_args[["block"]] <- stringi::stri_extract_first_regex(colnames(elist$E), re_pair)
+    cli::cli_alert_info("Using pairs as blocking variable")
+  } else if (is_batched) {
+    de_args[["block"]] <- elist$targets$Batch
+    cli::cli_alert_info("Using batches as blocking variable")
+  } else {
+    de_args[["sample.weights"]] <- FALSE
+    cli::cli_alert_info("Not using any blocking variables")
+  }
+
+  cli::cli_alert_info("Contrasts:")
+  cli::cli_ul(contrasts)
+  cli::cat_line()
+
+  fit <- do.call(limpa::dpcDE, de_args)
+  contrasts_to_fit <- limma::makeContrasts(contrasts = contrasts, levels = design)
+  fit_contrasts <- limma::contrasts.fit(fit, contrasts_to_fit)
+
+  ebayes_fit <- limma::eBayes(fit_contrasts, trend = trend, robust = robust)
+  tt_list <- lapply(contrasts, \(i) {
+    as.data.table(
+      limma::topTable(ebayes_fit, coef = i, n = Inf, confint = TRUE),
+      keep.rownames = ifelse(is_protein_level, "PG.ProteinAccessions", "EG.PrecursorId")
+    )
+  }) |>
+    setNames(contrasts)
+  rbindlist(tt_list, idcol = "Contrast")
+}
