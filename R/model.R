@@ -33,6 +33,7 @@ get_dpc <- function(elist) {
 #' @param is_paired Whether the data is paired
 #' @param re_pair Regular expression to identify pairs from the `Sample` name
 #' @inheritParams limma::eBayes trend robust
+#' @inheritParams limpa::dpcDE plot
 #'
 #' @importFrom data.table rbindlist
 #' @importFrom stats setNames

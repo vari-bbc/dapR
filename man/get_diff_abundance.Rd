@@ -31,6 +31,8 @@ not at the peptide level}
 
 \item{re_pair}{Regular expression to identify pairs from the \code{Sample} name}
 
+\item{plot}{should the variance trend be plotted?}
+
 \item{trend}{logical, should an intensity-dependent trend be allowed for the prior variance? If \code{FALSE} then the prior variance is constant. Alternatively, \code{trend} can be a row-wise numeric vector, which will be used as the covariate for the prior variance.}
 
 \item{robust}{logical, should the estimation of \code{df.prior} and \code{var.prior} be robustified against outlier sample variances?}
