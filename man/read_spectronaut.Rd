@@ -4,28 +4,29 @@
 \alias{read_spectronaut}
 \title{Read data from Spectronaut}
 \usage{
-read_spectronaut(filename, is_batched, re_condition)
+read_spectronaut(filename, re_condition = NULL)
 }
 \arguments{
 \item{filename}{File path to Spectronaut CSV file}
 
-\item{is_batched}{Whether there are batches in the data}
-
-\item{re_condition}{Regex to extract the Condition label}
+\item{re_condition}{Regex to extract the Condition label. If specified, this
+runs on top of what \code{limpa::readSpectronaut()} populates using the
+\code{R.Condition} column.}
 }
 \value{
 tidy \code{data.table} with
 \itemize{
-\item "R.FileName": filename of the raw data used to uniquely identify a sample,
-\item "EG.PrecursorId": Precursor name,
+\item "Sample": filename of the raw data used to uniquely identify a sample (from \code{R.FileName})
+\item "Group": The \code{R.Condition} column
+\item "EG.PrecursorId"
+\item "PG.ProteinAccessions"
+\item "PG.Genes"
 \item "PG.ProteinAccessions": Protein Accessions,
-\item "EG.Qvalue": Q value of the elution group,
-\item "EG.IsImputed": Whether the elution group data point is imputed,
-\item "Sample": Same as the FileName
-\item "Batch": Batch as
+\item "EG.TotalQuantity": intensities
 }
 }
 \description{
-Read data from Spectronaut
+Reads data using \code{limpa::readSpectronaut} and then tidies the resulting
+\code{EList} object for QC and filtering
 }
 \concept{import}
