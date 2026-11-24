@@ -55,7 +55,6 @@ get_diff_abundance <- function(
     cli::cli_abort("`is_batched` set to TRUE but `elist$targets` does not contain a `Batch` column")
   }
 
-  # TODO: get this interaction working
   if (is_paired && is_batched) {
     cli::cli_abort("dapR does not currently support modelling both batches and pairs")
   }
