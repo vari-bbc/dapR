@@ -109,7 +109,7 @@ get_diff_abundance <- function(
 }
 
 
-#' Annotate the differentially abundant proteins with their gene names
+#' Annotate the differentially abundant proteins with their gene names, fold change, and 2nd-gen p-values
 #'
 #' Only singular proteins are annotated. If there are mutliple accessions, the
 #' `gene` column value is `NA` to avoid inaccurate annotations.

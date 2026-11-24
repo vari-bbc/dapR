@@ -2,7 +2,7 @@
 % Please edit documentation in R/model.R
 \name{annotate_results}
 \alias{annotate_results}
-\title{Annotate the differentially abundant proteins with their gene names}
+\title{Annotate the differentially abundant proteins with their gene names, fold change, and 2nd-gen p-values}
 \usage{
 annotate_results(top_table, db, treat_fc_threshold = 1.25)
 }
