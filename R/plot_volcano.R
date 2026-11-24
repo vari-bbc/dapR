@@ -1,0 +1,159 @@
+#' Plot volcano for a single contrast
+#'
+#' @param top_table The `topTable` results from `pAdjustData()`
+#' @param contrast Contrast to plot
+#' @param sig_det The method to use to determine significance: p-value <
+#' `alpha_level` with FDR (`"fdr"`) or second-generation p-value == 0
+#' (`"sgpv"`)
+#' @param alpha_level Significance cutoff level
+#' @param ... Geom aesthetics passed to `volcano_plotter()`.
+#'
+#' @returns Volcano ggplot
+#'
+#' @importFrom ggplot2 labs theme element_text rel
+#'
+#' @export
+plot_volcano <- function(
+  top_table,
+  contrast,
+  sig_det = c("fdr", "sgpv"),
+  alpha_level = 0.05,
+  ...
+) {
+  pd <- get_volcano_data(top_table, contrast, sig_det, alpha_level)
+  volcano_plotter(pd, alpha_level, sig_det, ...) +
+    theme(plot.caption = element_text(size = rel(0.5)))
+}
+
+
+#' Produce volcano plot data for a single contrast
+#'
+#' @inheritParams plot_volcano
+#'
+#' @returns data.table ready for plotting with `volcano_plotter()`
+#'
+#' @importFrom collapse fsubset fmutate
+#'
+#' @export
+get_volcano_data <- function(
+  top_table,
+  contrast,
+  sig_det = c("fdr", "sgpv"),
+  alpha_level = 0.05
+) {
+  Contrast <- NULL
+  sig_det <- match.arg(sig_det)
+
+  pd <- fsubset(top_table, Contrast == contrast)
+  p_val_col <- switch(sig_det, "fdr" = "adj.P.Val", "sgpv" = "sg.P.Val")
+  pd$Direction <- annotate_sig(pd$logFC, pd[[p_val_col]], alpha_level, sig_det = sig_det)
+  pd
+}
+
+#' Helper to annotate change direction and significance for FDR and SGPV
+#'
+#' @param logFC vector of log2 fold changes
+#' @param p_val vector of FDR or second-generation p-values
+#' @param fdr_threshold Significance threshold for FDR significance
+#' @inheritParams plot_volcano sig_det
+#'
+#' @importFrom data.table fcase
+#'
+#' @return Vector of "Up-" and "Down-regulated", or "NS"
+#' @export
+annotate_sig <- function(logFC, p_val, fdr_threshold, sig_det = c("fdr", "sgpv")) {
+  is_sig <- switch(sig_det, "fdr" = p_val < fdr_threshold, "sgpv" = p_val == 0)
+  fcase(
+    logFC > 0 & is_sig , "Up regulated"   ,
+    logFC < 0 & is_sig , "Down regulated" ,
+    default = "NS"
+  )
+}
+
+#' Volcano plot
+#'
+#' @param pd Plot data produced by `volcano_data()`
+#' @param alpha_level Significance cutoff level
+#' @param sig_det P-value adjustment to determine significance: `"fdr"` or second
+#' generation p-value (`"sgpv"`)
+#' @param point_colors Named vector of colors for `"Up regulated"`, `"Down
+#' regulated"`, and `"NS"` points
+#' @param point_size Size of the `ggplot2::geom_point()`
+#' @param point_alpha The transparency of the [`ggplot2::geom_point()`]
+#' @param interactive Whether to plot as interactive with `ggiraph::geom_point_interactive()`
+#' @returns Volcano ggplot
+#'
+#' @importFrom ggplot2 ggplot aes geom_point labs scale_color_manual theme
+#' @importFrom ggrepel geom_text_repel
+#' @importFrom rlang .data
+#'
+#' @export
+#' @keywords internal
+volcano_plotter <- function(
+  pd,
+  alpha_level,
+  sig_det = c("fdr", "sgpv"),
+  point_colors = c(
+    "Up regulated" = "#276419",
+    "Down regulated" = "#8E0152",
+    "NS" = "grey"
+  ),
+  point_size = 2,
+  point_alpha = 0.7,
+  interactive = FALSE
+) {
+  sig_det <- match.arg(sig_det)
+  sig_det_col <- switch(sig_det, "fdr" = "adj.P.Val", "sgpv" = "sg.P.Val")
+
+  gene <- Direction <- NULL
+
+  ggplot(
+    pd,
+    aes(
+      x = .data$logFC,
+      y = -log10(.data$adj.P.Val),
+      color = .data$Direction,
+      label = .data$gene
+    )
+  ) +
+    geom_point(size = point_size) +
+    geom_text_repel(
+      data = pd[!is.na(gene) & Direction != "NS"],
+      aes(label = .data$gene),
+      show.legend = FALSE,
+      max.overlaps = 10,
+      size = 4
+    ) +
+    scale_color_manual(values = point_colors) +
+    labs(
+      x = expression(log[2] ~ FC),
+      y = expression(-log[10] ~ "(FDR)"),
+      subtitle = pd$Contrast[1],
+      title = paste("Volcano colored by", toupper(sig_det)),
+      caption = paste("Significance was determined using", toupper(sig_det)),
+      color = "Direction"
+    ) +
+    theme(legend.position = "top")
+}
+
+#' Plot volcanoes for all input contrasts
+#'
+#' @inheritParams plot_volcano -contrast
+#' @inheritDotParams plot_volcano
+#' @param contrasts Vector of contrasts to plot
+#'
+#' @returns A list of plots
+#'
+#' @importFrom stats setNames
+#'
+#' @export
+plot_all_volcanoes <- function(
+  top_table,
+  contrasts,
+  sig_det = c("fdr", "sgpv"),
+  alpha_level = 0.05,
+  ...
+) {
+  plots <- lapply(contrasts, \(x) plot_volcano(top_table, x, sig_det, alpha_level, ...))
+  setNames(plots, contrasts)
+}
