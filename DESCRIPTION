@@ -28,6 +28,7 @@ Imports:
   readxl,
   rlang,
   scales,
+  sgpv,
   stringi,
 Suggests:
   knitr,
