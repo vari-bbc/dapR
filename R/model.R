@@ -108,3 +108,57 @@ get_diff_abundance <- function(
     setNames(contrasts)
   rbindlist(tt_list, idcol = "Contrast")
 }
+
+
+#' Annotate the differentially abundant proteins with their gene names
+#'
+#' Only singular proteins are annotated. If there are mutliple accessions, the
+#' `gene` column value is `NA` to avoid inaccurate annotations.
+#'
+#' @param top_table Output of `limma::topTable`
+#' @param db The annotation database to use such as org.Hs.eg.db
+#' @param treat_fc_threshold The fold-change threshold used to define
+#' second-generation p-values
+#' @inheritParams AnnotationDbi::mapIds keytype column multiVals
+#'
+#' @return The `top_table` with a gene column corresponding to the protein
+#' accessions
+#'
+#' @importFrom collapse fmutate join
+#' @importFrom data.table data.table fcase
+#'
+#' @export
+annotate_results <- function(
+  top_table,
+  db,
+  treat_fc_threshold = 1.25,
+  column = "SYMBOL",
+  keytype = "UNIPROT",
+  multiVals = "first"
+) {
+  logFC <- adj.P.Val <- CI.L <- CI.R <- PG.ProteinAccessions <- NULL
+
+  top_table <- fmutate(
+    top_table,
+    "absFC" = 2^logFC,
+    "sg.P.Val" = sgpv::sgpvalue(
+      est.lo = CI.L,
+      est.hi = CI.R,
+      null.lo = log2(1 / treat_fc_threshold),
+      null.hi = log2(treat_fc_threshold)
+    )$p.delta,
+    "uniprot" = sub("-.*", "", PG.ProteinAccessions)
+  )
+
+  mapping <- AnnotationDbi::mapIds(
+    get(db),
+    keys = top_table$uniprot,
+    column = "SYMBOL",
+    keytype = "UNIPROT",
+    multiVals = "first"
+  ) |>
+    data.table(gene = _, keep.rownames = "uniprot")
+  res <- join(top_table, mapping, on = "uniprot", verbose = 0)
+  res$uniprot <- NULL
+  res
+}
