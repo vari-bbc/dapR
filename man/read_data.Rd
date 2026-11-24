@@ -2,33 +2,45 @@
 % Please edit documentation in R/read_data.R
 \name{read_data}
 \alias{read_data}
-\title{Read proteomics data}
+\title{Import proteomics data}
 \usage{
 read_data(
   filename,
-  type = c("spectronaut", "pd", "proteome discover"),
+  type = c("spectronaut", "pd"),
   is_batched = NULL,
   re_batch = NULL,
   re_condition = NULL,
-  group_order = NULL
+  re_sample_id = NULL,
+  group_order = NULL,
+  ...
 )
 }
 \arguments{
 \item{filename}{File path to Spectronaut or Proteome Discover data}
 
-\item{type}{The proteomics software used to produce the input data}
+\item{type}{The proteomics software used to produce the input data
+\code{"spectronaut"} or Proteome Discover (\code{"pd"})}
 
 \item{is_batched}{Whether there are batches in the data}
 
 \item{re_batch}{Regular expression used to extract batch identifier}
 
 \item{re_condition}{Regular expression used to extract condition identifier
-from proteome discover into a \code{Group} column. With Spectronaut, it uses the
-\code{R.Condition} column.}
+from proteome discover into a \code{Group} column. With Spectronaut, it formats
+the \code{R.Condition} column.}
+
+\item{re_sample_id}{Regular expression used to extract Sample IDs to replace
+the default \code{Sample} values}
 
 \item{group_order}{Levels to set the \code{Group} column for downstream plotting}
+
+\item{...}{Additional arguments to \code{read_spectronaut()}}
 }
 \description{
-Read proteomics data
+Handles import from Spectronaut and Proteome Discover. Dispatches the
+required reader function to read data and adds batch identifiers if present.
+Can also format the condition and sample names and set the levels of the
+\code{Group} column that get carried into the downsteram analysis and
+visualization.
 }
 \concept{import}

@@ -1,7 +1,6 @@
 #' Read data from Proteome Discover
 #'
 #' @param filename File path to Proteome Discover `.xlsx` file
-#' @param is_batched Whether there are batches in the data
 #' @param re_condition Regex to extract the Condition label
 #'
 #' @importFrom data.table setcolorder setDT setnames
@@ -18,8 +17,8 @@
 #'
 #' @export
 #' @concept import
-read_proteome_discover <- function(filename, is_batched, re_condition) {
-  Sample <- R.FileName <- NULL
+read_proteome_discover <- function(filename, re_condition) {
+  Sample <- R.FileName <- EG.TotalQuantity <- NULL
   raw <- setDT(readxl::read_excel(filename)) |>
     setnames(
       c("Annotated Sequence", "Protein Accessions", "q-Value"),
@@ -34,7 +33,8 @@ read_proteome_discover <- function(filename, is_batched, re_condition) {
         stringi::stri_extract_first_regex(Sample, re_condition),
         "[^A-Za-z1-9]+",
         "_"
-      )
+      ),
+      "EG.TotalQuantity" = log2(EG.TotalQuantity),
     )
 
   fselect(

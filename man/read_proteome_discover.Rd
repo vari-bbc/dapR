@@ -4,12 +4,10 @@
 \alias{read_proteome_discover}
 \title{Read data from Proteome Discover}
 \usage{
-read_proteome_discover(filename, is_batched, re_condition)
+read_proteome_discover(filename, re_condition)
 }
 \arguments{
 \item{filename}{File path to Proteome Discover \code{.xlsx} file}
-
-\item{is_batched}{Whether there are batches in the data}
 
 \item{re_condition}{Regex to extract the Condition label}
 }

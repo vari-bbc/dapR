@@ -1,13 +1,23 @@
-#' Read proteomics data
+#' Import proteomics data
+#'
+#' Handles import from Spectronaut and Proteome Discover. Dispatches the
+#' required reader function to read data and adds batch identifiers if present.
+#' Can also format the condition and sample names and set the levels of the
+#' `Group` column that get carried into the downsteram analysis and
+#' visualization.
 #'
 #' @param filename File path to Spectronaut or Proteome Discover data
 #' @param type The proteomics software used to produce the input data
+#' `"spectronaut"` or Proteome Discover (`"pd"`)
 #' @param is_batched Whether there are batches in the data
 #' @param re_batch Regular expression used to extract batch identifier
 #' @param re_condition Regular expression used to extract condition identifier
-#' from proteome discover into a `Group` column. With Spectronaut, it uses the
-#' `R.Condition` column.
+#' from proteome discover into a `Group` column. With Spectronaut, it formats
+#' the `R.Condition` column.
+#' @param re_sample_id Regular expression used to extract Sample IDs to replace
+#' the default `Sample` values
 #' @param group_order Levels to set the `Group` column for downstream plotting
+#' @param ... Additional arguments to `read_spectronaut()`
 #'
 #' @importFrom collapse funique
 #' @importFrom data.table setcolorder
@@ -16,17 +26,14 @@
 #' @export
 read_data <- function(
   filename,
-  type = c(
-    "spectronaut",
-    "pd",
-    "proteome discover"
-  ),
+  type = c("spectronaut", "pd"),
   is_batched = NULL,
   re_batch = NULL,
   re_condition = NULL,
-  group_order = NULL
+  re_sample_id = NULL,
+  group_order = NULL,
+  ...
 ) {
-  Sample <- EG.TotalQuantity <- NULL
   type <- tolower(match.arg(type))
 
   stopifnot(
@@ -35,18 +42,11 @@ read_data <- function(
   stopifnot("Please specify batch regex with `re_batch`" = !is.null(re_batch))
   stopifnot("Please specify condition or group regex with `re_condition`" = !is.null(re_condition))
 
-  reader_fun <- switch(
+  res <- switch(
     type,
-    "spectronaut" = read_spectronaut,
-    "pd" = read_proteome_discover,
-    "proteome discover" = read_proteome_discover
+    "spectronaut" = read_spectronaut(filename),
+    "pd" = read_proteome_discover(filename, re_condition)
   )
-  res <- reader_fun(
-    filename = filename,
-    is_batched = is_batched,
-    re_condition = re_condition
-  )
-  res$`EG.TotalQuantity` <- log2(res$`EG.TotalQuantity`)
 
   if (is_batched) {
     res$Batch <- stringi::stri_extract_first_regex(res$Sample, re_batch)
@@ -61,9 +61,13 @@ read_data <- function(
     if (!all(group_presence)) {
       cli::cli_alert_danger("Groups in dataset not in `group_order`:")
       cli::cli_ul(unique_groups[!group_presence])
-      stop("`group_order` does not contain all groups in dataset")
+      cli::cli_abort("`group_order` does not contain all groups in dataset")
     }
     res$Group <- factor(res$Group, levels = group_order)
+  }
+
+  if (!is.null(re_sample_id)) {
+    res$Sample <- stringi::stri_extract_first_regex(res$Sample, re_sample_id)
   }
   res
 }
