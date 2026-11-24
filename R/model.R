@@ -115,7 +115,9 @@ get_diff_abundance <- function(
 #' `gene` column value is `NA` to avoid inaccurate annotations.
 #'
 #' @param top_table Output of `limma::topTable`
-#' @param db The annotation database to use such as org.Hs.eg.db
+#' @param db The annotation database to use such as org.Hs.eg.db. This package
+#' must be installed or the function will prompt for its installation when run
+#' interactively.
 #' @param treat_fc_threshold The fold-change threshold used to define
 #' second-generation p-values
 #' @inheritParams AnnotationDbi::mapIds keytype column multiVals
@@ -135,6 +137,8 @@ annotate_results <- function(
   keytype = "UNIPROT",
   multiVals = "first"
 ) {
+  rlang::check_installed(db, reason = "to annotate proteins with their corresponding genes")
+
   logFC <- adj.P.Val <- CI.L <- CI.R <- PG.ProteinAccessions <- NULL
 
   top_table <- fmutate(
@@ -150,7 +154,7 @@ annotate_results <- function(
   )
 
   mapping <- AnnotationDbi::mapIds(
-    get(db),
+    utils::getFromNamespace(db, db),
     keys = top_table$uniprot,
     column = "SYMBOL",
     keytype = "UNIPROT",

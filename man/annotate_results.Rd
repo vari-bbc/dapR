@@ -16,7 +16,9 @@ annotate_results(
 \arguments{
 \item{top_table}{Output of \code{limma::topTable}}
 
-\item{db}{The annotation database to use such as org.Hs.eg.db}
+\item{db}{The annotation database to use such as org.Hs.eg.db. This package
+must be installed or the function will prompt for its installation when run
+interactively.}
 
 \item{treat_fc_threshold}{The fold-change threshold used to define
 second-generation p-values}
