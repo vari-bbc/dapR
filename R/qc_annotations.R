@@ -58,7 +58,9 @@ get_annotation_table <- function(counts) {
     values = "n_peptides"
   )
   setnames(peptides_by_unique, c("FALSE", "TRUE"), c("Non-unique peptides", "Unique peptides"))
-  res <- join(peptides_by_unique, counts$n_proteins_by_group, on = c("Sample", "Group"), verbose = FALSE)
+  annot_table <- join(peptides_by_unique, counts$n_proteins_by_group, on = c("Sample", "Group"), verbose = FALSE)
+  setnames(annot_table, "n_proteins", "Unique proteins")
+  annot_table
 }
 
 #' Plot uniquely annotated features
