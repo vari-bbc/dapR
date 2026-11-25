@@ -120,6 +120,7 @@ get_diff_abundance <- function(
 #' interactively.
 #' @param treat_fc_threshold The fold-change threshold used to define
 #' second-generation p-values
+#' @inheritParams AnnotationDbi::mapIds keytype column multiVals
 #'
 #' @return The `top_table` with a gene column corresponding to the protein
 #' accessions
@@ -131,7 +132,10 @@ get_diff_abundance <- function(
 annotate_results <- function(
   top_table,
   db,
-  treat_fc_threshold = 1.25
+  treat_fc_threshold = 1.25,
+  column = "SYMBOL",
+  keytype = "UNIPROT",
+  multiVals = "first"
 ) {
   rlang::check_installed(db, reason = "to annotate proteins with their corresponding genes")
 
@@ -152,9 +156,9 @@ annotate_results <- function(
   mapping <- AnnotationDbi::mapIds(
     utils::getFromNamespace(db, db),
     keys = top_table$uniprot,
-    column = "SYMBOL",
-    keytype = "UNIPROT",
-    multiVals = "first"
+    column = column,
+    keytype = keytype,
+    multiVals = multiVals
   ) |>
     data.table(gene = _, keep.rownames = "uniprot")
   res <- join(top_table, mapping, on = "uniprot", verbose = 0)
