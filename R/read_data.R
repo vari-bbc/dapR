@@ -17,7 +17,7 @@
 #' @param re_sample_id Regular expression used to extract Sample IDs to replace
 #' the default `Sample` values
 #' @param group_order Levels to set the `Group` column for downstream plotting
-#' @param ... Additional arguments to `read_spectronaut()`
+#' @param exclude Samples to exclude from the dataset
 #'
 #' @importFrom collapse funique
 #' @importFrom data.table setcolorder
@@ -32,7 +32,7 @@ read_data <- function(
   re_condition = NULL,
   re_sample_id = NULL,
   group_order = NULL,
-  ...
+  exclude = NULL
 ) {
   type <- tolower(match.arg(type))
 
@@ -47,6 +47,10 @@ read_data <- function(
     "spectronaut" = read_spectronaut(filename),
     "pd" = read_proteome_discover(filename, re_condition)
   )
+
+  if (!is.null(exclude)) {
+    res <- fsubset(res, Sample %notin% exclude)
+  }
 
   if (is_batched) {
     res$Batch <- stringi::stri_extract_first_regex(res$Sample, re_batch)

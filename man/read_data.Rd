@@ -12,7 +12,7 @@ read_data(
   re_condition = NULL,
   re_sample_id = NULL,
   group_order = NULL,
-  ...
+  exclude = NULL
 )
 }
 \arguments{
@@ -34,7 +34,7 @@ the default \code{Sample} values}
 
 \item{group_order}{Levels to set the \code{Group} column for downstream plotting}
 
-\item{...}{Additional arguments to \code{read_spectronaut()}}
+\item{exclude}{Samples to exclude from the dataset}
 }
 \description{
 Handles import from Spectronaut and Proteome Discover. Dispatches the
