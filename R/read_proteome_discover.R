@@ -34,7 +34,7 @@ read_proteome_discover <- function(filename, re_condition) {
         "[^A-Za-z1-9]+",
         "_"
       ),
-      "EG.TotalQuantity" = log2(EG.TotalQuantity),
+      "EG.TotalQuantity" = log2(EG.TotalQuantity)
     )
 
   fselect(
