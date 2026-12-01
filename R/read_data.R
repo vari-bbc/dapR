@@ -8,7 +8,7 @@
 #'
 #' @param filename File path to Spectronaut or Proteome Discover data
 #' @param type The proteomics software used to produce the input data
-#' `"spectronaut"` or Proteome Discover (`"pd"`)
+#' `"spectronaut"` or `"Proteome Discover"`
 #' @param is_batched Whether there are batches in the data
 #' @param re_batch Regular expression used to extract batch identifier
 #' @param re_condition Regular expression used to extract condition identifier
@@ -26,7 +26,7 @@
 #' @export
 read_data <- function(
   filename,
-  type = c("spectronaut", "pd"),
+  type = c("Spectronaut", "Proteome Discoverer"),
   is_batched = NULL,
   re_batch = NULL,
   re_condition = NULL,
@@ -45,7 +45,7 @@ read_data <- function(
   res <- switch(
     type,
     "spectronaut" = read_spectronaut(filename),
-    "pd" = read_proteome_discover(filename, re_condition)
+    "proteome discoverer" = read_proteome_discover(filename, re_condition)
   )
 
   if (!is.null(exclude)) {

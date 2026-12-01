@@ -6,7 +6,7 @@
 \usage{
 read_data(
   filename,
-  type = c("spectronaut", "pd"),
+  type = c("Spectronaut", "Proteome Discoverer"),
   is_batched = NULL,
   re_batch = NULL,
   re_condition = NULL,
@@ -19,7 +19,7 @@ read_data(
 \item{filename}{File path to Spectronaut or Proteome Discover data}
 
 \item{type}{The proteomics software used to produce the input data
-\code{"spectronaut"} or Proteome Discover (\code{"pd"})}
+\code{"spectronaut"} or \code{"Proteome Discover"}}
 
 \item{is_batched}{Whether there are batches in the data}
 
