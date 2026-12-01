@@ -22,16 +22,21 @@ plot_abundance_heatmap <- function(
   re_blank = "PB|Process_Blank|Process Blank",
   ...
 ) {
-  anno_df <- elist$targets
   annotation_colors <- list(
     Group = get_annotation_colors(elist$targets, "Group", group_pal, blank_color, re_blank),
     Batch = get_annotation_colors(elist$targets, "Batch", batch_pal, blank_color, re_blank)
   )
 
+  if ("SampleID" %in% colnames(elist$targets)) {
+    colnames(elist$E) <- elist$targets[colnames(elist$E), "SampleID"]
+    rownames(elist$targets) <- elist$targets$SampleID
+    elist$targets$SampleID <- NULL
+  }
+
   tryCatch(
     .plot_heatmap(
       elist$E,
-      annotation_col = anno_df,
+      annotation_col = elist$targets,
       annotation_colors = annotation_colors,
       ...
     ),
@@ -47,7 +52,7 @@ plot_abundance_heatmap <- function(
       zvf <- filter_zero_var(elist)
       .plot_heatmap(
         zvf$E,
-        annotation_col = anno_df,
+        annotation_col = elist$targets,
         annotation_colors = annotation_colors,
         ...
       )
