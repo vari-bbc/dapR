@@ -38,10 +38,9 @@ make_elist <- function(input_data) {
     )
   )
 
-  target_cols <- c("Sample", "Group")
-  if ("Batch" %in% colnames(input_data)) {
-    target_cols <- c(target_cols, "Batch")
-  }
+  extra_cols <- c("Batch", "SampleID")
+  extra_present <- extra_cols %in% colnames(input_data)
+  target_cols <- c(c("Sample", "Group"), extra_cols[extra_present])
   targets <- get_vars(input_data, target_cols) |> funique()
   setDF(targets, rownames = as.character(targets$Sample))
   targets[["Sample"]] <- NULL
