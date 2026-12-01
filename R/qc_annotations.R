@@ -72,8 +72,6 @@ get_annotation_table <- function(counts) {
 #' based on whether the annotation `"is_unique"` at the Sample level
 #' @param label_counts Whether to add the counts as labels above the bars
 #' @param facet_batch Whether to add faceting if batches are present
-#' @param re_sample A regular expression applied to the sample column to format
-#' the x axis in the plot
 #'
 #' @return `ggplot` bar plot of protein and peptide counts colored by uniqueness
 #'
@@ -88,7 +86,6 @@ plot_annotations <- function(
   color_by = c("Group", "is_unique"),
   label_counts = FALSE,
   facet_batch = FALSE,
-  re_sample = NULL,
   re_blank = "PB|Process_Blank|Process Blank",
   pal = pals::tol(),
   blank_color = "#666666"
@@ -120,7 +117,14 @@ plot_annotations <- function(
     re_blank = re_blank
   )
 
-  p <- ggplot(counts, aes(x = .data$Sample, y = .data[[kind_col]], fill = .data[[color_by]])) +
+  # use SampleID if available and order like Group
+  x_axis <- ifelse(is.null(counts$SampleID), "Sample", "SampleID")
+  counts[[x_axis]] <- factor(
+    counts[[x_axis]],
+    levels = counts[[x_axis]][rev(order(counts$Group))]
+  )
+
+  p <- ggplot(counts, aes(x = .data[[x_axis]], y = .data[[kind_col]], fill = .data[[color_by]])) +
     geom_bar(stat = "identity", position = "dodge") +
     labs(
       y = NULL,
@@ -139,10 +143,6 @@ plot_annotations <- function(
         ncol = 1,
         strip.position = "left"
       )
-  }
-
-  if (!is.null(re_sample)) {
-    p <- p + scale_x_discrete(labels = \(x) stringi::stri_extract_first_regex(x, re_sample))
   }
 
   if (label_counts) {
