@@ -117,11 +117,12 @@ plot_annotations <- function(
     re_blank = re_blank
   )
 
-  # use SampleID if available and order like Group
-  x_axis <- ifelse(is.null(counts$SampleID), "Sample", "SampleID")
+  # use SampleID if available and order like Group, using only unique levels
+  x_axis <- ifelse(is.null(counts$SampleID) || color_by == "is_unique", "Sample", "SampleID")
+  sample_map <- unique(fselect(counts, c(x_axis, "Group")))
   counts[[x_axis]] <- factor(
     counts[[x_axis]],
-    levels = counts[[x_axis]][rev(order(counts$Group))]
+    levels = sample_map[[x_axis]][rev(order(sample_map$Group))]
   )
 
   p <- ggplot(counts, aes(x = .data[[x_axis]], y = .data[[kind_col]], fill = .data[[color_by]])) +
