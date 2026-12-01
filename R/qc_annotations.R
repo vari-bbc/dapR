@@ -31,11 +31,12 @@ count_annotations <- function(input_data) {
     n_peptides_by_group = fsummarise(by_group, n_peptides = fsum(n_peptides)),
     n_proteins_by_group = fsummarise(by_group, n_proteins = fsum(n_proteins))
   )
-  if ("Batch" %in% colnames(input_data)) {
-    batches <- funique(fselect(input_data, c("Sample", "Batch")))
-    counts_list <- Map(\(d) join(d, batches, on = "Sample", verbose = 0), counts_list)
-  }
-  counts_list
+
+  # Batch and SampleID are optional so add them if present
+  extra_cols <- c("Batch", "SampleID")
+  extra_present <- extra_cols %in% colnames(input_data)
+  extras <- funique(fselect(input_data, c("Sample", extra_cols[extra_present])))
+  Map(\(d) join(d, extras, on = "Sample", verbose = 0), counts_list)
 }
 
 
