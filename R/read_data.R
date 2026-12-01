@@ -71,7 +71,7 @@ read_data <- function(
   }
 
   if (!is.null(re_sample_id)) {
-    res$Sample <- stringi::stri_extract_first_regex(res$Sample, re_sample_id)
+    res$SampleID <- stringi::stri_extract_first_regex(res$Sample, re_sample_id)
   }
   res
 }
