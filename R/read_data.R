@@ -4,7 +4,8 @@
 #' required reader function to read data and adds batch identifiers if present.
 #' Can also format the condition and sample names and set the levels of the
 #' `Group` column that get carried into the downsteram analysis and
-#' visualization.
+#' visualization. Identifies dashes in the Group or Condition names and
+#' replaces with underscores.
 #'
 #' @param filename File path to Spectronaut or Proteome Discover data
 #' @param type The proteomics software used to produce the input data
@@ -19,7 +20,7 @@
 #' @param group_order Levels to set the `Group` column for downstream plotting
 #' @param exclude Samples to exclude from the dataset
 #'
-#' @importFrom collapse funique
+#' @importFrom collapse funique get_vars
 #' @importFrom data.table setcolorder
 #'
 #' @concept import
@@ -48,10 +49,21 @@ read_data <- function(
     "proteome discoverer" = read_proteome_discover(filename, re_condition)
   )
 
+  # EXCLUSIONS
   if (!is.null(exclude)) {
     res <- fsubset(res, Sample %notin% exclude)
   }
 
+  # CLEAN UP '-' with '_'
+  unique_groups <- funique(res[["Group"]])
+  dashed <- grepl("-", unique_groups, fixed = TRUE)
+  if (any(dashed)) {
+    cli::cli_alert_danger(c("Found '-' in Group names: {.val {unique_groups[dashed]}}"))
+    get_vars(res, "Group") <- gsub("-", "_", res[["Group"]], fixed = TRUE)
+    cli::cli_alert_info("Replaced {.val -} characters with {.val _}")
+  }
+
+  # BATCHES
   if (is_batched) {
     res$Batch <- stringi::stri_extract_first_regex(res$Sample, re_batch)
     setcolorder(res, "Batch", after = "Group")
@@ -59,6 +71,7 @@ read_data <- function(
     cli::cli_alert_info("`is_batched` is set to FALSE: batch column will not be populated")
   }
 
+  # ORDER GROUP FACTOR
   if (!is.null(group_order)) {
     unique_groups <- funique(res$Group)
     group_presence <- unique_groups %in% group_order
@@ -70,6 +83,7 @@ read_data <- function(
     res$Group <- factor(res$Group, levels = group_order)
   }
 
+  # PROCESS SAMEPLE ID
   if (!is.null(re_sample_id)) {
     res$SampleID <- stringi::stri_extract_first_regex(res$Sample, re_sample_id)
   }

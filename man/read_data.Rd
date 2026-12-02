@@ -41,6 +41,7 @@ Handles import from Spectronaut and Proteome Discover. Dispatches the
 required reader function to read data and adds batch identifiers if present.
 Can also format the condition and sample names and set the levels of the
 \code{Group} column that get carried into the downsteram analysis and
-visualization.
+visualization. Identifies dashes in the Group or Condition names and
+replaces with underscores.
 }
 \concept{import}
