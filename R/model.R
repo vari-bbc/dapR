@@ -91,6 +91,9 @@ get_diff_abundance <- function(
 
   cli::cli_alert_info("Contrasts:")
   cli::cli_ul(contrasts)
+
+  # CHECK FOR '-'
+  contrasts <- verify_contrasts(contrasts, funique(elist$targets$Group))
   cli::cat_line()
 
   fit <- do.call(limpa::dpcDE, de_args)
@@ -108,6 +111,35 @@ get_diff_abundance <- function(
   rbindlist(tt_list, idcol = "Contrast")
 }
 
+#' Verify contrast formatting and group existence in data
+#'
+#' Dashes can only be between groups to indicate the contrast. A_1 - B_1 not
+#' A-1 - B-1. The contrast dashes should be surrounded by a space character.
+#'
+#' @param contrasts A vector of contrast strings
+#' @param data_groups The set of Groups or conditions in the data, e.g. elist$targets$Groups
+#'
+#' @return contrasts, same as input if it doesn't have any '-', else with '-'
+#' in group names replaced with '_'
+#' @keywords internal
+verify_contrasts <- function(contrasts, data_groups) {
+  check_contrasts(contrasts, print = FALSE)
+  contrast_groups <- gsub("\\(|\\)", "", contrasts) |>
+    strsplit(" - ") |>
+    unlist() |>
+    funique()
+
+  present_groups <- contrast_groups %in% data_groups
+  if (all(present_groups)) {
+    cli::cli_alert_success("All contrast groups are present in the data")
+  } else {
+    cli::cli_abort(c(
+      "Not all contrast groups are found in the data: ",
+      "{.val {contrast_groups[!present_groups]}}"
+    ))
+  }
+  contrasts
+}
 
 #' Annotate the differentially abundant proteins with their gene names, fold change, and 2nd-gen p-values
 #'
