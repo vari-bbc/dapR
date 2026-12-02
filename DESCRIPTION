@@ -30,6 +30,7 @@ Imports:
   scales,
   sgpv,
   stringi,
+  yaml
 Suggests:
   knitr,
   testthat

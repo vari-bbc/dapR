@@ -26,6 +26,7 @@ export(read_config)
 export(read_data)
 export(read_proteome_discover)
 export(read_spectronaut)
+export(validate_config)
 export(volcano_plotter)
 importClassesFrom(limma,EList)
 importFrom(collapse,

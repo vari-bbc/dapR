@@ -1,0 +1,58 @@
+project:
+  name: "Project_Name-VBCS-0000"
+  seed: 42
+  processor: Spectronaut              # Must be one of Spectronaut, Proteome Discoverer
+
+# string
+paths:
+  data:                               # REQUIRED: input datasets
+    raw_file: inst/extdata/spectronaut.tsv
+  metadata:
+    sample_form_xlsx:
+    sample_intake_form:
+    gels:                             # OPTIONAL: Paths to gel images
+  results:                            # OPTIONAL: Paths to write results to
+    dpc_fit_rds:
+    protein_quant_rds:
+    top_table_rds:
+    top_table_csv:
+    volcano_rds:
+
+experiment:
+  batched: false
+  paired: false
+
+# string: regular expressions and identifiers
+sample_parsing:
+  re_batch:                           # to extract batch identifier
+  re_pair:                            # to extract batch identifier
+  re_sample_id:                       # to extract sample ids from longer sample names
+  re_blank:                           # to identify blank samples
+  re_condition:                       # to extract condition from samples
+  excluded_samples:                   # Sample names to exclude, as written in the dataset
+
+# string: column names used for data after reading
+columns:
+  feature: "EG.PrecursorId"
+  intensity: "EG.TotalQuantity (Settings)"
+  protein_accession: "PG.ProteinAccessions"
+  q_value: "q-Value"
+  imputed: "EG.IsImputed"
+
+analysis:
+  # if this is false the workflow will not filter non unique protein annotations
+  remove_multiply_identified: false
+  # if this is false the workflow will not make protein level comparisons
+  protein_level: true
+  custom_plotting_order:
+  groups:
+    # reference: "N2-Eluent"
+  contrasts:
+    - "A - B"                   # must have a space surrounding the '-'
+    # - "(A - B) - (C - D)"     # for delta-delta contrasts
+  blocking_variable: "batch variable goes here"
+  blank_fold_change_threshold: 3
+  treat_fold_change_threshold: 1.25
+  organism_annotation_package: "org.Hs.eg.db"
+  organism_keytype: "UNIPROT"
+  organism_column: "SYMBOL"
