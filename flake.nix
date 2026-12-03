@@ -33,6 +33,7 @@
         scales
         sgpv
         stringi
+        yaml
       ];
 
       Suggests = with pkgs.rPackages; [
@@ -44,7 +45,6 @@
         devtools
         htmltools
         pkgdown
-        rhub
         roxygen2
         usethis
       ];
@@ -68,7 +68,7 @@
       packages.default = R-package;
       devShells.default = pkgs.mkShell {
           inputsFrom = pkgs.lib.singleton R-package; # adds the package build inputs to the dev shell
-          packages = pkgs.lib.singleton devDeps;     # development tools like LSPs go here
+          packages = pkgs.lib.singleton devDeps ++ rDevDeps;     # development tools like LSPs go here
           shellHook =                                # location to install to test package
           ''
             mkdir -p "$PWD/.R"
