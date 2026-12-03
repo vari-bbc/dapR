@@ -14,16 +14,24 @@
       ];
 
       Imports = with pkgs.rPackages; [
+        AnnotationDbi
+        callr
         cli
         collapse
         data_table
         ggforce
         ggplot2
+        ggrepel
+        glue
         limpa
         limma
+        matrixStats
         pals
+        pheatmap
         readxl
         rlang
+        scales
+        sgpv
         stringi
       ];
 
@@ -44,19 +52,16 @@
       devDeps = with pkgs; [
         checkbashisms
         html-tidy
-        texlive.combined.scheme-basic
+        texliveSmall
       ];
 
       # default package
-      rBuildInputs = [ ];
-      rPropagatedBuildInputs = [ LinkingTo Imports Suggests ];
-      rNativeBuildInputs = with pkgs; [ ];
+      rPropagatedBuildInputs = LinkingTo ++ Imports ++ Suggests;
 
       R-package = pkgs.rPackages.buildRPackage {
         name = "R-package";
         src = self;
-        nativeBuildInputs = rNativeBuildInputs;
-        propagatedBuildInputs = [ rPropagatedBuildInputs ];
+        propagatedBuildInputs = rPropagatedBuildInputs;
       };
 
     in {
