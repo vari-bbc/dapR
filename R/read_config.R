@@ -122,18 +122,35 @@ check_data_paths <- function(data_path) {
 }
 
 
-#' Parse contrasts and check for delta-deltas
+#' Check contrast formatting and inform about delta-deltas
 #'
 #' @param contrasts A vector of contrasts strings in the form `A - B`
 #'
 #' @return None, provides errors and messages
 #' @keywords internal
-check_contrasts <- function(contrasts) {
-  del_del <- unlist(Map(\(x) length(x) > 2, strsplit(contrasts, " - ", fixed = TRUE)))
-  bad_names <- grepl("[[:alnum:]]-[[:alnum:]]", contrasts)
+check_contrasts <- function(contrasts, print = TRUE) {
+  bad_names <- grepl("[[:alnum:]]-|-[[:alnum:]]|,", contrasts)
+  if (any(bad_names)) {
+    cli::cli_abort(c(
+      "Got badly formatted contrasts with dashes or commas in group names:",
+      "x" = "{.val {contrasts[bad_names]}}",
+      "x" = "Dashes may be present only between groups to compare and must be flanked by one space",
+      "i" = "Replace all dashes in contrast group names to underscore '_', leaving dashes only to represent a contrast",
+      "i" = "{.fun read_data} will replace these dashes and commas with underscores, depending on the {.field sample_parsing} regular expressions provided"
+    ))
+  }
 
-  contrasts[del_del] <- paste(contrasts[del_del], "|", cli::col_yellow("Δ-Δ"))
-  contrasts[bad_names] <- paste(contrasts[bad_names], "|", cli::col_red("'-' in group name will be converted to '_'"))
+  # FOR CHECKING IN MODELLING STEP
+  if (!print) {
+    return(invisible(NULL))
+  }
+
+  del_del <- unlist(Map(
+    \(x) length(x) > 2,
+    strsplit(contrasts, " - ", fixed = TRUE)
+  ))
+
+  contrasts[del_del] <- paste(contrasts[del_del], cli::col_yellow("Δ-Δ"))
   cli::cli_ul(contrasts)
   cli::cat_line()
 }

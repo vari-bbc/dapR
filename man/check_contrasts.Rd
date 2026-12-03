@@ -2,9 +2,9 @@
 % Please edit documentation in R/read_config.R
 \name{check_contrasts}
 \alias{check_contrasts}
-\title{Parse contrasts and check for delta-deltas}
+\title{Check contrast formatting and inform about delta-deltas}
 \usage{
-check_contrasts(contrasts)
+check_contrasts(contrasts, print = TRUE)
 }
 \arguments{
 \item{contrasts}{A vector of contrasts strings in the form \code{A - B}}
@@ -13,6 +13,6 @@ check_contrasts(contrasts)
 None, provides errors and messages
 }
 \description{
-Parse contrasts and check for delta-deltas
+Check contrast formatting and inform about delta-deltas
 }
 \keyword{internal}
