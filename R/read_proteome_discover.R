@@ -33,9 +33,12 @@ read_proteome_discover <- function(filename, re_condition) {
         stringi::stri_extract_first_regex(Sample, re_condition),
         "[^A-Za-z0-9]+",
         "_"
-      ),
-      "EG.TotalQuantity" = log2(EG.TotalQuantity)
+      )
     )
+
+  # From limpa::EListFromLongFormatFile to prevent Inf
+  tidy[EG.TotalQuantity < 1e-08, EG.TotalQuantity := NA]
+  tidy[, EG.TotalQuantity := log2(EG.TotalQuantity)]
 
   fselect(
     tidy,
