@@ -64,6 +64,7 @@ read_data <- function(
   if (any(dashed)) {
     cli::cli_alert_danger(c("Found '-' in Group names: {.val {unique_groups[dashed]}}"))
     get_vars(res, "Group") <- gsub("-", "_", res[["Group"]], fixed = TRUE)
+    unique_groups <- funique(res[["Group"]])
     cli::cli_alert_info("Replaced {.val -} characters with {.val _}")
   }
 
@@ -77,7 +78,6 @@ read_data <- function(
 
   # ORDER GROUP FACTOR
   if (!is.null(group_order)) {
-    unique_groups <- funique(res$Group)
     group_presence <- unique_groups %in% group_order
     if (!all(group_presence)) {
       cli::cli_alert_danger("Groups in dataset not in `group_order`:")
