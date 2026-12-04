@@ -41,12 +41,16 @@ read_data <- function(
     "Please specify whether data contains batches with `is_batched`" = !is.null(is_batched) & is.logical(is_batched)
   )
   stopifnot("Please specify batch regex with `re_batch`" = !is.null(re_batch))
-  stopifnot("Please specify condition or group regex with `re_condition`" = !is.null(re_condition))
 
   res <- switch(
     type,
-    "spectronaut" = read_spectronaut(filename),
-    "proteome discoverer" = read_proteome_discover(filename, re_condition)
+    "spectronaut" = read_spectronaut(filename, re_condition),
+    "proteome discoverer" = {
+      stopifnot(
+        "Please specify condition or group regex with `re_condition`" = !is.null(re_condition)
+      )
+      read_proteome_discover(filename, re_condition)
+    }
   )
 
   # EXCLUSIONS
