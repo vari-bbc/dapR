@@ -38,6 +38,7 @@
 
       Suggests = with pkgs.rPackages; [
         testthat
+        writexl
       ];
 
       rDevDeps = with pkgs.rPackages; [

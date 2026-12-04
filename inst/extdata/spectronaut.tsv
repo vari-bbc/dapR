@@ -1,0 +1,2601 @@
+R.FileName	R.Condition	EG.PrecursorId	PG.ProteinAccessions	PG.Genes	EG.Qvalue	EG.TotalQuantity (Settings)
+S1_A_B1	A	Peptide001	Protein01	Gene01	0	
+S1_A_B1	A	Peptide002	Protein01	Gene01	0	
+S1_A_B1	A	Peptide003	Protein01	Gene01	0	
+S1_A_B1	A	Peptide004	Protein01	Gene01	0	
+S1_A_B1	A	Peptide005	Protein02	Gene02	0	
+S1_A_B1	A	Peptide006	Protein02	Gene02	0	
+S1_A_B1	A	Peptide007	Protein02	Gene02	0	10.496
+S1_A_B1	A	Peptide008	Protein02	Gene02	0	
+S1_A_B1	A	Peptide009	Protein03	Gene03	0	
+S1_A_B1	A	Peptide010	Protein03	Gene03	0	
+S1_A_B1	A	Peptide011	Protein03	Gene03	0	
+S1_A_B1	A	Peptide012	Protein03	Gene03	0	19.171
+S1_A_B1	A	Peptide013	Protein04	Gene04	0	
+S1_A_B1	A	Peptide014	Protein04	Gene04	0	
+S1_A_B1	A	Peptide015	Protein04	Gene04	0	
+S1_A_B1	A	Peptide016	Protein04	Gene04	0	
+S1_A_B1	A	Peptide017	Protein05	Gene05	0	
+S1_A_B1	A	Peptide018	Protein05	Gene05	0	
+S1_A_B1	A	Peptide019	Protein05	Gene05	0	
+S1_A_B1	A	Peptide020	Protein05	Gene05	0	
+S1_A_B1	A	Peptide021	Protein06	Gene06	0	
+S1_A_B1	A	Peptide022	Protein06	Gene06	0	
+S1_A_B1	A	Peptide023	Protein06	Gene06	0	
+S1_A_B1	A	Peptide024	Protein06	Gene06	0	24.04
+S1_A_B1	A	Peptide025	Protein07	Gene07	0	
+S1_A_B1	A	Peptide026	Protein07	Gene07	0	
+S1_A_B1	A	Peptide027	Protein07	Gene07	0	15.419
+S1_A_B1	A	Peptide028	Protein07	Gene07	0	
+S1_A_B1	A	Peptide029	Protein08	Gene08	0	16.435
+S1_A_B1	A	Peptide030	Protein08	Gene08	0	11
+S1_A_B1	A	Peptide031	Protein08	Gene08	0	18.348
+S1_A_B1	A	Peptide032	Protein08	Gene08	0	21.525
+S1_A_B1	A	Peptide033	Protein09	Gene09	0	36.935
+S1_A_B1	A	Peptide034	Protein09	Gene09	0	
+S1_A_B1	A	Peptide035	Protein09	Gene09	0	33.139
+S1_A_B1	A	Peptide036	Protein09	Gene09	0	13.91
+S1_A_B1	A	Peptide037	Protein10	Gene10	0	
+S1_A_B1	A	Peptide038	Protein10	Gene10	0	
+S1_A_B1	A	Peptide039	Protein10	Gene10	0	12.314
+S1_A_B1	A	Peptide040	Protein10	Gene10	0	
+S1_A_B1	A	Peptide041	Protein11	Gene11	0	
+S1_A_B1	A	Peptide042	Protein11	Gene11	0	
+S1_A_B1	A	Peptide043	Protein11	Gene11	0	57.634
+S1_A_B1	A	Peptide044	Protein11	Gene11	0	
+S1_A_B1	A	Peptide045	Protein12	Gene12	0	26.623
+S1_A_B1	A	Peptide046	Protein12	Gene12	0	59.551
+S1_A_B1	A	Peptide047	Protein12	Gene12	0	37.539
+S1_A_B1	A	Peptide048	Protein12	Gene12	0	101.437
+S1_A_B1	A	Peptide049	Protein13	Gene13	0	49.177
+S1_A_B1	A	Peptide050	Protein13	Gene13	0	81.741
+S1_A_B1	A	Peptide051	Protein13	Gene13	0	75.247
+S1_A_B1	A	Peptide052	Protein13	Gene13	0	
+S1_A_B1	A	Peptide053	Protein14	Gene14	0	
+S1_A_B1	A	Peptide054	Protein14	Gene14	0	101.728
+S1_A_B1	A	Peptide055	Protein14	Gene14	0	85.479
+S1_A_B1	A	Peptide056	Protein14	Gene14	0	97.706
+S1_A_B1	A	Peptide057	Protein15	Gene15	0	122.177
+S1_A_B1	A	Peptide058	Protein15	Gene15	0	101.123
+S1_A_B1	A	Peptide059	Protein15	Gene15	0	29.672
+S1_A_B1	A	Peptide060	Protein15	Gene15	0	122.667
+S1_A_B1	A	Peptide061	Protein16	Gene16	0	
+S1_A_B1	A	Peptide062	Protein16	Gene16	0	131.638
+S1_A_B1	A	Peptide063	Protein16	Gene16	0	164.187
+S1_A_B1	A	Peptide064	Protein16	Gene16	0	244.002
+S1_A_B1	A	Peptide065	Protein17	Gene17	0	106.547
+S1_A_B1	A	Peptide066	Protein17	Gene17	0	
+S1_A_B1	A	Peptide067	Protein17	Gene17	0	185.444
+S1_A_B1	A	Peptide068	Protein17	Gene17	0	262.695
+S1_A_B1	A	Peptide069	Protein18	Gene18	0	264.548
+S1_A_B1	A	Peptide070	Protein18	Gene18	0	257.474
+S1_A_B1	A	Peptide071	Protein18	Gene18	0	130.752
+S1_A_B1	A	Peptide072	Protein18	Gene18	0	205.538
+S1_A_B1	A	Peptide073	Protein19	Gene19	0	292.5
+S1_A_B1	A	Peptide074	Protein19	Gene19	0	
+S1_A_B1	A	Peptide075	Protein19	Gene19	0	201.425
+S1_A_B1	A	Peptide076	Protein19	Gene19	0	339.956
+S1_A_B1	A	Peptide077	Protein20	Gene20	0	388.648
+S1_A_B1	A	Peptide078	Protein20	Gene20	0	362.16
+S1_A_B1	A	Peptide079	Protein20	Gene20	0	218.511
+S1_A_B1	A	Peptide080	Protein20	Gene20	0	211.42
+S1_A_B1	A	Peptide081	Protein21	Gene21	0	662.727
+S1_A_B1	A	Peptide082	Protein21	Gene21	0	415.933
+S1_A_B1	A	Peptide083	Protein21	Gene21	0	409.956
+S1_A_B1	A	Peptide084	Protein21	Gene21	0	397.423
+S1_A_B1	A	Peptide085	Protein22	Gene22	0	380.376
+S1_A_B1	A	Peptide086	Protein22	Gene22	0	852.694
+S1_A_B1	A	Peptide087	Protein22	Gene22	0	638.796
+S1_A_B1	A	Peptide088	Protein22	Gene22	0	685.327
+S1_A_B1	A	Peptide089	Protein23	Gene23	0	815.261
+S1_A_B1	A	Peptide090	Protein23	Gene23	0	823.134
+S1_A_B1	A	Peptide091	Protein23	Gene23	0	1103.597
+S1_A_B1	A	Peptide092	Protein23	Gene23	0	536.648
+S1_A_B1	A	Peptide093	Protein24	Gene24	0	641.165
+S1_A_B1	A	Peptide094	Protein24	Gene24	0	922.764
+S1_A_B1	A	Peptide095	Protein24	Gene24	0	344.769
+S1_A_B1	A	Peptide096	Protein24	Gene24	0	404.583
+S1_A_B1	A	Peptide097	Protein25	Gene25	0	540.643
+S1_A_B1	A	Peptide098	Protein25	Gene25	0	498.986
+S1_A_B1	A	Peptide099	Protein25	Gene25	0	1000.969
+S1_A_B1	A	Peptide100	Protein25	Gene25	0	1343.632
+S2_A_B1	A	Peptide001	Protein01	Gene01	0	6.591
+S2_A_B1	A	Peptide002	Protein01	Gene01	0	
+S2_A_B1	A	Peptide003	Protein01	Gene01	0	2.948
+S2_A_B1	A	Peptide004	Protein01	Gene01	0	10.207
+S2_A_B1	A	Peptide005	Protein02	Gene02	0	
+S2_A_B1	A	Peptide006	Protein02	Gene02	0	5.53
+S2_A_B1	A	Peptide007	Protein02	Gene02	0	
+S2_A_B1	A	Peptide008	Protein02	Gene02	0	
+S2_A_B1	A	Peptide009	Protein03	Gene03	0	
+S2_A_B1	A	Peptide010	Protein03	Gene03	0	
+S2_A_B1	A	Peptide011	Protein03	Gene03	0	
+S2_A_B1	A	Peptide012	Protein03	Gene03	0	
+S2_A_B1	A	Peptide013	Protein04	Gene04	0	
+S2_A_B1	A	Peptide014	Protein04	Gene04	0	
+S2_A_B1	A	Peptide015	Protein04	Gene04	0	
+S2_A_B1	A	Peptide016	Protein04	Gene04	0	
+S2_A_B1	A	Peptide017	Protein05	Gene05	0	
+S2_A_B1	A	Peptide018	Protein05	Gene05	0	45.094
+S2_A_B1	A	Peptide019	Protein05	Gene05	0	8.799
+S2_A_B1	A	Peptide020	Protein05	Gene05	0	
+S2_A_B1	A	Peptide021	Protein06	Gene06	0	
+S2_A_B1	A	Peptide022	Protein06	Gene06	0	
+S2_A_B1	A	Peptide023	Protein06	Gene06	0	
+S2_A_B1	A	Peptide024	Protein06	Gene06	0	
+S2_A_B1	A	Peptide025	Protein07	Gene07	0	
+S2_A_B1	A	Peptide026	Protein07	Gene07	0	13.578
+S2_A_B1	A	Peptide027	Protein07	Gene07	0	13.295
+S2_A_B1	A	Peptide028	Protein07	Gene07	0	7.819
+S2_A_B1	A	Peptide029	Protein08	Gene08	0	8.156
+S2_A_B1	A	Peptide030	Protein08	Gene08	0	
+S2_A_B1	A	Peptide031	Protein08	Gene08	0	
+S2_A_B1	A	Peptide032	Protein08	Gene08	0	
+S2_A_B1	A	Peptide033	Protein09	Gene09	0	24.016
+S2_A_B1	A	Peptide034	Protein09	Gene09	0	40.515
+S2_A_B1	A	Peptide035	Protein09	Gene09	0	48.887
+S2_A_B1	A	Peptide036	Protein09	Gene09	0	
+S2_A_B1	A	Peptide037	Protein10	Gene10	0	28.615
+S2_A_B1	A	Peptide038	Protein10	Gene10	0	
+S2_A_B1	A	Peptide039	Protein10	Gene10	0	
+S2_A_B1	A	Peptide040	Protein10	Gene10	0	
+S2_A_B1	A	Peptide041	Protein11	Gene11	0	36.269
+S2_A_B1	A	Peptide042	Protein11	Gene11	0	
+S2_A_B1	A	Peptide043	Protein11	Gene11	0	
+S2_A_B1	A	Peptide044	Protein11	Gene11	0	43.928
+S2_A_B1	A	Peptide045	Protein12	Gene12	0	
+S2_A_B1	A	Peptide046	Protein12	Gene12	0	79.034
+S2_A_B1	A	Peptide047	Protein12	Gene12	0	43.069
+S2_A_B1	A	Peptide048	Protein12	Gene12	0	46.465
+S2_A_B1	A	Peptide049	Protein13	Gene13	0	78.624
+S2_A_B1	A	Peptide050	Protein13	Gene13	0	40.107
+S2_A_B1	A	Peptide051	Protein13	Gene13	0	
+S2_A_B1	A	Peptide052	Protein13	Gene13	0	36.512
+S2_A_B1	A	Peptide053	Protein14	Gene14	0	119.621
+S2_A_B1	A	Peptide054	Protein14	Gene14	0	
+S2_A_B1	A	Peptide055	Protein14	Gene14	0	
+S2_A_B1	A	Peptide056	Protein14	Gene14	0	52.038
+S2_A_B1	A	Peptide057	Protein15	Gene15	0	91.811
+S2_A_B1	A	Peptide058	Protein15	Gene15	0	69.836
+S2_A_B1	A	Peptide059	Protein15	Gene15	0	82.526
+S2_A_B1	A	Peptide060	Protein15	Gene15	0	
+S2_A_B1	A	Peptide061	Protein16	Gene16	0	107.126
+S2_A_B1	A	Peptide062	Protein16	Gene16	0	78.044
+S2_A_B1	A	Peptide063	Protein16	Gene16	0	137.952
+S2_A_B1	A	Peptide064	Protein16	Gene16	0	117.236
+S2_A_B1	A	Peptide065	Protein17	Gene17	0	184.276
+S2_A_B1	A	Peptide066	Protein17	Gene17	0	276.662
+S2_A_B1	A	Peptide067	Protein17	Gene17	0	
+S2_A_B1	A	Peptide068	Protein17	Gene17	0	206.062
+S2_A_B1	A	Peptide069	Protein18	Gene18	0	186.87
+S2_A_B1	A	Peptide070	Protein18	Gene18	0	276.876
+S2_A_B1	A	Peptide071	Protein18	Gene18	0	183.381
+S2_A_B1	A	Peptide072	Protein18	Gene18	0	302.197
+S2_A_B1	A	Peptide073	Protein19	Gene19	0	
+S2_A_B1	A	Peptide074	Protein19	Gene19	0	481.925
+S2_A_B1	A	Peptide075	Protein19	Gene19	0	361.704
+S2_A_B1	A	Peptide076	Protein19	Gene19	0	250.756
+S2_A_B1	A	Peptide077	Protein20	Gene20	0	154.559
+S2_A_B1	A	Peptide078	Protein20	Gene20	0	390.188
+S2_A_B1	A	Peptide079	Protein20	Gene20	0	386.131
+S2_A_B1	A	Peptide080	Protein20	Gene20	0	333.149
+S2_A_B1	A	Peptide081	Protein21	Gene21	0	376.243
+S2_A_B1	A	Peptide082	Protein21	Gene21	0	293.047
+S2_A_B1	A	Peptide083	Protein21	Gene21	0	460.656
+S2_A_B1	A	Peptide084	Protein21	Gene21	0	472.399
+S2_A_B1	A	Peptide085	Protein22	Gene22	0	556.533
+S2_A_B1	A	Peptide086	Protein22	Gene22	0	379.234
+S2_A_B1	A	Peptide087	Protein22	Gene22	0	935.727
+S2_A_B1	A	Peptide088	Protein22	Gene22	0	931.119
+S2_A_B1	A	Peptide089	Protein23	Gene23	0	390.54
+S2_A_B1	A	Peptide090	Protein23	Gene23	0	301.323
+S2_A_B1	A	Peptide091	Protein23	Gene23	0	673.579
+S2_A_B1	A	Peptide092	Protein23	Gene23	0	566.716
+S2_A_B1	A	Peptide093	Protein24	Gene24	0	
+S2_A_B1	A	Peptide094	Protein24	Gene24	0	302.072
+S2_A_B1	A	Peptide095	Protein24	Gene24	0	367.209
+S2_A_B1	A	Peptide096	Protein24	Gene24	0	909.061
+S2_A_B1	A	Peptide097	Protein25	Gene25	0	1023.887
+S2_A_B1	A	Peptide098	Protein25	Gene25	0	1168.366
+S2_A_B1	A	Peptide099	Protein25	Gene25	0	2059.858
+S2_A_B1	A	Peptide100	Protein25	Gene25	0	1080.357
+S3_A_B1	A	Peptide001	Protein01	Gene01	0	
+S3_A_B1	A	Peptide002	Protein01	Gene01	0	
+S3_A_B1	A	Peptide003	Protein01	Gene01	0	7.282
+S3_A_B1	A	Peptide004	Protein01	Gene01	0	11.144
+S3_A_B1	A	Peptide005	Protein02	Gene02	0	
+S3_A_B1	A	Peptide006	Protein02	Gene02	0	
+S3_A_B1	A	Peptide007	Protein02	Gene02	0	
+S3_A_B1	A	Peptide008	Protein02	Gene02	0	
+S3_A_B1	A	Peptide009	Protein03	Gene03	0	
+S3_A_B1	A	Peptide010	Protein03	Gene03	0	6.131
+S3_A_B1	A	Peptide011	Protein03	Gene03	0	
+S3_A_B1	A	Peptide012	Protein03	Gene03	0	17.28
+S3_A_B1	A	Peptide013	Protein04	Gene04	0	
+S3_A_B1	A	Peptide014	Protein04	Gene04	0	5.657
+S3_A_B1	A	Peptide015	Protein04	Gene04	0	
+S3_A_B1	A	Peptide016	Protein04	Gene04	0	
+S3_A_B1	A	Peptide017	Protein05	Gene05	0	
+S3_A_B1	A	Peptide018	Protein05	Gene05	0	
+S3_A_B1	A	Peptide019	Protein05	Gene05	0	14.166
+S3_A_B1	A	Peptide020	Protein05	Gene05	0	
+S3_A_B1	A	Peptide021	Protein06	Gene06	0	
+S3_A_B1	A	Peptide022	Protein06	Gene06	0	
+S3_A_B1	A	Peptide023	Protein06	Gene06	0	11.04
+S3_A_B1	A	Peptide024	Protein06	Gene06	0	
+S3_A_B1	A	Peptide025	Protein07	Gene07	0	18.334
+S3_A_B1	A	Peptide026	Protein07	Gene07	0	15.093
+S3_A_B1	A	Peptide027	Protein07	Gene07	0	21.265
+S3_A_B1	A	Peptide028	Protein07	Gene07	0	
+S3_A_B1	A	Peptide029	Protein08	Gene08	0	
+S3_A_B1	A	Peptide030	Protein08	Gene08	0	24.144
+S3_A_B1	A	Peptide031	Protein08	Gene08	0	13.559
+S3_A_B1	A	Peptide032	Protein08	Gene08	0	
+S3_A_B1	A	Peptide033	Protein09	Gene09	0	
+S3_A_B1	A	Peptide034	Protein09	Gene09	0	
+S3_A_B1	A	Peptide035	Protein09	Gene09	0	
+S3_A_B1	A	Peptide036	Protein09	Gene09	0	
+S3_A_B1	A	Peptide037	Protein10	Gene10	0	
+S3_A_B1	A	Peptide038	Protein10	Gene10	0	
+S3_A_B1	A	Peptide039	Protein10	Gene10	0	37.2
+S3_A_B1	A	Peptide040	Protein10	Gene10	0	
+S3_A_B1	A	Peptide041	Protein11	Gene11	0	27.757
+S3_A_B1	A	Peptide042	Protein11	Gene11	0	
+S3_A_B1	A	Peptide043	Protein11	Gene11	0	70.965
+S3_A_B1	A	Peptide044	Protein11	Gene11	0	74.753
+S3_A_B1	A	Peptide045	Protein12	Gene12	0	
+S3_A_B1	A	Peptide046	Protein12	Gene12	0	116.674
+S3_A_B1	A	Peptide047	Protein12	Gene12	0	80.298
+S3_A_B1	A	Peptide048	Protein12	Gene12	0	
+S3_A_B1	A	Peptide049	Protein13	Gene13	0	78.845
+S3_A_B1	A	Peptide050	Protein13	Gene13	0	41.55
+S3_A_B1	A	Peptide051	Protein13	Gene13	0	41.721
+S3_A_B1	A	Peptide052	Protein13	Gene13	0	71.044
+S3_A_B1	A	Peptide053	Protein14	Gene14	0	44.722
+S3_A_B1	A	Peptide054	Protein14	Gene14	0	84.264
+S3_A_B1	A	Peptide055	Protein14	Gene14	0	141.265
+S3_A_B1	A	Peptide056	Protein14	Gene14	0	56.655
+S3_A_B1	A	Peptide057	Protein15	Gene15	0	67.752
+S3_A_B1	A	Peptide058	Protein15	Gene15	0	99.319
+S3_A_B1	A	Peptide059	Protein15	Gene15	0	67.476
+S3_A_B1	A	Peptide060	Protein15	Gene15	0	92.906
+S3_A_B1	A	Peptide061	Protein16	Gene16	0	165.667
+S3_A_B1	A	Peptide062	Protein16	Gene16	0	182.407
+S3_A_B1	A	Peptide063	Protein16	Gene16	0	151.21
+S3_A_B1	A	Peptide064	Protein16	Gene16	0	63.118
+S3_A_B1	A	Peptide065	Protein17	Gene17	0	140.977
+S3_A_B1	A	Peptide066	Protein17	Gene17	0	237.435
+S3_A_B1	A	Peptide067	Protein17	Gene17	0	226.168
+S3_A_B1	A	Peptide068	Protein17	Gene17	0	157.548
+S3_A_B1	A	Peptide069	Protein18	Gene18	0	58.688
+S3_A_B1	A	Peptide070	Protein18	Gene18	0	195.678
+S3_A_B1	A	Peptide071	Protein18	Gene18	0	256.145
+S3_A_B1	A	Peptide072	Protein18	Gene18	0	217.498
+S3_A_B1	A	Peptide073	Protein19	Gene19	0	240.957
+S3_A_B1	A	Peptide074	Protein19	Gene19	0	285.615
+S3_A_B1	A	Peptide075	Protein19	Gene19	0	214.06
+S3_A_B1	A	Peptide076	Protein19	Gene19	0	460.352
+S3_A_B1	A	Peptide077	Protein20	Gene20	0	343.377
+S3_A_B1	A	Peptide078	Protein20	Gene20	0	178.109
+S3_A_B1	A	Peptide079	Protein20	Gene20	0	561.046
+S3_A_B1	A	Peptide080	Protein20	Gene20	0	551.231
+S3_A_B1	A	Peptide081	Protein21	Gene21	0	497.686
+S3_A_B1	A	Peptide082	Protein21	Gene21	0	187.127
+S3_A_B1	A	Peptide083	Protein21	Gene21	0	311.844
+S3_A_B1	A	Peptide084	Protein21	Gene21	0	544.346
+S3_A_B1	A	Peptide085	Protein22	Gene22	0	636.542
+S3_A_B1	A	Peptide086	Protein22	Gene22	0	764.035
+S3_A_B1	A	Peptide087	Protein22	Gene22	0	1944.591
+S3_A_B1	A	Peptide088	Protein22	Gene22	0	
+S3_A_B1	A	Peptide089	Protein23	Gene23	0	229.634
+S3_A_B1	A	Peptide090	Protein23	Gene23	0	655.357
+S3_A_B1	A	Peptide091	Protein23	Gene23	0	464.704
+S3_A_B1	A	Peptide092	Protein23	Gene23	0	787.513
+S3_A_B1	A	Peptide093	Protein24	Gene24	0	348.959
+S3_A_B1	A	Peptide094	Protein24	Gene24	0	1298.279
+S3_A_B1	A	Peptide095	Protein24	Gene24	0	519.772
+S3_A_B1	A	Peptide096	Protein24	Gene24	0	474.534
+S3_A_B1	A	Peptide097	Protein25	Gene25	0	807.78
+S3_A_B1	A	Peptide098	Protein25	Gene25	0	1310.518
+S3_A_B1	A	Peptide099	Protein25	Gene25	0	1008.221
+S3_A_B1	A	Peptide100	Protein25	Gene25	0	520.816
+S4_A_B2	A	Peptide001	Protein01	Gene01	0	
+S4_A_B2	A	Peptide002	Protein01	Gene01	0	
+S4_A_B2	A	Peptide003	Protein01	Gene01	0	
+S4_A_B2	A	Peptide004	Protein01	Gene01	0	
+S4_A_B2	A	Peptide005	Protein02	Gene02	0	
+S4_A_B2	A	Peptide006	Protein02	Gene02	0	
+S4_A_B2	A	Peptide007	Protein02	Gene02	0	
+S4_A_B2	A	Peptide008	Protein02	Gene02	0	8.947
+S4_A_B2	A	Peptide009	Protein03	Gene03	0	
+S4_A_B2	A	Peptide010	Protein03	Gene03	0	
+S4_A_B2	A	Peptide011	Protein03	Gene03	0	6.8
+S4_A_B2	A	Peptide012	Protein03	Gene03	0	5.402
+S4_A_B2	A	Peptide013	Protein04	Gene04	0	
+S4_A_B2	A	Peptide014	Protein04	Gene04	0	
+S4_A_B2	A	Peptide015	Protein04	Gene04	0	
+S4_A_B2	A	Peptide016	Protein04	Gene04	0	
+S4_A_B2	A	Peptide017	Protein05	Gene05	0	
+S4_A_B2	A	Peptide018	Protein05	Gene05	0	15.69
+S4_A_B2	A	Peptide019	Protein05	Gene05	0	
+S4_A_B2	A	Peptide020	Protein05	Gene05	0	
+S4_A_B2	A	Peptide021	Protein06	Gene06	0	
+S4_A_B2	A	Peptide022	Protein06	Gene06	0	
+S4_A_B2	A	Peptide023	Protein06	Gene06	0	14.01
+S4_A_B2	A	Peptide024	Protein06	Gene06	0	
+S4_A_B2	A	Peptide025	Protein07	Gene07	0	
+S4_A_B2	A	Peptide026	Protein07	Gene07	0	11.512
+S4_A_B2	A	Peptide027	Protein07	Gene07	0	
+S4_A_B2	A	Peptide028	Protein07	Gene07	0	18.389
+S4_A_B2	A	Peptide029	Protein08	Gene08	0	9.59
+S4_A_B2	A	Peptide030	Protein08	Gene08	0	
+S4_A_B2	A	Peptide031	Protein08	Gene08	0	20.711
+S4_A_B2	A	Peptide032	Protein08	Gene08	0	
+S4_A_B2	A	Peptide033	Protein09	Gene09	0	17.419
+S4_A_B2	A	Peptide034	Protein09	Gene09	0	27.064
+S4_A_B2	A	Peptide035	Protein09	Gene09	0	
+S4_A_B2	A	Peptide036	Protein09	Gene09	0	27.554
+S4_A_B2	A	Peptide037	Protein10	Gene10	0	16.876
+S4_A_B2	A	Peptide038	Protein10	Gene10	0	
+S4_A_B2	A	Peptide039	Protein10	Gene10	0	24.415
+S4_A_B2	A	Peptide040	Protein10	Gene10	0	
+S4_A_B2	A	Peptide041	Protein11	Gene11	0	
+S4_A_B2	A	Peptide042	Protein11	Gene11	0	
+S4_A_B2	A	Peptide043	Protein11	Gene11	0	35.094
+S4_A_B2	A	Peptide044	Protein11	Gene11	0	
+S4_A_B2	A	Peptide045	Protein12	Gene12	0	60.54
+S4_A_B2	A	Peptide046	Protein12	Gene12	0	55.779
+S4_A_B2	A	Peptide047	Protein12	Gene12	0	85.129
+S4_A_B2	A	Peptide048	Protein12	Gene12	0	27.636
+S4_A_B2	A	Peptide049	Protein13	Gene13	0	61.019
+S4_A_B2	A	Peptide050	Protein13	Gene13	0	109.259
+S4_A_B2	A	Peptide051	Protein13	Gene13	0	88.949
+S4_A_B2	A	Peptide052	Protein13	Gene13	0	49.237
+S4_A_B2	A	Peptide053	Protein14	Gene14	0	
+S4_A_B2	A	Peptide054	Protein14	Gene14	0	
+S4_A_B2	A	Peptide055	Protein14	Gene14	0	
+S4_A_B2	A	Peptide056	Protein14	Gene14	0	142.712
+S4_A_B2	A	Peptide057	Protein15	Gene15	0	81.638
+S4_A_B2	A	Peptide058	Protein15	Gene15	0	
+S4_A_B2	A	Peptide059	Protein15	Gene15	0	91.274
+S4_A_B2	A	Peptide060	Protein15	Gene15	0	
+S4_A_B2	A	Peptide061	Protein16	Gene16	0	
+S4_A_B2	A	Peptide062	Protein16	Gene16	0	
+S4_A_B2	A	Peptide063	Protein16	Gene16	0	105.385
+S4_A_B2	A	Peptide064	Protein16	Gene16	0	118.531
+S4_A_B2	A	Peptide065	Protein17	Gene17	0	135.27
+S4_A_B2	A	Peptide066	Protein17	Gene17	0	137.814
+S4_A_B2	A	Peptide067	Protein17	Gene17	0	354.257
+S4_A_B2	A	Peptide068	Protein17	Gene17	0	95.839
+S4_A_B2	A	Peptide069	Protein18	Gene18	0	151.803
+S4_A_B2	A	Peptide070	Protein18	Gene18	0	220.587
+S4_A_B2	A	Peptide071	Protein18	Gene18	0	397.175
+S4_A_B2	A	Peptide072	Protein18	Gene18	0	221.396
+S4_A_B2	A	Peptide073	Protein19	Gene19	0	377.851
+S4_A_B2	A	Peptide074	Protein19	Gene19	0	120.447
+S4_A_B2	A	Peptide075	Protein19	Gene19	0	460.677
+S4_A_B2	A	Peptide076	Protein19	Gene19	0	200.335
+S4_A_B2	A	Peptide077	Protein20	Gene20	0	251.699
+S4_A_B2	A	Peptide078	Protein20	Gene20	0	188.258
+S4_A_B2	A	Peptide079	Protein20	Gene20	0	333.918
+S4_A_B2	A	Peptide080	Protein20	Gene20	0	701.861
+S4_A_B2	A	Peptide081	Protein21	Gene21	0	967.384
+S4_A_B2	A	Peptide082	Protein21	Gene21	0	238.75
+S4_A_B2	A	Peptide083	Protein21	Gene21	0	483.653
+S4_A_B2	A	Peptide084	Protein21	Gene21	0	744.529
+S4_A_B2	A	Peptide085	Protein22	Gene22	0	576.224
+S4_A_B2	A	Peptide086	Protein22	Gene22	0	603.739
+S4_A_B2	A	Peptide087	Protein22	Gene22	0	615.932
+S4_A_B2	A	Peptide088	Protein22	Gene22	0	948.17
+S4_A_B2	A	Peptide089	Protein23	Gene23	0	988.823
+S4_A_B2	A	Peptide090	Protein23	Gene23	0	778.466
+S4_A_B2	A	Peptide091	Protein23	Gene23	0	706.644
+S4_A_B2	A	Peptide092	Protein23	Gene23	0	576.994
+S4_A_B2	A	Peptide093	Protein24	Gene24	0	601.889
+S4_A_B2	A	Peptide094	Protein24	Gene24	0	411.694
+S4_A_B2	A	Peptide095	Protein24	Gene24	0	487.212
+S4_A_B2	A	Peptide096	Protein24	Gene24	0	913.13
+S4_A_B2	A	Peptide097	Protein25	Gene25	0	1040.3
+S4_A_B2	A	Peptide098	Protein25	Gene25	0	1012
+S4_A_B2	A	Peptide099	Protein25	Gene25	0	870.577
+S4_A_B2	A	Peptide100	Protein25	Gene25	0	1508.208
+S5_A_B2	A	Peptide001	Protein01	Gene01	0	6.969
+S5_A_B2	A	Peptide002	Protein01	Gene01	0	
+S5_A_B2	A	Peptide003	Protein01	Gene01	0	
+S5_A_B2	A	Peptide004	Protein01	Gene01	0	
+S5_A_B2	A	Peptide005	Protein02	Gene02	0	
+S5_A_B2	A	Peptide006	Protein02	Gene02	0	
+S5_A_B2	A	Peptide007	Protein02	Gene02	0	5.592
+S5_A_B2	A	Peptide008	Protein02	Gene02	0	
+S5_A_B2	A	Peptide009	Protein03	Gene03	0	
+S5_A_B2	A	Peptide010	Protein03	Gene03	0	
+S5_A_B2	A	Peptide011	Protein03	Gene03	0	
+S5_A_B2	A	Peptide012	Protein03	Gene03	0	
+S5_A_B2	A	Peptide013	Protein04	Gene04	0	
+S5_A_B2	A	Peptide014	Protein04	Gene04	0	
+S5_A_B2	A	Peptide015	Protein04	Gene04	0	
+S5_A_B2	A	Peptide016	Protein04	Gene04	0	
+S5_A_B2	A	Peptide017	Protein05	Gene05	0	5.578
+S5_A_B2	A	Peptide018	Protein05	Gene05	0	16.02
+S5_A_B2	A	Peptide019	Protein05	Gene05	0	
+S5_A_B2	A	Peptide020	Protein05	Gene05	0	30.86
+S5_A_B2	A	Peptide021	Protein06	Gene06	0	
+S5_A_B2	A	Peptide022	Protein06	Gene06	0	7.085
+S5_A_B2	A	Peptide023	Protein06	Gene06	0	
+S5_A_B2	A	Peptide024	Protein06	Gene06	0	
+S5_A_B2	A	Peptide025	Protein07	Gene07	0	
+S5_A_B2	A	Peptide026	Protein07	Gene07	0	16.588
+S5_A_B2	A	Peptide027	Protein07	Gene07	0	
+S5_A_B2	A	Peptide028	Protein07	Gene07	0	21.779
+S5_A_B2	A	Peptide029	Protein08	Gene08	0	
+S5_A_B2	A	Peptide030	Protein08	Gene08	0	13.405
+S5_A_B2	A	Peptide031	Protein08	Gene08	0	35.168
+S5_A_B2	A	Peptide032	Protein08	Gene08	0	
+S5_A_B2	A	Peptide033	Protein09	Gene09	0	19.745
+S5_A_B2	A	Peptide034	Protein09	Gene09	0	
+S5_A_B2	A	Peptide035	Protein09	Gene09	0	
+S5_A_B2	A	Peptide036	Protein09	Gene09	0	
+S5_A_B2	A	Peptide037	Protein10	Gene10	0	
+S5_A_B2	A	Peptide038	Protein10	Gene10	0	
+S5_A_B2	A	Peptide039	Protein10	Gene10	0	20.559
+S5_A_B2	A	Peptide040	Protein10	Gene10	0	64.744
+S5_A_B2	A	Peptide041	Protein11	Gene11	0	
+S5_A_B2	A	Peptide042	Protein11	Gene11	0	45.691
+S5_A_B2	A	Peptide043	Protein11	Gene11	0	76.191
+S5_A_B2	A	Peptide044	Protein11	Gene11	0	31.003
+S5_A_B2	A	Peptide045	Protein12	Gene12	0	69.838
+S5_A_B2	A	Peptide046	Protein12	Gene12	0	
+S5_A_B2	A	Peptide047	Protein12	Gene12	0	
+S5_A_B2	A	Peptide048	Protein12	Gene12	0	49.124
+S5_A_B2	A	Peptide049	Protein13	Gene13	0	52.406
+S5_A_B2	A	Peptide050	Protein13	Gene13	0	78.101
+S5_A_B2	A	Peptide051	Protein13	Gene13	0	38.269
+S5_A_B2	A	Peptide052	Protein13	Gene13	0	
+S5_A_B2	A	Peptide053	Protein14	Gene14	0	79.046
+S5_A_B2	A	Peptide054	Protein14	Gene14	0	65.833
+S5_A_B2	A	Peptide055	Protein14	Gene14	0	86.01
+S5_A_B2	A	Peptide056	Protein14	Gene14	0	
+S5_A_B2	A	Peptide057	Protein15	Gene15	0	180.551
+S5_A_B2	A	Peptide058	Protein15	Gene15	0	131.105
+S5_A_B2	A	Peptide059	Protein15	Gene15	0	353.701
+S5_A_B2	A	Peptide060	Protein15	Gene15	0	78.283
+S5_A_B2	A	Peptide061	Protein16	Gene16	0	161.692
+S5_A_B2	A	Peptide062	Protein16	Gene16	0	291.653
+S5_A_B2	A	Peptide063	Protein16	Gene16	0	146.088
+S5_A_B2	A	Peptide064	Protein16	Gene16	0	86.887
+S5_A_B2	A	Peptide065	Protein17	Gene17	0	94.873
+S5_A_B2	A	Peptide066	Protein17	Gene17	0	150.256
+S5_A_B2	A	Peptide067	Protein17	Gene17	0	277.974
+S5_A_B2	A	Peptide068	Protein17	Gene17	0	233.032
+S5_A_B2	A	Peptide069	Protein18	Gene18	0	
+S5_A_B2	A	Peptide070	Protein18	Gene18	0	142.572
+S5_A_B2	A	Peptide071	Protein18	Gene18	0	201.011
+S5_A_B2	A	Peptide072	Protein18	Gene18	0	
+S5_A_B2	A	Peptide073	Protein19	Gene19	0	301.267
+S5_A_B2	A	Peptide074	Protein19	Gene19	0	85.757
+S5_A_B2	A	Peptide075	Protein19	Gene19	0	267.941
+S5_A_B2	A	Peptide076	Protein19	Gene19	0	226.894
+S5_A_B2	A	Peptide077	Protein20	Gene20	0	230.195
+S5_A_B2	A	Peptide078	Protein20	Gene20	0	265.402
+S5_A_B2	A	Peptide079	Protein20	Gene20	0	360.013
+S5_A_B2	A	Peptide080	Protein20	Gene20	0	393.886
+S5_A_B2	A	Peptide081	Protein21	Gene21	0	321.636
+S5_A_B2	A	Peptide082	Protein21	Gene21	0	167.787
+S5_A_B2	A	Peptide083	Protein21	Gene21	0	217.177
+S5_A_B2	A	Peptide084	Protein21	Gene21	0	
+S5_A_B2	A	Peptide085	Protein22	Gene22	0	858.097
+S5_A_B2	A	Peptide086	Protein22	Gene22	0	597.385
+S5_A_B2	A	Peptide087	Protein22	Gene22	0	782.15
+S5_A_B2	A	Peptide088	Protein22	Gene22	0	386.667
+S5_A_B2	A	Peptide089	Protein23	Gene23	0	442.569
+S5_A_B2	A	Peptide090	Protein23	Gene23	0	738.979
+S5_A_B2	A	Peptide091	Protein23	Gene23	0	574.328
+S5_A_B2	A	Peptide092	Protein23	Gene23	0	623.59
+S5_A_B2	A	Peptide093	Protein24	Gene24	0	474.777
+S5_A_B2	A	Peptide094	Protein24	Gene24	0	856.137
+S5_A_B2	A	Peptide095	Protein24	Gene24	0	423.736
+S5_A_B2	A	Peptide096	Protein24	Gene24	0	766.66
+S5_A_B2	A	Peptide097	Protein25	Gene25	0	1257.842
+S5_A_B2	A	Peptide098	Protein25	Gene25	0	558.26
+S5_A_B2	A	Peptide099	Protein25	Gene25	0	1018.3
+S5_A_B2	A	Peptide100	Protein25	Gene25	0	1019.232
+S6_A_B2	A	Peptide001	Protein01	Gene01	0	
+S6_A_B2	A	Peptide002	Protein01	Gene01	0	
+S6_A_B2	A	Peptide003	Protein01	Gene01	0	
+S6_A_B2	A	Peptide004	Protein01	Gene01	0	
+S6_A_B2	A	Peptide005	Protein02	Gene02	0	3.709
+S6_A_B2	A	Peptide006	Protein02	Gene02	0	4.874
+S6_A_B2	A	Peptide007	Protein02	Gene02	0	
+S6_A_B2	A	Peptide008	Protein02	Gene02	0	
+S6_A_B2	A	Peptide009	Protein03	Gene03	0	
+S6_A_B2	A	Peptide010	Protein03	Gene03	0	
+S6_A_B2	A	Peptide011	Protein03	Gene03	0	
+S6_A_B2	A	Peptide012	Protein03	Gene03	0	
+S6_A_B2	A	Peptide013	Protein04	Gene04	0	
+S6_A_B2	A	Peptide014	Protein04	Gene04	0	5.648
+S6_A_B2	A	Peptide015	Protein04	Gene04	0	15.741
+S6_A_B2	A	Peptide016	Protein04	Gene04	0	15.315
+S6_A_B2	A	Peptide017	Protein05	Gene05	0	
+S6_A_B2	A	Peptide018	Protein05	Gene05	0	
+S6_A_B2	A	Peptide019	Protein05	Gene05	0	
+S6_A_B2	A	Peptide020	Protein05	Gene05	0	
+S6_A_B2	A	Peptide021	Protein06	Gene06	0	23.828
+S6_A_B2	A	Peptide022	Protein06	Gene06	0	11.289
+S6_A_B2	A	Peptide023	Protein06	Gene06	0	
+S6_A_B2	A	Peptide024	Protein06	Gene06	0	15.924
+S6_A_B2	A	Peptide025	Protein07	Gene07	0	58.763
+S6_A_B2	A	Peptide026	Protein07	Gene07	0	23.793
+S6_A_B2	A	Peptide027	Protein07	Gene07	0	10.39
+S6_A_B2	A	Peptide028	Protein07	Gene07	0	
+S6_A_B2	A	Peptide029	Protein08	Gene08	0	15.832
+S6_A_B2	A	Peptide030	Protein08	Gene08	0	
+S6_A_B2	A	Peptide031	Protein08	Gene08	0	
+S6_A_B2	A	Peptide032	Protein08	Gene08	0	
+S6_A_B2	A	Peptide033	Protein09	Gene09	0	20.78
+S6_A_B2	A	Peptide034	Protein09	Gene09	0	42.518
+S6_A_B2	A	Peptide035	Protein09	Gene09	0	
+S6_A_B2	A	Peptide036	Protein09	Gene09	0	
+S6_A_B2	A	Peptide037	Protein10	Gene10	0	29.249
+S6_A_B2	A	Peptide038	Protein10	Gene10	0	23.699
+S6_A_B2	A	Peptide039	Protein10	Gene10	0	59.221
+S6_A_B2	A	Peptide040	Protein10	Gene10	0	
+S6_A_B2	A	Peptide041	Protein11	Gene11	0	34.184
+S6_A_B2	A	Peptide042	Protein11	Gene11	0	
+S6_A_B2	A	Peptide043	Protein11	Gene11	0	
+S6_A_B2	A	Peptide044	Protein11	Gene11	0	
+S6_A_B2	A	Peptide045	Protein12	Gene12	0	58.236
+S6_A_B2	A	Peptide046	Protein12	Gene12	0	88.389
+S6_A_B2	A	Peptide047	Protein12	Gene12	0	72.255
+S6_A_B2	A	Peptide048	Protein12	Gene12	0	
+S6_A_B2	A	Peptide049	Protein13	Gene13	0	
+S6_A_B2	A	Peptide050	Protein13	Gene13	0	110.297
+S6_A_B2	A	Peptide051	Protein13	Gene13	0	
+S6_A_B2	A	Peptide052	Protein13	Gene13	0	79.676
+S6_A_B2	A	Peptide053	Protein14	Gene14	0	68.972
+S6_A_B2	A	Peptide054	Protein14	Gene14	0	112.167
+S6_A_B2	A	Peptide055	Protein14	Gene14	0	112.497
+S6_A_B2	A	Peptide056	Protein14	Gene14	0	98.707
+S6_A_B2	A	Peptide057	Protein15	Gene15	0	171.366
+S6_A_B2	A	Peptide058	Protein15	Gene15	0	51.652
+S6_A_B2	A	Peptide059	Protein15	Gene15	0	150.467
+S6_A_B2	A	Peptide060	Protein15	Gene15	0	56.491
+S6_A_B2	A	Peptide061	Protein16	Gene16	0	147.147
+S6_A_B2	A	Peptide062	Protein16	Gene16	0	126.507
+S6_A_B2	A	Peptide063	Protein16	Gene16	0	192.733
+S6_A_B2	A	Peptide064	Protein16	Gene16	0	140.868
+S6_A_B2	A	Peptide065	Protein17	Gene17	0	75.087
+S6_A_B2	A	Peptide066	Protein17	Gene17	0	
+S6_A_B2	A	Peptide067	Protein17	Gene17	0	201.959
+S6_A_B2	A	Peptide068	Protein17	Gene17	0	165.434
+S6_A_B2	A	Peptide069	Protein18	Gene18	0	142.255
+S6_A_B2	A	Peptide070	Protein18	Gene18	0	167.628
+S6_A_B2	A	Peptide071	Protein18	Gene18	0	152.611
+S6_A_B2	A	Peptide072	Protein18	Gene18	0	199.877
+S6_A_B2	A	Peptide073	Protein19	Gene19	0	153.213
+S6_A_B2	A	Peptide074	Protein19	Gene19	0	104.632
+S6_A_B2	A	Peptide075	Protein19	Gene19	0	
+S6_A_B2	A	Peptide076	Protein19	Gene19	0	412.363
+S6_A_B2	A	Peptide077	Protein20	Gene20	0	616.438
+S6_A_B2	A	Peptide078	Protein20	Gene20	0	298.955
+S6_A_B2	A	Peptide079	Protein20	Gene20	0	305.415
+S6_A_B2	A	Peptide080	Protein20	Gene20	0	498.562
+S6_A_B2	A	Peptide081	Protein21	Gene21	0	361.234
+S6_A_B2	A	Peptide082	Protein21	Gene21	0	311.808
+S6_A_B2	A	Peptide083	Protein21	Gene21	0	191.857
+S6_A_B2	A	Peptide084	Protein21	Gene21	0	247.083
+S6_A_B2	A	Peptide085	Protein22	Gene22	0	740.145
+S6_A_B2	A	Peptide086	Protein22	Gene22	0	
+S6_A_B2	A	Peptide087	Protein22	Gene22	0	1081.314
+S6_A_B2	A	Peptide088	Protein22	Gene22	0	
+S6_A_B2	A	Peptide089	Protein23	Gene23	0	510.218
+S6_A_B2	A	Peptide090	Protein23	Gene23	0	584.281
+S6_A_B2	A	Peptide091	Protein23	Gene23	0	615.25
+S6_A_B2	A	Peptide092	Protein23	Gene23	0	696.85
+S6_A_B2	A	Peptide093	Protein24	Gene24	0	627.491
+S6_A_B2	A	Peptide094	Protein24	Gene24	0	490.947
+S6_A_B2	A	Peptide095	Protein24	Gene24	0	493.477
+S6_A_B2	A	Peptide096	Protein24	Gene24	0	618.643
+S6_A_B2	A	Peptide097	Protein25	Gene25	0	722.769
+S6_A_B2	A	Peptide098	Protein25	Gene25	0	1735.134
+S6_A_B2	A	Peptide099	Protein25	Gene25	0	392.635
+S6_A_B2	A	Peptide100	Protein25	Gene25	0	1569.623
+S7_B_B1	B	Peptide001	Protein01	Gene01	0	
+S7_B_B1	B	Peptide002	Protein01	Gene01	0	5.043
+S7_B_B1	B	Peptide003	Protein01	Gene01	0	
+S7_B_B1	B	Peptide004	Protein01	Gene01	0	
+S7_B_B1	B	Peptide005	Protein02	Gene02	0	
+S7_B_B1	B	Peptide006	Protein02	Gene02	0	10.143
+S7_B_B1	B	Peptide007	Protein02	Gene02	0	
+S7_B_B1	B	Peptide008	Protein02	Gene02	0	8.48
+S7_B_B1	B	Peptide009	Protein03	Gene03	0	5.061
+S7_B_B1	B	Peptide010	Protein03	Gene03	0	
+S7_B_B1	B	Peptide011	Protein03	Gene03	0	
+S7_B_B1	B	Peptide012	Protein03	Gene03	0	8.202
+S7_B_B1	B	Peptide013	Protein04	Gene04	0	27.931
+S7_B_B1	B	Peptide014	Protein04	Gene04	0	
+S7_B_B1	B	Peptide015	Protein04	Gene04	0	
+S7_B_B1	B	Peptide016	Protein04	Gene04	0	18.575
+S7_B_B1	B	Peptide017	Protein05	Gene05	0	
+S7_B_B1	B	Peptide018	Protein05	Gene05	0	
+S7_B_B1	B	Peptide019	Protein05	Gene05	0	8.978
+S7_B_B1	B	Peptide020	Protein05	Gene05	0	
+S7_B_B1	B	Peptide021	Protein06	Gene06	0	18.595
+S7_B_B1	B	Peptide022	Protein06	Gene06	0	
+S7_B_B1	B	Peptide023	Protein06	Gene06	0	10.569
+S7_B_B1	B	Peptide024	Protein06	Gene06	0	
+S7_B_B1	B	Peptide025	Protein07	Gene07	0	10.586
+S7_B_B1	B	Peptide026	Protein07	Gene07	0	21.093
+S7_B_B1	B	Peptide027	Protein07	Gene07	0	14.334
+S7_B_B1	B	Peptide028	Protein07	Gene07	0	
+S7_B_B1	B	Peptide029	Protein08	Gene08	0	31.634
+S7_B_B1	B	Peptide030	Protein08	Gene08	0	25.656
+S7_B_B1	B	Peptide031	Protein08	Gene08	0	
+S7_B_B1	B	Peptide032	Protein08	Gene08	0	40.776
+S7_B_B1	B	Peptide033	Protein09	Gene09	0	21.818
+S7_B_B1	B	Peptide034	Protein09	Gene09	0	41.356
+S7_B_B1	B	Peptide035	Protein09	Gene09	0	47.938
+S7_B_B1	B	Peptide036	Protein09	Gene09	0	
+S7_B_B1	B	Peptide037	Protein10	Gene10	0	21.746
+S7_B_B1	B	Peptide038	Protein10	Gene10	0	39.343
+S7_B_B1	B	Peptide039	Protein10	Gene10	0	
+S7_B_B1	B	Peptide040	Protein10	Gene10	0	29.484
+S7_B_B1	B	Peptide041	Protein11	Gene11	0	
+S7_B_B1	B	Peptide042	Protein11	Gene11	0	
+S7_B_B1	B	Peptide043	Protein11	Gene11	0	
+S7_B_B1	B	Peptide044	Protein11	Gene11	0	58.622
+S7_B_B1	B	Peptide045	Protein12	Gene12	0	24.151
+S7_B_B1	B	Peptide046	Protein12	Gene12	0	28.317
+S7_B_B1	B	Peptide047	Protein12	Gene12	0	14.995
+S7_B_B1	B	Peptide048	Protein12	Gene12	0	78.614
+S7_B_B1	B	Peptide049	Protein13	Gene13	0	65.32
+S7_B_B1	B	Peptide050	Protein13	Gene13	0	75.425
+S7_B_B1	B	Peptide051	Protein13	Gene13	0	93.525
+S7_B_B1	B	Peptide052	Protein13	Gene13	0	68.405
+S7_B_B1	B	Peptide053	Protein14	Gene14	0	46.484
+S7_B_B1	B	Peptide054	Protein14	Gene14	0	98.435
+S7_B_B1	B	Peptide055	Protein14	Gene14	0	141.598
+S7_B_B1	B	Peptide056	Protein14	Gene14	0	46.666
+S7_B_B1	B	Peptide057	Protein15	Gene15	0	
+S7_B_B1	B	Peptide058	Protein15	Gene15	0	86.266
+S7_B_B1	B	Peptide059	Protein15	Gene15	0	60.257
+S7_B_B1	B	Peptide060	Protein15	Gene15	0	145.426
+S7_B_B1	B	Peptide061	Protein16	Gene16	0	89.821
+S7_B_B1	B	Peptide062	Protein16	Gene16	0	205.563
+S7_B_B1	B	Peptide063	Protein16	Gene16	0	131.8
+S7_B_B1	B	Peptide064	Protein16	Gene16	0	184.537
+S7_B_B1	B	Peptide065	Protein17	Gene17	0	275.972
+S7_B_B1	B	Peptide066	Protein17	Gene17	0	170.296
+S7_B_B1	B	Peptide067	Protein17	Gene17	0	252.365
+S7_B_B1	B	Peptide068	Protein17	Gene17	0	186.181
+S7_B_B1	B	Peptide069	Protein18	Gene18	0	96.199
+S7_B_B1	B	Peptide070	Protein18	Gene18	0	192.565
+S7_B_B1	B	Peptide071	Protein18	Gene18	0	271.997
+S7_B_B1	B	Peptide072	Protein18	Gene18	0	
+S7_B_B1	B	Peptide073	Protein19	Gene19	0	
+S7_B_B1	B	Peptide074	Protein19	Gene19	0	143.845
+S7_B_B1	B	Peptide075	Protein19	Gene19	0	330.301
+S7_B_B1	B	Peptide076	Protein19	Gene19	0	182.371
+S7_B_B1	B	Peptide077	Protein20	Gene20	0	167.768
+S7_B_B1	B	Peptide078	Protein20	Gene20	0	382.464
+S7_B_B1	B	Peptide079	Protein20	Gene20	0	189.144
+S7_B_B1	B	Peptide080	Protein20	Gene20	0	369.763
+S7_B_B1	B	Peptide081	Protein21	Gene21	0	353.682
+S7_B_B1	B	Peptide082	Protein21	Gene21	0	215.05
+S7_B_B1	B	Peptide083	Protein21	Gene21	0	645.414
+S7_B_B1	B	Peptide084	Protein21	Gene21	0	326.602
+S7_B_B1	B	Peptide085	Protein22	Gene22	0	514.799
+S7_B_B1	B	Peptide086	Protein22	Gene22	0	271.285
+S7_B_B1	B	Peptide087	Protein22	Gene22	0	275.224
+S7_B_B1	B	Peptide088	Protein22	Gene22	0	364.953
+S7_B_B1	B	Peptide089	Protein23	Gene23	0	476.482
+S7_B_B1	B	Peptide090	Protein23	Gene23	0	504.237
+S7_B_B1	B	Peptide091	Protein23	Gene23	0	429.385
+S7_B_B1	B	Peptide092	Protein23	Gene23	0	395.024
+S7_B_B1	B	Peptide093	Protein24	Gene24	0	1262.717
+S7_B_B1	B	Peptide094	Protein24	Gene24	0	740.025
+S7_B_B1	B	Peptide095	Protein24	Gene24	0	617.41
+S7_B_B1	B	Peptide096	Protein24	Gene24	0	937.1
+S7_B_B1	B	Peptide097	Protein25	Gene25	0	620.383
+S7_B_B1	B	Peptide098	Protein25	Gene25	0	367.783
+S7_B_B1	B	Peptide099	Protein25	Gene25	0	857.879
+S7_B_B1	B	Peptide100	Protein25	Gene25	0	1097.728
+S8_B_B1	B	Peptide001	Protein01	Gene01	0	
+S8_B_B1	B	Peptide002	Protein01	Gene01	0	
+S8_B_B1	B	Peptide003	Protein01	Gene01	0	
+S8_B_B1	B	Peptide004	Protein01	Gene01	0	
+S8_B_B1	B	Peptide005	Protein02	Gene02	0	
+S8_B_B1	B	Peptide006	Protein02	Gene02	0	
+S8_B_B1	B	Peptide007	Protein02	Gene02	0	
+S8_B_B1	B	Peptide008	Protein02	Gene02	0	
+S8_B_B1	B	Peptide009	Protein03	Gene03	0	8.136
+S8_B_B1	B	Peptide010	Protein03	Gene03	0	
+S8_B_B1	B	Peptide011	Protein03	Gene03	0	
+S8_B_B1	B	Peptide012	Protein03	Gene03	0	15.207
+S8_B_B1	B	Peptide013	Protein04	Gene04	0	10.813
+S8_B_B1	B	Peptide014	Protein04	Gene04	0	
+S8_B_B1	B	Peptide015	Protein04	Gene04	0	
+S8_B_B1	B	Peptide016	Protein04	Gene04	0	
+S8_B_B1	B	Peptide017	Protein05	Gene05	0	12.267
+S8_B_B1	B	Peptide018	Protein05	Gene05	0	6.264
+S8_B_B1	B	Peptide019	Protein05	Gene05	0	6
+S8_B_B1	B	Peptide020	Protein05	Gene05	0	
+S8_B_B1	B	Peptide021	Protein06	Gene06	0	
+S8_B_B1	B	Peptide022	Protein06	Gene06	0	
+S8_B_B1	B	Peptide023	Protein06	Gene06	0	
+S8_B_B1	B	Peptide024	Protein06	Gene06	0	
+S8_B_B1	B	Peptide025	Protein07	Gene07	0	
+S8_B_B1	B	Peptide026	Protein07	Gene07	0	29.314
+S8_B_B1	B	Peptide027	Protein07	Gene07	0	22.617
+S8_B_B1	B	Peptide028	Protein07	Gene07	0	
+S8_B_B1	B	Peptide029	Protein08	Gene08	0	20.315
+S8_B_B1	B	Peptide030	Protein08	Gene08	0	
+S8_B_B1	B	Peptide031	Protein08	Gene08	0	
+S8_B_B1	B	Peptide032	Protein08	Gene08	0	
+S8_B_B1	B	Peptide033	Protein09	Gene09	0	27.986
+S8_B_B1	B	Peptide034	Protein09	Gene09	0	19.323
+S8_B_B1	B	Peptide035	Protein09	Gene09	0	22.97
+S8_B_B1	B	Peptide036	Protein09	Gene09	0	38.669
+S8_B_B1	B	Peptide037	Protein10	Gene10	0	28.827
+S8_B_B1	B	Peptide038	Protein10	Gene10	0	
+S8_B_B1	B	Peptide039	Protein10	Gene10	0	50.332
+S8_B_B1	B	Peptide040	Protein10	Gene10	0	35.744
+S8_B_B1	B	Peptide041	Protein11	Gene11	0	25.677
+S8_B_B1	B	Peptide042	Protein11	Gene11	0	80.949
+S8_B_B1	B	Peptide043	Protein11	Gene11	0	25.868
+S8_B_B1	B	Peptide044	Protein11	Gene11	0	21.202
+S8_B_B1	B	Peptide045	Protein12	Gene12	0	18.426
+S8_B_B1	B	Peptide046	Protein12	Gene12	0	
+S8_B_B1	B	Peptide047	Protein12	Gene12	0	42.15
+S8_B_B1	B	Peptide048	Protein12	Gene12	0	49.613
+S8_B_B1	B	Peptide049	Protein13	Gene13	0	66.375
+S8_B_B1	B	Peptide050	Protein13	Gene13	0	
+S8_B_B1	B	Peptide051	Protein13	Gene13	0	
+S8_B_B1	B	Peptide052	Protein13	Gene13	0	30.939
+S8_B_B1	B	Peptide053	Protein14	Gene14	0	63.894
+S8_B_B1	B	Peptide054	Protein14	Gene14	0	
+S8_B_B1	B	Peptide055	Protein14	Gene14	0	
+S8_B_B1	B	Peptide056	Protein14	Gene14	0	98.275
+S8_B_B1	B	Peptide057	Protein15	Gene15	0	109.793
+S8_B_B1	B	Peptide058	Protein15	Gene15	0	166.907
+S8_B_B1	B	Peptide059	Protein15	Gene15	0	
+S8_B_B1	B	Peptide060	Protein15	Gene15	0	118.657
+S8_B_B1	B	Peptide061	Protein16	Gene16	0	148.184
+S8_B_B1	B	Peptide062	Protein16	Gene16	0	120.912
+S8_B_B1	B	Peptide063	Protein16	Gene16	0	124.696
+S8_B_B1	B	Peptide064	Protein16	Gene16	0	143.062
+S8_B_B1	B	Peptide065	Protein17	Gene17	0	196.478
+S8_B_B1	B	Peptide066	Protein17	Gene17	0	127.447
+S8_B_B1	B	Peptide067	Protein17	Gene17	0	131.018
+S8_B_B1	B	Peptide068	Protein17	Gene17	0	119.019
+S8_B_B1	B	Peptide069	Protein18	Gene18	0	121.12
+S8_B_B1	B	Peptide070	Protein18	Gene18	0	218.553
+S8_B_B1	B	Peptide071	Protein18	Gene18	0	384.007
+S8_B_B1	B	Peptide072	Protein18	Gene18	0	142.623
+S8_B_B1	B	Peptide073	Protein19	Gene19	0	208.676
+S8_B_B1	B	Peptide074	Protein19	Gene19	0	155.524
+S8_B_B1	B	Peptide075	Protein19	Gene19	0	368.278
+S8_B_B1	B	Peptide076	Protein19	Gene19	0	233.97
+S8_B_B1	B	Peptide077	Protein20	Gene20	0	304.187
+S8_B_B1	B	Peptide078	Protein20	Gene20	0	345.14
+S8_B_B1	B	Peptide079	Protein20	Gene20	0	203.723
+S8_B_B1	B	Peptide080	Protein20	Gene20	0	319.792
+S8_B_B1	B	Peptide081	Protein21	Gene21	0	321.27
+S8_B_B1	B	Peptide082	Protein21	Gene21	0	494.788
+S8_B_B1	B	Peptide083	Protein21	Gene21	0	
+S8_B_B1	B	Peptide084	Protein21	Gene21	0	253.72
+S8_B_B1	B	Peptide085	Protein22	Gene22	0	429.763
+S8_B_B1	B	Peptide086	Protein22	Gene22	0	258.824
+S8_B_B1	B	Peptide087	Protein22	Gene22	0	265.638
+S8_B_B1	B	Peptide088	Protein22	Gene22	0	387.516
+S8_B_B1	B	Peptide089	Protein23	Gene23	0	484.003
+S8_B_B1	B	Peptide090	Protein23	Gene23	0	1271
+S8_B_B1	B	Peptide091	Protein23	Gene23	0	689.041
+S8_B_B1	B	Peptide092	Protein23	Gene23	0	699.641
+S8_B_B1	B	Peptide093	Protein24	Gene24	0	1441.134
+S8_B_B1	B	Peptide094	Protein24	Gene24	0	1009.331
+S8_B_B1	B	Peptide095	Protein24	Gene24	0	1116.837
+S8_B_B1	B	Peptide096	Protein24	Gene24	0	740.852
+S8_B_B1	B	Peptide097	Protein25	Gene25	0	333.558
+S8_B_B1	B	Peptide098	Protein25	Gene25	0	554.122
+S8_B_B1	B	Peptide099	Protein25	Gene25	0	1015.277
+S8_B_B1	B	Peptide100	Protein25	Gene25	0	666.297
+S9_B_B1	B	Peptide001	Protein01	Gene01	0	
+S9_B_B1	B	Peptide002	Protein01	Gene01	0	5.719
+S9_B_B1	B	Peptide003	Protein01	Gene01	0	
+S9_B_B1	B	Peptide004	Protein01	Gene01	0	
+S9_B_B1	B	Peptide005	Protein02	Gene02	0	
+S9_B_B1	B	Peptide006	Protein02	Gene02	0	4.655
+S9_B_B1	B	Peptide007	Protein02	Gene02	0	
+S9_B_B1	B	Peptide008	Protein02	Gene02	0	7.801
+S9_B_B1	B	Peptide009	Protein03	Gene03	0	
+S9_B_B1	B	Peptide010	Protein03	Gene03	0	
+S9_B_B1	B	Peptide011	Protein03	Gene03	0	
+S9_B_B1	B	Peptide012	Protein03	Gene03	0	14.841
+S9_B_B1	B	Peptide013	Protein04	Gene04	0	
+S9_B_B1	B	Peptide014	Protein04	Gene04	0	
+S9_B_B1	B	Peptide015	Protein04	Gene04	0	
+S9_B_B1	B	Peptide016	Protein04	Gene04	0	8.811
+S9_B_B1	B	Peptide017	Protein05	Gene05	0	
+S9_B_B1	B	Peptide018	Protein05	Gene05	0	10.06
+S9_B_B1	B	Peptide019	Protein05	Gene05	0	
+S9_B_B1	B	Peptide020	Protein05	Gene05	0	
+S9_B_B1	B	Peptide021	Protein06	Gene06	0	
+S9_B_B1	B	Peptide022	Protein06	Gene06	0	
+S9_B_B1	B	Peptide023	Protein06	Gene06	0	12.312
+S9_B_B1	B	Peptide024	Protein06	Gene06	0	
+S9_B_B1	B	Peptide025	Protein07	Gene07	0	
+S9_B_B1	B	Peptide026	Protein07	Gene07	0	22.095
+S9_B_B1	B	Peptide027	Protein07	Gene07	0	
+S9_B_B1	B	Peptide028	Protein07	Gene07	0	
+S9_B_B1	B	Peptide029	Protein08	Gene08	0	
+S9_B_B1	B	Peptide030	Protein08	Gene08	0	28.687
+S9_B_B1	B	Peptide031	Protein08	Gene08	0	30.198
+S9_B_B1	B	Peptide032	Protein08	Gene08	0	
+S9_B_B1	B	Peptide033	Protein09	Gene09	0	23.884
+S9_B_B1	B	Peptide034	Protein09	Gene09	0	35.073
+S9_B_B1	B	Peptide035	Protein09	Gene09	0	11.64
+S9_B_B1	B	Peptide036	Protein09	Gene09	0	
+S9_B_B1	B	Peptide037	Protein10	Gene10	0	34.736
+S9_B_B1	B	Peptide038	Protein10	Gene10	0	
+S9_B_B1	B	Peptide039	Protein10	Gene10	0	49.783
+S9_B_B1	B	Peptide040	Protein10	Gene10	0	
+S9_B_B1	B	Peptide041	Protein11	Gene11	0	50.797
+S9_B_B1	B	Peptide042	Protein11	Gene11	0	
+S9_B_B1	B	Peptide043	Protein11	Gene11	0	26.467
+S9_B_B1	B	Peptide044	Protein11	Gene11	0	38.561
+S9_B_B1	B	Peptide045	Protein12	Gene12	0	48.015
+S9_B_B1	B	Peptide046	Protein12	Gene12	0	29.852
+S9_B_B1	B	Peptide047	Protein12	Gene12	0	38.287
+S9_B_B1	B	Peptide048	Protein12	Gene12	0	33.135
+S9_B_B1	B	Peptide049	Protein13	Gene13	0	89.813
+S9_B_B1	B	Peptide050	Protein13	Gene13	0	84.084
+S9_B_B1	B	Peptide051	Protein13	Gene13	0	42.84
+S9_B_B1	B	Peptide052	Protein13	Gene13	0	87.768
+S9_B_B1	B	Peptide053	Protein14	Gene14	0	
+S9_B_B1	B	Peptide054	Protein14	Gene14	0	49.003
+S9_B_B1	B	Peptide055	Protein14	Gene14	0	98.112
+S9_B_B1	B	Peptide056	Protein14	Gene14	0	76.145
+S9_B_B1	B	Peptide057	Protein15	Gene15	0	132.823
+S9_B_B1	B	Peptide058	Protein15	Gene15	0	89.831
+S9_B_B1	B	Peptide059	Protein15	Gene15	0	168.862
+S9_B_B1	B	Peptide060	Protein15	Gene15	0	88.146
+S9_B_B1	B	Peptide061	Protein16	Gene16	0	126.256
+S9_B_B1	B	Peptide062	Protein16	Gene16	0	142.17
+S9_B_B1	B	Peptide063	Protein16	Gene16	0	144.765
+S9_B_B1	B	Peptide064	Protein16	Gene16	0	148.269
+S9_B_B1	B	Peptide065	Protein17	Gene17	0	143.402
+S9_B_B1	B	Peptide066	Protein17	Gene17	0	146.83
+S9_B_B1	B	Peptide067	Protein17	Gene17	0	284.513
+S9_B_B1	B	Peptide068	Protein17	Gene17	0	248.831
+S9_B_B1	B	Peptide069	Protein18	Gene18	0	139.974
+S9_B_B1	B	Peptide070	Protein18	Gene18	0	340.998
+S9_B_B1	B	Peptide071	Protein18	Gene18	0	214.294
+S9_B_B1	B	Peptide072	Protein18	Gene18	0	163.484
+S9_B_B1	B	Peptide073	Protein19	Gene19	0	242.201
+S9_B_B1	B	Peptide074	Protein19	Gene19	0	223.585
+S9_B_B1	B	Peptide075	Protein19	Gene19	0	263.263
+S9_B_B1	B	Peptide076	Protein19	Gene19	0	178.103
+S9_B_B1	B	Peptide077	Protein20	Gene20	0	200.787
+S9_B_B1	B	Peptide078	Protein20	Gene20	0	526.385
+S9_B_B1	B	Peptide079	Protein20	Gene20	0	471.088
+S9_B_B1	B	Peptide080	Protein20	Gene20	0	231.297
+S9_B_B1	B	Peptide081	Protein21	Gene21	0	242.963
+S9_B_B1	B	Peptide082	Protein21	Gene21	0	765.073
+S9_B_B1	B	Peptide083	Protein21	Gene21	0	874.12
+S9_B_B1	B	Peptide084	Protein21	Gene21	0	302.499
+S9_B_B1	B	Peptide085	Protein22	Gene22	0	181.836
+S9_B_B1	B	Peptide086	Protein22	Gene22	0	984.184
+S9_B_B1	B	Peptide087	Protein22	Gene22	0	384.615
+S9_B_B1	B	Peptide088	Protein22	Gene22	0	399.583
+S9_B_B1	B	Peptide089	Protein23	Gene23	0	570.781
+S9_B_B1	B	Peptide090	Protein23	Gene23	0	1049.026
+S9_B_B1	B	Peptide091	Protein23	Gene23	0	571.137
+S9_B_B1	B	Peptide092	Protein23	Gene23	0	1200.293
+S9_B_B1	B	Peptide093	Protein24	Gene24	0	892.65
+S9_B_B1	B	Peptide094	Protein24	Gene24	0	1276.731
+S9_B_B1	B	Peptide095	Protein24	Gene24	0	712.063
+S9_B_B1	B	Peptide096	Protein24	Gene24	0	1242.519
+S9_B_B1	B	Peptide097	Protein25	Gene25	0	1426.216
+S9_B_B1	B	Peptide098	Protein25	Gene25	0	855.332
+S9_B_B1	B	Peptide099	Protein25	Gene25	0	1650.489
+S9_B_B1	B	Peptide100	Protein25	Gene25	0	3183.323
+S10_B_B2	B	Peptide001	Protein01	Gene01	0	5.918
+S10_B_B2	B	Peptide002	Protein01	Gene01	0	3.815
+S10_B_B2	B	Peptide003	Protein01	Gene01	0	
+S10_B_B2	B	Peptide004	Protein01	Gene01	0	
+S10_B_B2	B	Peptide005	Protein02	Gene02	0	
+S10_B_B2	B	Peptide006	Protein02	Gene02	0	
+S10_B_B2	B	Peptide007	Protein02	Gene02	0	
+S10_B_B2	B	Peptide008	Protein02	Gene02	0	
+S10_B_B2	B	Peptide009	Protein03	Gene03	0	
+S10_B_B2	B	Peptide010	Protein03	Gene03	0	3.464
+S10_B_B2	B	Peptide011	Protein03	Gene03	0	7.662
+S10_B_B2	B	Peptide012	Protein03	Gene03	0	
+S10_B_B2	B	Peptide013	Protein04	Gene04	0	
+S10_B_B2	B	Peptide014	Protein04	Gene04	0	
+S10_B_B2	B	Peptide015	Protein04	Gene04	0	19.706
+S10_B_B2	B	Peptide016	Protein04	Gene04	0	
+S10_B_B2	B	Peptide017	Protein05	Gene05	0	
+S10_B_B2	B	Peptide018	Protein05	Gene05	0	
+S10_B_B2	B	Peptide019	Protein05	Gene05	0	8.681
+S10_B_B2	B	Peptide020	Protein05	Gene05	0	
+S10_B_B2	B	Peptide021	Protein06	Gene06	0	22.685
+S10_B_B2	B	Peptide022	Protein06	Gene06	0	
+S10_B_B2	B	Peptide023	Protein06	Gene06	0	
+S10_B_B2	B	Peptide024	Protein06	Gene06	0	
+S10_B_B2	B	Peptide025	Protein07	Gene07	0	
+S10_B_B2	B	Peptide026	Protein07	Gene07	0	
+S10_B_B2	B	Peptide027	Protein07	Gene07	0	
+S10_B_B2	B	Peptide028	Protein07	Gene07	0	
+S10_B_B2	B	Peptide029	Protein08	Gene08	0	15.623
+S10_B_B2	B	Peptide030	Protein08	Gene08	0	
+S10_B_B2	B	Peptide031	Protein08	Gene08	0	
+S10_B_B2	B	Peptide032	Protein08	Gene08	0	46.958
+S10_B_B2	B	Peptide033	Protein09	Gene09	0	30.928
+S10_B_B2	B	Peptide034	Protein09	Gene09	0	19.728
+S10_B_B2	B	Peptide035	Protein09	Gene09	0	28.946
+S10_B_B2	B	Peptide036	Protein09	Gene09	0	
+S10_B_B2	B	Peptide037	Protein10	Gene10	0	37.036
+S10_B_B2	B	Peptide038	Protein10	Gene10	0	
+S10_B_B2	B	Peptide039	Protein10	Gene10	0	
+S10_B_B2	B	Peptide040	Protein10	Gene10	0	14.62
+S10_B_B2	B	Peptide041	Protein11	Gene11	0	
+S10_B_B2	B	Peptide042	Protein11	Gene11	0	25.024
+S10_B_B2	B	Peptide043	Protein11	Gene11	0	70.45
+S10_B_B2	B	Peptide044	Protein11	Gene11	0	44.534
+S10_B_B2	B	Peptide045	Protein12	Gene12	0	28.107
+S10_B_B2	B	Peptide046	Protein12	Gene12	0	62.673
+S10_B_B2	B	Peptide047	Protein12	Gene12	0	21.219
+S10_B_B2	B	Peptide048	Protein12	Gene12	0	50.205
+S10_B_B2	B	Peptide049	Protein13	Gene13	0	93.475
+S10_B_B2	B	Peptide050	Protein13	Gene13	0	
+S10_B_B2	B	Peptide051	Protein13	Gene13	0	
+S10_B_B2	B	Peptide052	Protein13	Gene13	0	
+S10_B_B2	B	Peptide053	Protein14	Gene14	0	45.296
+S10_B_B2	B	Peptide054	Protein14	Gene14	0	48.217
+S10_B_B2	B	Peptide055	Protein14	Gene14	0	56.296
+S10_B_B2	B	Peptide056	Protein14	Gene14	0	108.51
+S10_B_B2	B	Peptide057	Protein15	Gene15	0	130.355
+S10_B_B2	B	Peptide058	Protein15	Gene15	0	161.07
+S10_B_B2	B	Peptide059	Protein15	Gene15	0	
+S10_B_B2	B	Peptide060	Protein15	Gene15	0	170.44
+S10_B_B2	B	Peptide061	Protein16	Gene16	0	170.351
+S10_B_B2	B	Peptide062	Protein16	Gene16	0	130.447
+S10_B_B2	B	Peptide063	Protein16	Gene16	0	89.092
+S10_B_B2	B	Peptide064	Protein16	Gene16	0	100.79
+S10_B_B2	B	Peptide065	Protein17	Gene17	0	170.813
+S10_B_B2	B	Peptide066	Protein17	Gene17	0	307.118
+S10_B_B2	B	Peptide067	Protein17	Gene17	0	327.857
+S10_B_B2	B	Peptide068	Protein17	Gene17	0	
+S10_B_B2	B	Peptide069	Protein18	Gene18	0	127.517
+S10_B_B2	B	Peptide070	Protein18	Gene18	0	344.232
+S10_B_B2	B	Peptide071	Protein18	Gene18	0	
+S10_B_B2	B	Peptide072	Protein18	Gene18	0	109.079
+S10_B_B2	B	Peptide073	Protein19	Gene19	0	289.63
+S10_B_B2	B	Peptide074	Protein19	Gene19	0	490.724
+S10_B_B2	B	Peptide075	Protein19	Gene19	0	564.371
+S10_B_B2	B	Peptide076	Protein19	Gene19	0	333.212
+S10_B_B2	B	Peptide077	Protein20	Gene20	0	380.886
+S10_B_B2	B	Peptide078	Protein20	Gene20	0	376.963
+S10_B_B2	B	Peptide079	Protein20	Gene20	0	313.469
+S10_B_B2	B	Peptide080	Protein20	Gene20	0	
+S10_B_B2	B	Peptide081	Protein21	Gene21	0	484.74
+S10_B_B2	B	Peptide082	Protein21	Gene21	0	317.523
+S10_B_B2	B	Peptide083	Protein21	Gene21	0	601.409
+S10_B_B2	B	Peptide084	Protein21	Gene21	0	321.993
+S10_B_B2	B	Peptide085	Protein22	Gene22	0	
+S10_B_B2	B	Peptide086	Protein22	Gene22	0	554.803
+S10_B_B2	B	Peptide087	Protein22	Gene22	0	
+S10_B_B2	B	Peptide088	Protein22	Gene22	0	1581.947
+S10_B_B2	B	Peptide089	Protein23	Gene23	0	809.264
+S10_B_B2	B	Peptide090	Protein23	Gene23	0	904.529
+S10_B_B2	B	Peptide091	Protein23	Gene23	0	849.825
+S10_B_B2	B	Peptide092	Protein23	Gene23	0	508.993
+S10_B_B2	B	Peptide093	Protein24	Gene24	0	838.743
+S10_B_B2	B	Peptide094	Protein24	Gene24	0	1607.995
+S10_B_B2	B	Peptide095	Protein24	Gene24	0	1697.3
+S10_B_B2	B	Peptide096	Protein24	Gene24	0	1475.053
+S10_B_B2	B	Peptide097	Protein25	Gene25	0	574.29
+S10_B_B2	B	Peptide098	Protein25	Gene25	0	1844.683
+S10_B_B2	B	Peptide099	Protein25	Gene25	0	548.401
+S10_B_B2	B	Peptide100	Protein25	Gene25	0	855.172
+S11_B_B2	B	Peptide001	Protein01	Gene01	0	
+S11_B_B2	B	Peptide002	Protein01	Gene01	0	
+S11_B_B2	B	Peptide003	Protein01	Gene01	0	
+S11_B_B2	B	Peptide004	Protein01	Gene01	0	
+S11_B_B2	B	Peptide005	Protein02	Gene02	0	
+S11_B_B2	B	Peptide006	Protein02	Gene02	0	
+S11_B_B2	B	Peptide007	Protein02	Gene02	0	
+S11_B_B2	B	Peptide008	Protein02	Gene02	0	
+S11_B_B2	B	Peptide009	Protein03	Gene03	0	
+S11_B_B2	B	Peptide010	Protein03	Gene03	0	9.231
+S11_B_B2	B	Peptide011	Protein03	Gene03	0	
+S11_B_B2	B	Peptide012	Protein03	Gene03	0	
+S11_B_B2	B	Peptide013	Protein04	Gene04	0	15.905
+S11_B_B2	B	Peptide014	Protein04	Gene04	0	
+S11_B_B2	B	Peptide015	Protein04	Gene04	0	16.096
+S11_B_B2	B	Peptide016	Protein04	Gene04	0	
+S11_B_B2	B	Peptide017	Protein05	Gene05	0	
+S11_B_B2	B	Peptide018	Protein05	Gene05	0	
+S11_B_B2	B	Peptide019	Protein05	Gene05	0	8.029
+S11_B_B2	B	Peptide020	Protein05	Gene05	0	
+S11_B_B2	B	Peptide021	Protein06	Gene06	0	22.336
+S11_B_B2	B	Peptide022	Protein06	Gene06	0	
+S11_B_B2	B	Peptide023	Protein06	Gene06	0	24.084
+S11_B_B2	B	Peptide024	Protein06	Gene06	0	
+S11_B_B2	B	Peptide025	Protein07	Gene07	0	
+S11_B_B2	B	Peptide026	Protein07	Gene07	0	19.07
+S11_B_B2	B	Peptide027	Protein07	Gene07	0	12.076
+S11_B_B2	B	Peptide028	Protein07	Gene07	0	24.669
+S11_B_B2	B	Peptide029	Protein08	Gene08	0	17.325
+S11_B_B2	B	Peptide030	Protein08	Gene08	0	18.734
+S11_B_B2	B	Peptide031	Protein08	Gene08	0	34.238
+S11_B_B2	B	Peptide032	Protein08	Gene08	0	
+S11_B_B2	B	Peptide033	Protein09	Gene09	0	26.786
+S11_B_B2	B	Peptide034	Protein09	Gene09	0	26.141
+S11_B_B2	B	Peptide035	Protein09	Gene09	0	21.56
+S11_B_B2	B	Peptide036	Protein09	Gene09	0	26.912
+S11_B_B2	B	Peptide037	Protein10	Gene10	0	58.94
+S11_B_B2	B	Peptide038	Protein10	Gene10	0	
+S11_B_B2	B	Peptide039	Protein10	Gene10	0	
+S11_B_B2	B	Peptide040	Protein10	Gene10	0	25.016
+S11_B_B2	B	Peptide041	Protein11	Gene11	0	
+S11_B_B2	B	Peptide042	Protein11	Gene11	0	27.343
+S11_B_B2	B	Peptide043	Protein11	Gene11	0	24.886
+S11_B_B2	B	Peptide044	Protein11	Gene11	0	
+S11_B_B2	B	Peptide045	Protein12	Gene12	0	62.12
+S11_B_B2	B	Peptide046	Protein12	Gene12	0	65.453
+S11_B_B2	B	Peptide047	Protein12	Gene12	0	
+S11_B_B2	B	Peptide048	Protein12	Gene12	0	41.175
+S11_B_B2	B	Peptide049	Protein13	Gene13	0	41.976
+S11_B_B2	B	Peptide050	Protein13	Gene13	0	73.457
+S11_B_B2	B	Peptide051	Protein13	Gene13	0	72.321
+S11_B_B2	B	Peptide052	Protein13	Gene13	0	82.952
+S11_B_B2	B	Peptide053	Protein14	Gene14	0	73.768
+S11_B_B2	B	Peptide054	Protein14	Gene14	0	
+S11_B_B2	B	Peptide055	Protein14	Gene14	0	98.518
+S11_B_B2	B	Peptide056	Protein14	Gene14	0	109.853
+S11_B_B2	B	Peptide057	Protein15	Gene15	0	113.208
+S11_B_B2	B	Peptide058	Protein15	Gene15	0	
+S11_B_B2	B	Peptide059	Protein15	Gene15	0	
+S11_B_B2	B	Peptide060	Protein15	Gene15	0	204.035
+S11_B_B2	B	Peptide061	Protein16	Gene16	0	100.285
+S11_B_B2	B	Peptide062	Protein16	Gene16	0	118.628
+S11_B_B2	B	Peptide063	Protein16	Gene16	0	133.32
+S11_B_B2	B	Peptide064	Protein16	Gene16	0	113.141
+S11_B_B2	B	Peptide065	Protein17	Gene17	0	
+S11_B_B2	B	Peptide066	Protein17	Gene17	0	133.877
+S11_B_B2	B	Peptide067	Protein17	Gene17	0	164.069
+S11_B_B2	B	Peptide068	Protein17	Gene17	0	82.797
+S11_B_B2	B	Peptide069	Protein18	Gene18	0	226.743
+S11_B_B2	B	Peptide070	Protein18	Gene18	0	148.817
+S11_B_B2	B	Peptide071	Protein18	Gene18	0	368.421
+S11_B_B2	B	Peptide072	Protein18	Gene18	0	238.244
+S11_B_B2	B	Peptide073	Protein19	Gene19	0	162.569
+S11_B_B2	B	Peptide074	Protein19	Gene19	0	255.934
+S11_B_B2	B	Peptide075	Protein19	Gene19	0	
+S11_B_B2	B	Peptide076	Protein19	Gene19	0	390.136
+S11_B_B2	B	Peptide077	Protein20	Gene20	0	264.531
+S11_B_B2	B	Peptide078	Protein20	Gene20	0	128.195
+S11_B_B2	B	Peptide079	Protein20	Gene20	0	183.958
+S11_B_B2	B	Peptide080	Protein20	Gene20	0	233.858
+S11_B_B2	B	Peptide081	Protein21	Gene21	0	421.797
+S11_B_B2	B	Peptide082	Protein21	Gene21	0	331.888
+S11_B_B2	B	Peptide083	Protein21	Gene21	0	306.054
+S11_B_B2	B	Peptide084	Protein21	Gene21	0	294.095
+S11_B_B2	B	Peptide085	Protein22	Gene22	0	333.166
+S11_B_B2	B	Peptide086	Protein22	Gene22	0	231.975
+S11_B_B2	B	Peptide087	Protein22	Gene22	0	296.265
+S11_B_B2	B	Peptide088	Protein22	Gene22	0	250.092
+S11_B_B2	B	Peptide089	Protein23	Gene23	0	310.437
+S11_B_B2	B	Peptide090	Protein23	Gene23	0	870.095
+S11_B_B2	B	Peptide091	Protein23	Gene23	0	357.607
+S11_B_B2	B	Peptide092	Protein23	Gene23	0	674.35
+S11_B_B2	B	Peptide093	Protein24	Gene24	0	772.522
+S11_B_B2	B	Peptide094	Protein24	Gene24	0	666.324
+S11_B_B2	B	Peptide095	Protein24	Gene24	0	1219.055
+S11_B_B2	B	Peptide096	Protein24	Gene24	0	1351.783
+S11_B_B2	B	Peptide097	Protein25	Gene25	0	1464.686
+S11_B_B2	B	Peptide098	Protein25	Gene25	0	1048.07
+S11_B_B2	B	Peptide099	Protein25	Gene25	0	914.039
+S11_B_B2	B	Peptide100	Protein25	Gene25	0	3022.405
+S12_B_B2	B	Peptide001	Protein01	Gene01	0	3.052
+S12_B_B2	B	Peptide002	Protein01	Gene01	0	2.787
+S12_B_B2	B	Peptide003	Protein01	Gene01	0	
+S12_B_B2	B	Peptide004	Protein01	Gene01	0	4.52
+S12_B_B2	B	Peptide005	Protein02	Gene02	0	
+S12_B_B2	B	Peptide006	Protein02	Gene02	0	
+S12_B_B2	B	Peptide007	Protein02	Gene02	0	
+S12_B_B2	B	Peptide008	Protein02	Gene02	0	
+S12_B_B2	B	Peptide009	Protein03	Gene03	0	
+S12_B_B2	B	Peptide010	Protein03	Gene03	0	
+S12_B_B2	B	Peptide011	Protein03	Gene03	0	
+S12_B_B2	B	Peptide012	Protein03	Gene03	0	9.856
+S12_B_B2	B	Peptide013	Protein04	Gene04	0	
+S12_B_B2	B	Peptide014	Protein04	Gene04	0	18.096
+S12_B_B2	B	Peptide015	Protein04	Gene04	0	
+S12_B_B2	B	Peptide016	Protein04	Gene04	0	
+S12_B_B2	B	Peptide017	Protein05	Gene05	0	
+S12_B_B2	B	Peptide018	Protein05	Gene05	0	5.413
+S12_B_B2	B	Peptide019	Protein05	Gene05	0	9.652
+S12_B_B2	B	Peptide020	Protein05	Gene05	0	
+S12_B_B2	B	Peptide021	Protein06	Gene06	0	6.797
+S12_B_B2	B	Peptide022	Protein06	Gene06	0	24.832
+S12_B_B2	B	Peptide023	Protein06	Gene06	0	24.079
+S12_B_B2	B	Peptide024	Protein06	Gene06	0	
+S12_B_B2	B	Peptide025	Protein07	Gene07	0	13.819
+S12_B_B2	B	Peptide026	Protein07	Gene07	0	12.199
+S12_B_B2	B	Peptide027	Protein07	Gene07	0	13.537
+S12_B_B2	B	Peptide028	Protein07	Gene07	0	
+S12_B_B2	B	Peptide029	Protein08	Gene08	0	18.678
+S12_B_B2	B	Peptide030	Protein08	Gene08	0	26.524
+S12_B_B2	B	Peptide031	Protein08	Gene08	0	28.599
+S12_B_B2	B	Peptide032	Protein08	Gene08	0	30.848
+S12_B_B2	B	Peptide033	Protein09	Gene09	0	25.897
+S12_B_B2	B	Peptide034	Protein09	Gene09	0	
+S12_B_B2	B	Peptide035	Protein09	Gene09	0	
+S12_B_B2	B	Peptide036	Protein09	Gene09	0	20.412
+S12_B_B2	B	Peptide037	Protein10	Gene10	0	41.772
+S12_B_B2	B	Peptide038	Protein10	Gene10	0	37.225
+S12_B_B2	B	Peptide039	Protein10	Gene10	0	37.07
+S12_B_B2	B	Peptide040	Protein10	Gene10	0	45.447
+S12_B_B2	B	Peptide041	Protein11	Gene11	0	20.896
+S12_B_B2	B	Peptide042	Protein11	Gene11	0	
+S12_B_B2	B	Peptide043	Protein11	Gene11	0	
+S12_B_B2	B	Peptide044	Protein11	Gene11	0	
+S12_B_B2	B	Peptide045	Protein12	Gene12	0	
+S12_B_B2	B	Peptide046	Protein12	Gene12	0	23.122
+S12_B_B2	B	Peptide047	Protein12	Gene12	0	43.005
+S12_B_B2	B	Peptide048	Protein12	Gene12	0	38.157
+S12_B_B2	B	Peptide049	Protein13	Gene13	0	148.307
+S12_B_B2	B	Peptide050	Protein13	Gene13	0	52.401
+S12_B_B2	B	Peptide051	Protein13	Gene13	0	
+S12_B_B2	B	Peptide052	Protein13	Gene13	0	108.308
+S12_B_B2	B	Peptide053	Protein14	Gene14	0	95.288
+S12_B_B2	B	Peptide054	Protein14	Gene14	0	
+S12_B_B2	B	Peptide055	Protein14	Gene14	0	246.23
+S12_B_B2	B	Peptide056	Protein14	Gene14	0	93.32
+S12_B_B2	B	Peptide057	Protein15	Gene15	0	
+S12_B_B2	B	Peptide058	Protein15	Gene15	0	108.255
+S12_B_B2	B	Peptide059	Protein15	Gene15	0	56.159
+S12_B_B2	B	Peptide060	Protein15	Gene15	0	43.151
+S12_B_B2	B	Peptide061	Protein16	Gene16	0	150.989
+S12_B_B2	B	Peptide062	Protein16	Gene16	0	80.435
+S12_B_B2	B	Peptide063	Protein16	Gene16	0	131.169
+S12_B_B2	B	Peptide064	Protein16	Gene16	0	285.458
+S12_B_B2	B	Peptide065	Protein17	Gene17	0	166.575
+S12_B_B2	B	Peptide066	Protein17	Gene17	0	135.323
+S12_B_B2	B	Peptide067	Protein17	Gene17	0	
+S12_B_B2	B	Peptide068	Protein17	Gene17	0	
+S12_B_B2	B	Peptide069	Protein18	Gene18	0	141.983
+S12_B_B2	B	Peptide070	Protein18	Gene18	0	253.577
+S12_B_B2	B	Peptide071	Protein18	Gene18	0	246.704
+S12_B_B2	B	Peptide072	Protein18	Gene18	0	
+S12_B_B2	B	Peptide073	Protein19	Gene19	0	243.255
+S12_B_B2	B	Peptide074	Protein19	Gene19	0	211.735
+S12_B_B2	B	Peptide075	Protein19	Gene19	0	255.634
+S12_B_B2	B	Peptide076	Protein19	Gene19	0	298.919
+S12_B_B2	B	Peptide077	Protein20	Gene20	0	340.358
+S12_B_B2	B	Peptide078	Protein20	Gene20	0	638.613
+S12_B_B2	B	Peptide079	Protein20	Gene20	0	198.889
+S12_B_B2	B	Peptide080	Protein20	Gene20	0	616.827
+S12_B_B2	B	Peptide081	Protein21	Gene21	0	467.089
+S12_B_B2	B	Peptide082	Protein21	Gene21	0	
+S12_B_B2	B	Peptide083	Protein21	Gene21	0	352.147
+S12_B_B2	B	Peptide084	Protein21	Gene21	0	321.676
+S12_B_B2	B	Peptide085	Protein22	Gene22	0	212.023
+S12_B_B2	B	Peptide086	Protein22	Gene22	0	174.364
+S12_B_B2	B	Peptide087	Protein22	Gene22	0	284.648
+S12_B_B2	B	Peptide088	Protein22	Gene22	0	308.492
+S12_B_B2	B	Peptide089	Protein23	Gene23	0	483.37
+S12_B_B2	B	Peptide090	Protein23	Gene23	0	248.181
+S12_B_B2	B	Peptide091	Protein23	Gene23	0	743.211
+S12_B_B2	B	Peptide092	Protein23	Gene23	0	892.276
+S12_B_B2	B	Peptide093	Protein24	Gene24	0	1358.811
+S12_B_B2	B	Peptide094	Protein24	Gene24	0	1425.839
+S12_B_B2	B	Peptide095	Protein24	Gene24	0	1189.602
+S12_B_B2	B	Peptide096	Protein24	Gene24	0	2131.684
+S12_B_B2	B	Peptide097	Protein25	Gene25	0	601.201
+S12_B_B2	B	Peptide098	Protein25	Gene25	0	549.67
+S12_B_B2	B	Peptide099	Protein25	Gene25	0	1114.279
+S12_B_B2	B	Peptide100	Protein25	Gene25	0	1230.044
+S13_C_B1	C	Peptide001	Protein01	Gene01	0	
+S13_C_B1	C	Peptide002	Protein01	Gene01	0	
+S13_C_B1	C	Peptide003	Protein01	Gene01	0	5.118
+S13_C_B1	C	Peptide004	Protein01	Gene01	0	5.541
+S13_C_B1	C	Peptide005	Protein02	Gene02	0	
+S13_C_B1	C	Peptide006	Protein02	Gene02	0	
+S13_C_B1	C	Peptide007	Protein02	Gene02	0	
+S13_C_B1	C	Peptide008	Protein02	Gene02	0	12.146
+S13_C_B1	C	Peptide009	Protein03	Gene03	0	7.569
+S13_C_B1	C	Peptide010	Protein03	Gene03	0	
+S13_C_B1	C	Peptide011	Protein03	Gene03	0	
+S13_C_B1	C	Peptide012	Protein03	Gene03	0	10.792
+S13_C_B1	C	Peptide013	Protein04	Gene04	0	
+S13_C_B1	C	Peptide014	Protein04	Gene04	0	
+S13_C_B1	C	Peptide015	Protein04	Gene04	0	
+S13_C_B1	C	Peptide016	Protein04	Gene04	0	
+S13_C_B1	C	Peptide017	Protein05	Gene05	0	
+S13_C_B1	C	Peptide018	Protein05	Gene05	0	
+S13_C_B1	C	Peptide019	Protein05	Gene05	0	
+S13_C_B1	C	Peptide020	Protein05	Gene05	0	
+S13_C_B1	C	Peptide021	Protein06	Gene06	0	14.717
+S13_C_B1	C	Peptide022	Protein06	Gene06	0	16.357
+S13_C_B1	C	Peptide023	Protein06	Gene06	0	
+S13_C_B1	C	Peptide024	Protein06	Gene06	0	23.561
+S13_C_B1	C	Peptide025	Protein07	Gene07	0	
+S13_C_B1	C	Peptide026	Protein07	Gene07	0	
+S13_C_B1	C	Peptide027	Protein07	Gene07	0	16.331
+S13_C_B1	C	Peptide028	Protein07	Gene07	0	
+S13_C_B1	C	Peptide029	Protein08	Gene08	0	22.73
+S13_C_B1	C	Peptide030	Protein08	Gene08	0	26.484
+S13_C_B1	C	Peptide031	Protein08	Gene08	0	
+S13_C_B1	C	Peptide032	Protein08	Gene08	0	
+S13_C_B1	C	Peptide033	Protein09	Gene09	0	29.864
+S13_C_B1	C	Peptide034	Protein09	Gene09	0	
+S13_C_B1	C	Peptide035	Protein09	Gene09	0	25.622
+S13_C_B1	C	Peptide036	Protein09	Gene09	0	55.245
+S13_C_B1	C	Peptide037	Protein10	Gene10	0	
+S13_C_B1	C	Peptide038	Protein10	Gene10	0	31.124
+S13_C_B1	C	Peptide039	Protein10	Gene10	0	35.923
+S13_C_B1	C	Peptide040	Protein10	Gene10	0	
+S13_C_B1	C	Peptide041	Protein11	Gene11	0	50.629
+S13_C_B1	C	Peptide042	Protein11	Gene11	0	22.716
+S13_C_B1	C	Peptide043	Protein11	Gene11	0	41.949
+S13_C_B1	C	Peptide044	Protein11	Gene11	0	35.517
+S13_C_B1	C	Peptide045	Protein12	Gene12	0	37.461
+S13_C_B1	C	Peptide046	Protein12	Gene12	0	80.295
+S13_C_B1	C	Peptide047	Protein12	Gene12	0	
+S13_C_B1	C	Peptide048	Protein12	Gene12	0	108.143
+S13_C_B1	C	Peptide049	Protein13	Gene13	0	52.728
+S13_C_B1	C	Peptide050	Protein13	Gene13	0	
+S13_C_B1	C	Peptide051	Protein13	Gene13	0	34.522
+S13_C_B1	C	Peptide052	Protein13	Gene13	0	59.232
+S13_C_B1	C	Peptide053	Protein14	Gene14	0	153.331
+S13_C_B1	C	Peptide054	Protein14	Gene14	0	65.477
+S13_C_B1	C	Peptide055	Protein14	Gene14	0	50.697
+S13_C_B1	C	Peptide056	Protein14	Gene14	0	88.621
+S13_C_B1	C	Peptide057	Protein15	Gene15	0	154.68
+S13_C_B1	C	Peptide058	Protein15	Gene15	0	50.537
+S13_C_B1	C	Peptide059	Protein15	Gene15	0	92.705
+S13_C_B1	C	Peptide060	Protein15	Gene15	0	132.365
+S13_C_B1	C	Peptide061	Protein16	Gene16	0	262.287
+S13_C_B1	C	Peptide062	Protein16	Gene16	0	94.349
+S13_C_B1	C	Peptide063	Protein16	Gene16	0	242.485
+S13_C_B1	C	Peptide064	Protein16	Gene16	0	113.864
+S13_C_B1	C	Peptide065	Protein17	Gene17	0	93.903
+S13_C_B1	C	Peptide066	Protein17	Gene17	0	95.136
+S13_C_B1	C	Peptide067	Protein17	Gene17	0	147.102
+S13_C_B1	C	Peptide068	Protein17	Gene17	0	168.978
+S13_C_B1	C	Peptide069	Protein18	Gene18	0	157.719
+S13_C_B1	C	Peptide070	Protein18	Gene18	0	295.516
+S13_C_B1	C	Peptide071	Protein18	Gene18	0	218.318
+S13_C_B1	C	Peptide072	Protein18	Gene18	0	
+S13_C_B1	C	Peptide073	Protein19	Gene19	0	175.661
+S13_C_B1	C	Peptide074	Protein19	Gene19	0	139.235
+S13_C_B1	C	Peptide075	Protein19	Gene19	0	111.755
+S13_C_B1	C	Peptide076	Protein19	Gene19	0	291.763
+S13_C_B1	C	Peptide077	Protein20	Gene20	0	285.355
+S13_C_B1	C	Peptide078	Protein20	Gene20	0	526.845
+S13_C_B1	C	Peptide079	Protein20	Gene20	0	356.482
+S13_C_B1	C	Peptide080	Protein20	Gene20	0	465.349
+S13_C_B1	C	Peptide081	Protein21	Gene21	0	359.348
+S13_C_B1	C	Peptide082	Protein21	Gene21	0	265.848
+S13_C_B1	C	Peptide083	Protein21	Gene21	0	445.736
+S13_C_B1	C	Peptide084	Protein21	Gene21	0	481.35
+S13_C_B1	C	Peptide085	Protein22	Gene22	0	314.615
+S13_C_B1	C	Peptide086	Protein22	Gene22	0	461.9
+S13_C_B1	C	Peptide087	Protein22	Gene22	0	1136.171
+S13_C_B1	C	Peptide088	Protein22	Gene22	0	326.909
+S13_C_B1	C	Peptide089	Protein23	Gene23	0	1020.046
+S13_C_B1	C	Peptide090	Protein23	Gene23	0	532.146
+S13_C_B1	C	Peptide091	Protein23	Gene23	0	1145.779
+S13_C_B1	C	Peptide092	Protein23	Gene23	0	460.706
+S13_C_B1	C	Peptide093	Protein24	Gene24	0	673.076
+S13_C_B1	C	Peptide094	Protein24	Gene24	0	832.838
+S13_C_B1	C	Peptide095	Protein24	Gene24	0	738.475
+S13_C_B1	C	Peptide096	Protein24	Gene24	0	1076.409
+S13_C_B1	C	Peptide097	Protein25	Gene25	0	807.579
+S13_C_B1	C	Peptide098	Protein25	Gene25	0	1513.537
+S13_C_B1	C	Peptide099	Protein25	Gene25	0	1039.334
+S13_C_B1	C	Peptide100	Protein25	Gene25	0	1365.725
+S14_C_B1	C	Peptide001	Protein01	Gene01	0	2.443
+S14_C_B1	C	Peptide002	Protein01	Gene01	0	
+S14_C_B1	C	Peptide003	Protein01	Gene01	0	
+S14_C_B1	C	Peptide004	Protein01	Gene01	0	
+S14_C_B1	C	Peptide005	Protein02	Gene02	0	
+S14_C_B1	C	Peptide006	Protein02	Gene02	0	5.059
+S14_C_B1	C	Peptide007	Protein02	Gene02	0	
+S14_C_B1	C	Peptide008	Protein02	Gene02	0	5.394
+S14_C_B1	C	Peptide009	Protein03	Gene03	0	
+S14_C_B1	C	Peptide010	Protein03	Gene03	0	
+S14_C_B1	C	Peptide011	Protein03	Gene03	0	14.647
+S14_C_B1	C	Peptide012	Protein03	Gene03	0	10.186
+S14_C_B1	C	Peptide013	Protein04	Gene04	0	
+S14_C_B1	C	Peptide014	Protein04	Gene04	0	
+S14_C_B1	C	Peptide015	Protein04	Gene04	0	8.687
+S14_C_B1	C	Peptide016	Protein04	Gene04	0	
+S14_C_B1	C	Peptide017	Protein05	Gene05	0	
+S14_C_B1	C	Peptide018	Protein05	Gene05	0	14.028
+S14_C_B1	C	Peptide019	Protein05	Gene05	0	
+S14_C_B1	C	Peptide020	Protein05	Gene05	0	
+S14_C_B1	C	Peptide021	Protein06	Gene06	0	
+S14_C_B1	C	Peptide022	Protein06	Gene06	0	
+S14_C_B1	C	Peptide023	Protein06	Gene06	0	
+S14_C_B1	C	Peptide024	Protein06	Gene06	0	
+S14_C_B1	C	Peptide025	Protein07	Gene07	0	13.463
+S14_C_B1	C	Peptide026	Protein07	Gene07	0	
+S14_C_B1	C	Peptide027	Protein07	Gene07	0	
+S14_C_B1	C	Peptide028	Protein07	Gene07	0	28.638
+S14_C_B1	C	Peptide029	Protein08	Gene08	0	12.011
+S14_C_B1	C	Peptide030	Protein08	Gene08	0	30.295
+S14_C_B1	C	Peptide031	Protein08	Gene08	0	38.536
+S14_C_B1	C	Peptide032	Protein08	Gene08	0	11.472
+S14_C_B1	C	Peptide033	Protein09	Gene09	0	15.029
+S14_C_B1	C	Peptide034	Protein09	Gene09	0	32.483
+S14_C_B1	C	Peptide035	Protein09	Gene09	0	
+S14_C_B1	C	Peptide036	Protein09	Gene09	0	
+S14_C_B1	C	Peptide037	Protein10	Gene10	0	24.966
+S14_C_B1	C	Peptide038	Protein10	Gene10	0	27.535
+S14_C_B1	C	Peptide039	Protein10	Gene10	0	
+S14_C_B1	C	Peptide040	Protein10	Gene10	0	27.66
+S14_C_B1	C	Peptide041	Protein11	Gene11	0	
+S14_C_B1	C	Peptide042	Protein11	Gene11	0	54.028
+S14_C_B1	C	Peptide043	Protein11	Gene11	0	22.157
+S14_C_B1	C	Peptide044	Protein11	Gene11	0	
+S14_C_B1	C	Peptide045	Protein12	Gene12	0	67.249
+S14_C_B1	C	Peptide046	Protein12	Gene12	0	
+S14_C_B1	C	Peptide047	Protein12	Gene12	0	18.33
+S14_C_B1	C	Peptide048	Protein12	Gene12	0	38.943
+S14_C_B1	C	Peptide049	Protein13	Gene13	0	82.619
+S14_C_B1	C	Peptide050	Protein13	Gene13	0	
+S14_C_B1	C	Peptide051	Protein13	Gene13	0	55.623
+S14_C_B1	C	Peptide052	Protein13	Gene13	0	65.515
+S14_C_B1	C	Peptide053	Protein14	Gene14	0	99.299
+S14_C_B1	C	Peptide054	Protein14	Gene14	0	63.478
+S14_C_B1	C	Peptide055	Protein14	Gene14	0	100.372
+S14_C_B1	C	Peptide056	Protein14	Gene14	0	110.533
+S14_C_B1	C	Peptide057	Protein15	Gene15	0	60.294
+S14_C_B1	C	Peptide058	Protein15	Gene15	0	94.94
+S14_C_B1	C	Peptide059	Protein15	Gene15	0	82.361
+S14_C_B1	C	Peptide060	Protein15	Gene15	0	129.594
+S14_C_B1	C	Peptide061	Protein16	Gene16	0	61.543
+S14_C_B1	C	Peptide062	Protein16	Gene16	0	231.168
+S14_C_B1	C	Peptide063	Protein16	Gene16	0	225.614
+S14_C_B1	C	Peptide064	Protein16	Gene16	0	96.016
+S14_C_B1	C	Peptide065	Protein17	Gene17	0	109.122
+S14_C_B1	C	Peptide066	Protein17	Gene17	0	104.505
+S14_C_B1	C	Peptide067	Protein17	Gene17	0	152.367
+S14_C_B1	C	Peptide068	Protein17	Gene17	0	
+S14_C_B1	C	Peptide069	Protein18	Gene18	0	189.038
+S14_C_B1	C	Peptide070	Protein18	Gene18	0	87.465
+S14_C_B1	C	Peptide071	Protein18	Gene18	0	215.522
+S14_C_B1	C	Peptide072	Protein18	Gene18	0	214.779
+S14_C_B1	C	Peptide073	Protein19	Gene19	0	115.987
+S14_C_B1	C	Peptide074	Protein19	Gene19	0	267.719
+S14_C_B1	C	Peptide075	Protein19	Gene19	0	258.276
+S14_C_B1	C	Peptide076	Protein19	Gene19	0	242.571
+S14_C_B1	C	Peptide077	Protein20	Gene20	0	280.817
+S14_C_B1	C	Peptide078	Protein20	Gene20	0	350.481
+S14_C_B1	C	Peptide079	Protein20	Gene20	0	364.826
+S14_C_B1	C	Peptide080	Protein20	Gene20	0	279.145
+S14_C_B1	C	Peptide081	Protein21	Gene21	0	569.974
+S14_C_B1	C	Peptide082	Protein21	Gene21	0	367.993
+S14_C_B1	C	Peptide083	Protein21	Gene21	0	373.453
+S14_C_B1	C	Peptide084	Protein21	Gene21	0	619.02
+S14_C_B1	C	Peptide085	Protein22	Gene22	0	667.722
+S14_C_B1	C	Peptide086	Protein22	Gene22	0	349.291
+S14_C_B1	C	Peptide087	Protein22	Gene22	0	327.388
+S14_C_B1	C	Peptide088	Protein22	Gene22	0	389.892
+S14_C_B1	C	Peptide089	Protein23	Gene23	0	339.118
+S14_C_B1	C	Peptide090	Protein23	Gene23	0	278.822
+S14_C_B1	C	Peptide091	Protein23	Gene23	0	703.834
+S14_C_B1	C	Peptide092	Protein23	Gene23	0	615.864
+S14_C_B1	C	Peptide093	Protein24	Gene24	0	903.808
+S14_C_B1	C	Peptide094	Protein24	Gene24	0	731.217
+S14_C_B1	C	Peptide095	Protein24	Gene24	0	917.432
+S14_C_B1	C	Peptide096	Protein24	Gene24	0	665.887
+S14_C_B1	C	Peptide097	Protein25	Gene25	0	580.644
+S14_C_B1	C	Peptide098	Protein25	Gene25	0	1265.299
+S14_C_B1	C	Peptide099	Protein25	Gene25	0	
+S14_C_B1	C	Peptide100	Protein25	Gene25	0	497.921
+S15_C_B1	C	Peptide001	Protein01	Gene01	0	5.761
+S15_C_B1	C	Peptide002	Protein01	Gene01	0	
+S15_C_B1	C	Peptide003	Protein01	Gene01	0	
+S15_C_B1	C	Peptide004	Protein01	Gene01	0	4.015
+S15_C_B1	C	Peptide005	Protein02	Gene02	0	
+S15_C_B1	C	Peptide006	Protein02	Gene02	0	
+S15_C_B1	C	Peptide007	Protein02	Gene02	0	
+S15_C_B1	C	Peptide008	Protein02	Gene02	0	5.301
+S15_C_B1	C	Peptide009	Protein03	Gene03	0	
+S15_C_B1	C	Peptide010	Protein03	Gene03	0	
+S15_C_B1	C	Peptide011	Protein03	Gene03	0	
+S15_C_B1	C	Peptide012	Protein03	Gene03	0	
+S15_C_B1	C	Peptide013	Protein04	Gene04	0	8.513
+S15_C_B1	C	Peptide014	Protein04	Gene04	0	
+S15_C_B1	C	Peptide015	Protein04	Gene04	0	7.845
+S15_C_B1	C	Peptide016	Protein04	Gene04	0	14.547
+S15_C_B1	C	Peptide017	Protein05	Gene05	0	
+S15_C_B1	C	Peptide018	Protein05	Gene05	0	
+S15_C_B1	C	Peptide019	Protein05	Gene05	0	
+S15_C_B1	C	Peptide020	Protein05	Gene05	0	
+S15_C_B1	C	Peptide021	Protein06	Gene06	0	15.05
+S15_C_B1	C	Peptide022	Protein06	Gene06	0	
+S15_C_B1	C	Peptide023	Protein06	Gene06	0	10.215
+S15_C_B1	C	Peptide024	Protein06	Gene06	0	14.159
+S15_C_B1	C	Peptide025	Protein07	Gene07	0	
+S15_C_B1	C	Peptide026	Protein07	Gene07	0	
+S15_C_B1	C	Peptide027	Protein07	Gene07	0	
+S15_C_B1	C	Peptide028	Protein07	Gene07	0	
+S15_C_B1	C	Peptide029	Protein08	Gene08	0	
+S15_C_B1	C	Peptide030	Protein08	Gene08	0	
+S15_C_B1	C	Peptide031	Protein08	Gene08	0	13.646
+S15_C_B1	C	Peptide032	Protein08	Gene08	0	19.182
+S15_C_B1	C	Peptide033	Protein09	Gene09	0	
+S15_C_B1	C	Peptide034	Protein09	Gene09	0	
+S15_C_B1	C	Peptide035	Protein09	Gene09	0	
+S15_C_B1	C	Peptide036	Protein09	Gene09	0	34.801
+S15_C_B1	C	Peptide037	Protein10	Gene10	0	
+S15_C_B1	C	Peptide038	Protein10	Gene10	0	48.131
+S15_C_B1	C	Peptide039	Protein10	Gene10	0	55.167
+S15_C_B1	C	Peptide040	Protein10	Gene10	0	19.861
+S15_C_B1	C	Peptide041	Protein11	Gene11	0	54.478
+S15_C_B1	C	Peptide042	Protein11	Gene11	0	54.945
+S15_C_B1	C	Peptide043	Protein11	Gene11	0	62.211
+S15_C_B1	C	Peptide044	Protein11	Gene11	0	
+S15_C_B1	C	Peptide045	Protein12	Gene12	0	128.081
+S15_C_B1	C	Peptide046	Protein12	Gene12	0	
+S15_C_B1	C	Peptide047	Protein12	Gene12	0	
+S15_C_B1	C	Peptide048	Protein12	Gene12	0	58.438
+S15_C_B1	C	Peptide049	Protein13	Gene13	0	55.291
+S15_C_B1	C	Peptide050	Protein13	Gene13	0	84.937
+S15_C_B1	C	Peptide051	Protein13	Gene13	0	69.302
+S15_C_B1	C	Peptide052	Protein13	Gene13	0	50.366
+S15_C_B1	C	Peptide053	Protein14	Gene14	0	
+S15_C_B1	C	Peptide054	Protein14	Gene14	0	68.902
+S15_C_B1	C	Peptide055	Protein14	Gene14	0	106.156
+S15_C_B1	C	Peptide056	Protein14	Gene14	0	66.007
+S15_C_B1	C	Peptide057	Protein15	Gene15	0	59.274
+S15_C_B1	C	Peptide058	Protein15	Gene15	0	75.718
+S15_C_B1	C	Peptide059	Protein15	Gene15	0	66.384
+S15_C_B1	C	Peptide060	Protein15	Gene15	0	136.007
+S15_C_B1	C	Peptide061	Protein16	Gene16	0	60.432
+S15_C_B1	C	Peptide062	Protein16	Gene16	0	81.132
+S15_C_B1	C	Peptide063	Protein16	Gene16	0	130.367
+S15_C_B1	C	Peptide064	Protein16	Gene16	0	66.79
+S15_C_B1	C	Peptide065	Protein17	Gene17	0	
+S15_C_B1	C	Peptide066	Protein17	Gene17	0	134.324
+S15_C_B1	C	Peptide067	Protein17	Gene17	0	282.279
+S15_C_B1	C	Peptide068	Protein17	Gene17	0	153.237
+S15_C_B1	C	Peptide069	Protein18	Gene18	0	
+S15_C_B1	C	Peptide070	Protein18	Gene18	0	144.791
+S15_C_B1	C	Peptide071	Protein18	Gene18	0	243.014
+S15_C_B1	C	Peptide072	Protein18	Gene18	0	186.846
+S15_C_B1	C	Peptide073	Protein19	Gene19	0	180.008
+S15_C_B1	C	Peptide074	Protein19	Gene19	0	212.48
+S15_C_B1	C	Peptide075	Protein19	Gene19	0	393.15
+S15_C_B1	C	Peptide076	Protein19	Gene19	0	512.463
+S15_C_B1	C	Peptide077	Protein20	Gene20	0	216.099
+S15_C_B1	C	Peptide078	Protein20	Gene20	0	301.191
+S15_C_B1	C	Peptide079	Protein20	Gene20	0	275.999
+S15_C_B1	C	Peptide080	Protein20	Gene20	0	723.213
+S15_C_B1	C	Peptide081	Protein21	Gene21	0	451.664
+S15_C_B1	C	Peptide082	Protein21	Gene21	0	178.166
+S15_C_B1	C	Peptide083	Protein21	Gene21	0	329.88
+S15_C_B1	C	Peptide084	Protein21	Gene21	0	161.056
+S15_C_B1	C	Peptide085	Protein22	Gene22	0	425.23
+S15_C_B1	C	Peptide086	Protein22	Gene22	0	626.454
+S15_C_B1	C	Peptide087	Protein22	Gene22	0	340.805
+S15_C_B1	C	Peptide088	Protein22	Gene22	0	306.724
+S15_C_B1	C	Peptide089	Protein23	Gene23	0	932.256
+S15_C_B1	C	Peptide090	Protein23	Gene23	0	391.574
+S15_C_B1	C	Peptide091	Protein23	Gene23	0	902.259
+S15_C_B1	C	Peptide092	Protein23	Gene23	0	715.089
+S15_C_B1	C	Peptide093	Protein24	Gene24	0	998.042
+S15_C_B1	C	Peptide094	Protein24	Gene24	0	1110.257
+S15_C_B1	C	Peptide095	Protein24	Gene24	0	1243.254
+S15_C_B1	C	Peptide096	Protein24	Gene24	0	1368.509
+S15_C_B1	C	Peptide097	Protein25	Gene25	0	978.764
+S15_C_B1	C	Peptide098	Protein25	Gene25	0	983.268
+S15_C_B1	C	Peptide099	Protein25	Gene25	0	650.749
+S15_C_B1	C	Peptide100	Protein25	Gene25	0	
+S16_C_B2	C	Peptide001	Protein01	Gene01	0	3.115
+S16_C_B2	C	Peptide002	Protein01	Gene01	0	
+S16_C_B2	C	Peptide003	Protein01	Gene01	0	
+S16_C_B2	C	Peptide004	Protein01	Gene01	0	
+S16_C_B2	C	Peptide005	Protein02	Gene02	0	
+S16_C_B2	C	Peptide006	Protein02	Gene02	0	
+S16_C_B2	C	Peptide007	Protein02	Gene02	0	8.04
+S16_C_B2	C	Peptide008	Protein02	Gene02	0	
+S16_C_B2	C	Peptide009	Protein03	Gene03	0	
+S16_C_B2	C	Peptide010	Protein03	Gene03	0	
+S16_C_B2	C	Peptide011	Protein03	Gene03	0	
+S16_C_B2	C	Peptide012	Protein03	Gene03	0	13.889
+S16_C_B2	C	Peptide013	Protein04	Gene04	0	9.869
+S16_C_B2	C	Peptide014	Protein04	Gene04	0	12.121
+S16_C_B2	C	Peptide015	Protein04	Gene04	0	
+S16_C_B2	C	Peptide016	Protein04	Gene04	0	
+S16_C_B2	C	Peptide017	Protein05	Gene05	0	15.528
+S16_C_B2	C	Peptide018	Protein05	Gene05	0	
+S16_C_B2	C	Peptide019	Protein05	Gene05	0	
+S16_C_B2	C	Peptide020	Protein05	Gene05	0	
+S16_C_B2	C	Peptide021	Protein06	Gene06	0	9.965
+S16_C_B2	C	Peptide022	Protein06	Gene06	0	38.603
+S16_C_B2	C	Peptide023	Protein06	Gene06	0	
+S16_C_B2	C	Peptide024	Protein06	Gene06	0	13.968
+S16_C_B2	C	Peptide025	Protein07	Gene07	0	23.049
+S16_C_B2	C	Peptide026	Protein07	Gene07	0	14.661
+S16_C_B2	C	Peptide027	Protein07	Gene07	0	22.225
+S16_C_B2	C	Peptide028	Protein07	Gene07	0	
+S16_C_B2	C	Peptide029	Protein08	Gene08	0	7.207
+S16_C_B2	C	Peptide030	Protein08	Gene08	0	
+S16_C_B2	C	Peptide031	Protein08	Gene08	0	17.356
+S16_C_B2	C	Peptide032	Protein08	Gene08	0	17.888
+S16_C_B2	C	Peptide033	Protein09	Gene09	0	
+S16_C_B2	C	Peptide034	Protein09	Gene09	0	44.391
+S16_C_B2	C	Peptide035	Protein09	Gene09	0	30.374
+S16_C_B2	C	Peptide036	Protein09	Gene09	0	
+S16_C_B2	C	Peptide037	Protein10	Gene10	0	
+S16_C_B2	C	Peptide038	Protein10	Gene10	0	33.148
+S16_C_B2	C	Peptide039	Protein10	Gene10	0	44.427
+S16_C_B2	C	Peptide040	Protein10	Gene10	0	33.557
+S16_C_B2	C	Peptide041	Protein11	Gene11	0	22.358
+S16_C_B2	C	Peptide042	Protein11	Gene11	0	45.941
+S16_C_B2	C	Peptide043	Protein11	Gene11	0	16.305
+S16_C_B2	C	Peptide044	Protein11	Gene11	0	29.508
+S16_C_B2	C	Peptide045	Protein12	Gene12	0	
+S16_C_B2	C	Peptide046	Protein12	Gene12	0	46.524
+S16_C_B2	C	Peptide047	Protein12	Gene12	0	44.169
+S16_C_B2	C	Peptide048	Protein12	Gene12	0	83.931
+S16_C_B2	C	Peptide049	Protein13	Gene13	0	37.714
+S16_C_B2	C	Peptide050	Protein13	Gene13	0	20.987
+S16_C_B2	C	Peptide051	Protein13	Gene13	0	91.056
+S16_C_B2	C	Peptide052	Protein13	Gene13	0	70.928
+S16_C_B2	C	Peptide053	Protein14	Gene14	0	70.372
+S16_C_B2	C	Peptide054	Protein14	Gene14	0	66.169
+S16_C_B2	C	Peptide055	Protein14	Gene14	0	40.827
+S16_C_B2	C	Peptide056	Protein14	Gene14	0	58.6
+S16_C_B2	C	Peptide057	Protein15	Gene15	0	113.748
+S16_C_B2	C	Peptide058	Protein15	Gene15	0	
+S16_C_B2	C	Peptide059	Protein15	Gene15	0	
+S16_C_B2	C	Peptide060	Protein15	Gene15	0	139.738
+S16_C_B2	C	Peptide061	Protein16	Gene16	0	
+S16_C_B2	C	Peptide062	Protein16	Gene16	0	115.241
+S16_C_B2	C	Peptide063	Protein16	Gene16	0	128.024
+S16_C_B2	C	Peptide064	Protein16	Gene16	0	244.958
+S16_C_B2	C	Peptide065	Protein17	Gene17	0	169.909
+S16_C_B2	C	Peptide066	Protein17	Gene17	0	253.256
+S16_C_B2	C	Peptide067	Protein17	Gene17	0	158.275
+S16_C_B2	C	Peptide068	Protein17	Gene17	0	315.574
+S16_C_B2	C	Peptide069	Protein18	Gene18	0	174.797
+S16_C_B2	C	Peptide070	Protein18	Gene18	0	279.442
+S16_C_B2	C	Peptide071	Protein18	Gene18	0	174.817
+S16_C_B2	C	Peptide072	Protein18	Gene18	0	136.35
+S16_C_B2	C	Peptide073	Protein19	Gene19	0	342.306
+S16_C_B2	C	Peptide074	Protein19	Gene19	0	620.201
+S16_C_B2	C	Peptide075	Protein19	Gene19	0	220.444
+S16_C_B2	C	Peptide076	Protein19	Gene19	0	491.797
+S16_C_B2	C	Peptide077	Protein20	Gene20	0	255.87
+S16_C_B2	C	Peptide078	Protein20	Gene20	0	438.465
+S16_C_B2	C	Peptide079	Protein20	Gene20	0	209.313
+S16_C_B2	C	Peptide080	Protein20	Gene20	0	374.605
+S16_C_B2	C	Peptide081	Protein21	Gene21	0	257.147
+S16_C_B2	C	Peptide082	Protein21	Gene21	0	
+S16_C_B2	C	Peptide083	Protein21	Gene21	0	518.887
+S16_C_B2	C	Peptide084	Protein21	Gene21	0	816.245
+S16_C_B2	C	Peptide085	Protein22	Gene22	0	318.417
+S16_C_B2	C	Peptide086	Protein22	Gene22	0	323.666
+S16_C_B2	C	Peptide087	Protein22	Gene22	0	316.483
+S16_C_B2	C	Peptide088	Protein22	Gene22	0	432.159
+S16_C_B2	C	Peptide089	Protein23	Gene23	0	729.366
+S16_C_B2	C	Peptide090	Protein23	Gene23	0	786.474
+S16_C_B2	C	Peptide091	Protein23	Gene23	0	743.66
+S16_C_B2	C	Peptide092	Protein23	Gene23	0	897.201
+S16_C_B2	C	Peptide093	Protein24	Gene24	0	569.289
+S16_C_B2	C	Peptide094	Protein24	Gene24	0	681.007
+S16_C_B2	C	Peptide095	Protein24	Gene24	0	1027.69
+S16_C_B2	C	Peptide096	Protein24	Gene24	0	728.013
+S16_C_B2	C	Peptide097	Protein25	Gene25	0	580.279
+S16_C_B2	C	Peptide098	Protein25	Gene25	0	516.203
+S16_C_B2	C	Peptide099	Protein25	Gene25	0	2973.083
+S16_C_B2	C	Peptide100	Protein25	Gene25	0	505.011
+S17_C_B2	C	Peptide001	Protein01	Gene01	0	4.049
+S17_C_B2	C	Peptide002	Protein01	Gene01	0	
+S17_C_B2	C	Peptide003	Protein01	Gene01	0	6.338
+S17_C_B2	C	Peptide004	Protein01	Gene01	0	
+S17_C_B2	C	Peptide005	Protein02	Gene02	0	
+S17_C_B2	C	Peptide006	Protein02	Gene02	0	11.119
+S17_C_B2	C	Peptide007	Protein02	Gene02	0	
+S17_C_B2	C	Peptide008	Protein02	Gene02	0	
+S17_C_B2	C	Peptide009	Protein03	Gene03	0	
+S17_C_B2	C	Peptide010	Protein03	Gene03	0	14.407
+S17_C_B2	C	Peptide011	Protein03	Gene03	0	4.65
+S17_C_B2	C	Peptide012	Protein03	Gene03	0	9.988
+S17_C_B2	C	Peptide013	Protein04	Gene04	0	
+S17_C_B2	C	Peptide014	Protein04	Gene04	0	11.092
+S17_C_B2	C	Peptide015	Protein04	Gene04	0	
+S17_C_B2	C	Peptide016	Protein04	Gene04	0	
+S17_C_B2	C	Peptide017	Protein05	Gene05	0	
+S17_C_B2	C	Peptide018	Protein05	Gene05	0	6.265
+S17_C_B2	C	Peptide019	Protein05	Gene05	0	
+S17_C_B2	C	Peptide020	Protein05	Gene05	0	15.647
+S17_C_B2	C	Peptide021	Protein06	Gene06	0	
+S17_C_B2	C	Peptide022	Protein06	Gene06	0	12.278
+S17_C_B2	C	Peptide023	Protein06	Gene06	0	
+S17_C_B2	C	Peptide024	Protein06	Gene06	0	11.447
+S17_C_B2	C	Peptide025	Protein07	Gene07	0	16.618
+S17_C_B2	C	Peptide026	Protein07	Gene07	0	13.254
+S17_C_B2	C	Peptide027	Protein07	Gene07	0	17.75
+S17_C_B2	C	Peptide028	Protein07	Gene07	0	
+S17_C_B2	C	Peptide029	Protein08	Gene08	0	18.128
+S17_C_B2	C	Peptide030	Protein08	Gene08	0	
+S17_C_B2	C	Peptide031	Protein08	Gene08	0	19.406
+S17_C_B2	C	Peptide032	Protein08	Gene08	0	19.891
+S17_C_B2	C	Peptide033	Protein09	Gene09	0	21.607
+S17_C_B2	C	Peptide034	Protein09	Gene09	0	
+S17_C_B2	C	Peptide035	Protein09	Gene09	0	
+S17_C_B2	C	Peptide036	Protein09	Gene09	0	
+S17_C_B2	C	Peptide037	Protein10	Gene10	0	19.961
+S17_C_B2	C	Peptide038	Protein10	Gene10	0	23.677
+S17_C_B2	C	Peptide039	Protein10	Gene10	0	43.932
+S17_C_B2	C	Peptide040	Protein10	Gene10	0	
+S17_C_B2	C	Peptide041	Protein11	Gene11	0	62.61
+S17_C_B2	C	Peptide042	Protein11	Gene11	0	32.729
+S17_C_B2	C	Peptide043	Protein11	Gene11	0	
+S17_C_B2	C	Peptide044	Protein11	Gene11	0	90.046
+S17_C_B2	C	Peptide045	Protein12	Gene12	0	89.342
+S17_C_B2	C	Peptide046	Protein12	Gene12	0	54.383
+S17_C_B2	C	Peptide047	Protein12	Gene12	0	106.712
+S17_C_B2	C	Peptide048	Protein12	Gene12	0	55.453
+S17_C_B2	C	Peptide049	Protein13	Gene13	0	41.876
+S17_C_B2	C	Peptide050	Protein13	Gene13	0	60.936
+S17_C_B2	C	Peptide051	Protein13	Gene13	0	68.042
+S17_C_B2	C	Peptide052	Protein13	Gene13	0	
+S17_C_B2	C	Peptide053	Protein14	Gene14	0	68.552
+S17_C_B2	C	Peptide054	Protein14	Gene14	0	65.42
+S17_C_B2	C	Peptide055	Protein14	Gene14	0	101.014
+S17_C_B2	C	Peptide056	Protein14	Gene14	0	
+S17_C_B2	C	Peptide057	Protein15	Gene15	0	112.563
+S17_C_B2	C	Peptide058	Protein15	Gene15	0	121.755
+S17_C_B2	C	Peptide059	Protein15	Gene15	0	91.727
+S17_C_B2	C	Peptide060	Protein15	Gene15	0	107.008
+S17_C_B2	C	Peptide061	Protein16	Gene16	0	310.273
+S17_C_B2	C	Peptide062	Protein16	Gene16	0	232.021
+S17_C_B2	C	Peptide063	Protein16	Gene16	0	246.076
+S17_C_B2	C	Peptide064	Protein16	Gene16	0	139.66
+S17_C_B2	C	Peptide065	Protein17	Gene17	0	101.677
+S17_C_B2	C	Peptide066	Protein17	Gene17	0	193.367
+S17_C_B2	C	Peptide067	Protein17	Gene17	0	165.761
+S17_C_B2	C	Peptide068	Protein17	Gene17	0	757.413
+S17_C_B2	C	Peptide069	Protein18	Gene18	0	80.774
+S17_C_B2	C	Peptide070	Protein18	Gene18	0	175.346
+S17_C_B2	C	Peptide071	Protein18	Gene18	0	373.974
+S17_C_B2	C	Peptide072	Protein18	Gene18	0	89.156
+S17_C_B2	C	Peptide073	Protein19	Gene19	0	202.586
+S17_C_B2	C	Peptide074	Protein19	Gene19	0	274.266
+S17_C_B2	C	Peptide075	Protein19	Gene19	0	230.403
+S17_C_B2	C	Peptide076	Protein19	Gene19	0	181.213
+S17_C_B2	C	Peptide077	Protein20	Gene20	0	268.368
+S17_C_B2	C	Peptide078	Protein20	Gene20	0	521.072
+S17_C_B2	C	Peptide079	Protein20	Gene20	0	180.272
+S17_C_B2	C	Peptide080	Protein20	Gene20	0	601.633
+S17_C_B2	C	Peptide081	Protein21	Gene21	0	516.662
+S17_C_B2	C	Peptide082	Protein21	Gene21	0	223.393
+S17_C_B2	C	Peptide083	Protein21	Gene21	0	211.69
+S17_C_B2	C	Peptide084	Protein21	Gene21	0	423.963
+S17_C_B2	C	Peptide085	Protein22	Gene22	0	497.881
+S17_C_B2	C	Peptide086	Protein22	Gene22	0	765.581
+S17_C_B2	C	Peptide087	Protein22	Gene22	0	486.726
+S17_C_B2	C	Peptide088	Protein22	Gene22	0	622.757
+S17_C_B2	C	Peptide089	Protein23	Gene23	0	945.32
+S17_C_B2	C	Peptide090	Protein23	Gene23	0	951.68
+S17_C_B2	C	Peptide091	Protein23	Gene23	0	872.12
+S17_C_B2	C	Peptide092	Protein23	Gene23	0	748.514
+S17_C_B2	C	Peptide093	Protein24	Gene24	0	810.638
+S17_C_B2	C	Peptide094	Protein24	Gene24	0	1206.593
+S17_C_B2	C	Peptide095	Protein24	Gene24	0	1223.911
+S17_C_B2	C	Peptide096	Protein24	Gene24	0	797.786
+S17_C_B2	C	Peptide097	Protein25	Gene25	0	1007.336
+S17_C_B2	C	Peptide098	Protein25	Gene25	0	1850.777
+S17_C_B2	C	Peptide099	Protein25	Gene25	0	1785.376
+S17_C_B2	C	Peptide100	Protein25	Gene25	0	682.011
+S18_C_B2	C	Peptide001	Protein01	Gene01	0	
+S18_C_B2	C	Peptide002	Protein01	Gene01	0	
+S18_C_B2	C	Peptide003	Protein01	Gene01	0	
+S18_C_B2	C	Peptide004	Protein01	Gene01	0	
+S18_C_B2	C	Peptide005	Protein02	Gene02	0	
+S18_C_B2	C	Peptide006	Protein02	Gene02	0	
+S18_C_B2	C	Peptide007	Protein02	Gene02	0	
+S18_C_B2	C	Peptide008	Protein02	Gene02	0	
+S18_C_B2	C	Peptide009	Protein03	Gene03	0	5.405
+S18_C_B2	C	Peptide010	Protein03	Gene03	0	
+S18_C_B2	C	Peptide011	Protein03	Gene03	0	4.645
+S18_C_B2	C	Peptide012	Protein03	Gene03	0	
+S18_C_B2	C	Peptide013	Protein04	Gene04	0	
+S18_C_B2	C	Peptide014	Protein04	Gene04	0	7.315
+S18_C_B2	C	Peptide015	Protein04	Gene04	0	11.522
+S18_C_B2	C	Peptide016	Protein04	Gene04	0	13.101
+S18_C_B2	C	Peptide017	Protein05	Gene05	0	
+S18_C_B2	C	Peptide018	Protein05	Gene05	0	8.782
+S18_C_B2	C	Peptide019	Protein05	Gene05	0	
+S18_C_B2	C	Peptide020	Protein05	Gene05	0	
+S18_C_B2	C	Peptide021	Protein06	Gene06	0	
+S18_C_B2	C	Peptide022	Protein06	Gene06	0	
+S18_C_B2	C	Peptide023	Protein06	Gene06	0	18.915
+S18_C_B2	C	Peptide024	Protein06	Gene06	0	
+S18_C_B2	C	Peptide025	Protein07	Gene07	0	
+S18_C_B2	C	Peptide026	Protein07	Gene07	0	11.853
+S18_C_B2	C	Peptide027	Protein07	Gene07	0	
+S18_C_B2	C	Peptide028	Protein07	Gene07	0	19.295
+S18_C_B2	C	Peptide029	Protein08	Gene08	0	51.145
+S18_C_B2	C	Peptide030	Protein08	Gene08	0	
+S18_C_B2	C	Peptide031	Protein08	Gene08	0	
+S18_C_B2	C	Peptide032	Protein08	Gene08	0	21.598
+S18_C_B2	C	Peptide033	Protein09	Gene09	0	
+S18_C_B2	C	Peptide034	Protein09	Gene09	0	10.29
+S18_C_B2	C	Peptide035	Protein09	Gene09	0	
+S18_C_B2	C	Peptide036	Protein09	Gene09	0	
+S18_C_B2	C	Peptide037	Protein10	Gene10	0	
+S18_C_B2	C	Peptide038	Protein10	Gene10	0	
+S18_C_B2	C	Peptide039	Protein10	Gene10	0	49.02
+S18_C_B2	C	Peptide040	Protein10	Gene10	0	31.052
+S18_C_B2	C	Peptide041	Protein11	Gene11	0	
+S18_C_B2	C	Peptide042	Protein11	Gene11	0	50.901
+S18_C_B2	C	Peptide043	Protein11	Gene11	0	
+S18_C_B2	C	Peptide044	Protein11	Gene11	0	31.489
+S18_C_B2	C	Peptide045	Protein12	Gene12	0	50.04
+S18_C_B2	C	Peptide046	Protein12	Gene12	0	33.144
+S18_C_B2	C	Peptide047	Protein12	Gene12	0	
+S18_C_B2	C	Peptide048	Protein12	Gene12	0	40.375
+S18_C_B2	C	Peptide049	Protein13	Gene13	0	69.27
+S18_C_B2	C	Peptide050	Protein13	Gene13	0	43.768
+S18_C_B2	C	Peptide051	Protein13	Gene13	0	46.339
+S18_C_B2	C	Peptide052	Protein13	Gene13	0	46.659
+S18_C_B2	C	Peptide053	Protein14	Gene14	0	73.959
+S18_C_B2	C	Peptide054	Protein14	Gene14	0	129.051
+S18_C_B2	C	Peptide055	Protein14	Gene14	0	56.898
+S18_C_B2	C	Peptide056	Protein14	Gene14	0	
+S18_C_B2	C	Peptide057	Protein15	Gene15	0	
+S18_C_B2	C	Peptide058	Protein15	Gene15	0	
+S18_C_B2	C	Peptide059	Protein15	Gene15	0	162.191
+S18_C_B2	C	Peptide060	Protein15	Gene15	0	85.993
+S18_C_B2	C	Peptide061	Protein16	Gene16	0	226.124
+S18_C_B2	C	Peptide062	Protein16	Gene16	0	91.589
+S18_C_B2	C	Peptide063	Protein16	Gene16	0	169.401
+S18_C_B2	C	Peptide064	Protein16	Gene16	0	216.365
+S18_C_B2	C	Peptide065	Protein17	Gene17	0	351.2
+S18_C_B2	C	Peptide066	Protein17	Gene17	0	107.929
+S18_C_B2	C	Peptide067	Protein17	Gene17	0	
+S18_C_B2	C	Peptide068	Protein17	Gene17	0	
+S18_C_B2	C	Peptide069	Protein18	Gene18	0	146.418
+S18_C_B2	C	Peptide070	Protein18	Gene18	0	244.327
+S18_C_B2	C	Peptide071	Protein18	Gene18	0	168.683
+S18_C_B2	C	Peptide072	Protein18	Gene18	0	
+S18_C_B2	C	Peptide073	Protein19	Gene19	0	89.009
+S18_C_B2	C	Peptide074	Protein19	Gene19	0	295.656
+S18_C_B2	C	Peptide075	Protein19	Gene19	0	218.98
+S18_C_B2	C	Peptide076	Protein19	Gene19	0	545.461
+S18_C_B2	C	Peptide077	Protein20	Gene20	0	177.489
+S18_C_B2	C	Peptide078	Protein20	Gene20	0	
+S18_C_B2	C	Peptide079	Protein20	Gene20	0	441.855
+S18_C_B2	C	Peptide080	Protein20	Gene20	0	299.67
+S18_C_B2	C	Peptide081	Protein21	Gene21	0	432.778
+S18_C_B2	C	Peptide082	Protein21	Gene21	0	655.806
+S18_C_B2	C	Peptide083	Protein21	Gene21	0	977.093
+S18_C_B2	C	Peptide084	Protein21	Gene21	0	426.944
+S18_C_B2	C	Peptide085	Protein22	Gene22	0	311.918
+S18_C_B2	C	Peptide086	Protein22	Gene22	0	297.742
+S18_C_B2	C	Peptide087	Protein22	Gene22	0	393.87
+S18_C_B2	C	Peptide088	Protein22	Gene22	0	437.882
+S18_C_B2	C	Peptide089	Protein23	Gene23	0	334.187
+S18_C_B2	C	Peptide090	Protein23	Gene23	0	749.921
+S18_C_B2	C	Peptide091	Protein23	Gene23	0	1118.279
+S18_C_B2	C	Peptide092	Protein23	Gene23	0	544.035
+S18_C_B2	C	Peptide093	Protein24	Gene24	0	448.867
+S18_C_B2	C	Peptide094	Protein24	Gene24	0	430.782
+S18_C_B2	C	Peptide095	Protein24	Gene24	0	1066.043
+S18_C_B2	C	Peptide096	Protein24	Gene24	0	829.26
+S18_C_B2	C	Peptide097	Protein25	Gene25	0	391.987
+S18_C_B2	C	Peptide098	Protein25	Gene25	0	869.553
+S18_C_B2	C	Peptide099	Protein25	Gene25	0	968.353
+S18_C_B2	C	Peptide100	Protein25	Gene25	0	720.939
+S19_D_B1	D	Peptide001	Protein01	Gene01	0	2.407
+S19_D_B1	D	Peptide002	Protein01	Gene01	0	
+S19_D_B1	D	Peptide003	Protein01	Gene01	0	
+S19_D_B1	D	Peptide004	Protein01	Gene01	0	
+S19_D_B1	D	Peptide005	Protein02	Gene02	0	
+S19_D_B1	D	Peptide006	Protein02	Gene02	0	
+S19_D_B1	D	Peptide007	Protein02	Gene02	0	
+S19_D_B1	D	Peptide008	Protein02	Gene02	0	9.576
+S19_D_B1	D	Peptide009	Protein03	Gene03	0	14.836
+S19_D_B1	D	Peptide010	Protein03	Gene03	0	
+S19_D_B1	D	Peptide011	Protein03	Gene03	0	
+S19_D_B1	D	Peptide012	Protein03	Gene03	0	9.128
+S19_D_B1	D	Peptide013	Protein04	Gene04	0	
+S19_D_B1	D	Peptide014	Protein04	Gene04	0	18.156
+S19_D_B1	D	Peptide015	Protein04	Gene04	0	
+S19_D_B1	D	Peptide016	Protein04	Gene04	0	16.715
+S19_D_B1	D	Peptide017	Protein05	Gene05	0	
+S19_D_B1	D	Peptide018	Protein05	Gene05	0	6.093
+S19_D_B1	D	Peptide019	Protein05	Gene05	0	7.662
+S19_D_B1	D	Peptide020	Protein05	Gene05	0	
+S19_D_B1	D	Peptide021	Protein06	Gene06	0	
+S19_D_B1	D	Peptide022	Protein06	Gene06	0	
+S19_D_B1	D	Peptide023	Protein06	Gene06	0	
+S19_D_B1	D	Peptide024	Protein06	Gene06	0	
+S19_D_B1	D	Peptide025	Protein07	Gene07	0	16.319
+S19_D_B1	D	Peptide026	Protein07	Gene07	0	
+S19_D_B1	D	Peptide027	Protein07	Gene07	0	11.599
+S19_D_B1	D	Peptide028	Protein07	Gene07	0	30.072
+S19_D_B1	D	Peptide029	Protein08	Gene08	0	19.343
+S19_D_B1	D	Peptide030	Protein08	Gene08	0	27.822
+S19_D_B1	D	Peptide031	Protein08	Gene08	0	18.331
+S19_D_B1	D	Peptide032	Protein08	Gene08	0	
+S19_D_B1	D	Peptide033	Protein09	Gene09	0	
+S19_D_B1	D	Peptide034	Protein09	Gene09	0	
+S19_D_B1	D	Peptide035	Protein09	Gene09	0	39.732
+S19_D_B1	D	Peptide036	Protein09	Gene09	0	
+S19_D_B1	D	Peptide037	Protein10	Gene10	0	
+S19_D_B1	D	Peptide038	Protein10	Gene10	0	
+S19_D_B1	D	Peptide039	Protein10	Gene10	0	25.645
+S19_D_B1	D	Peptide040	Protein10	Gene10	0	28.151
+S19_D_B1	D	Peptide041	Protein11	Gene11	0	75.467
+S19_D_B1	D	Peptide042	Protein11	Gene11	0	
+S19_D_B1	D	Peptide043	Protein11	Gene11	0	39.593
+S19_D_B1	D	Peptide044	Protein11	Gene11	0	65.716
+S19_D_B1	D	Peptide045	Protein12	Gene12	0	37.485
+S19_D_B1	D	Peptide046	Protein12	Gene12	0	52.698
+S19_D_B1	D	Peptide047	Protein12	Gene12	0	96.022
+S19_D_B1	D	Peptide048	Protein12	Gene12	0	
+S19_D_B1	D	Peptide049	Protein13	Gene13	0	42.204
+S19_D_B1	D	Peptide050	Protein13	Gene13	0	49.543
+S19_D_B1	D	Peptide051	Protein13	Gene13	0	42.516
+S19_D_B1	D	Peptide052	Protein13	Gene13	0	77.322
+S19_D_B1	D	Peptide053	Protein14	Gene14	0	84.375
+S19_D_B1	D	Peptide054	Protein14	Gene14	0	111.14
+S19_D_B1	D	Peptide055	Protein14	Gene14	0	174.211
+S19_D_B1	D	Peptide056	Protein14	Gene14	0	156.237
+S19_D_B1	D	Peptide057	Protein15	Gene15	0	54.75
+S19_D_B1	D	Peptide058	Protein15	Gene15	0	223.716
+S19_D_B1	D	Peptide059	Protein15	Gene15	0	
+S19_D_B1	D	Peptide060	Protein15	Gene15	0	92.776
+S19_D_B1	D	Peptide061	Protein16	Gene16	0	249.322
+S19_D_B1	D	Peptide062	Protein16	Gene16	0	145.675
+S19_D_B1	D	Peptide063	Protein16	Gene16	0	264.766
+S19_D_B1	D	Peptide064	Protein16	Gene16	0	133.88
+S19_D_B1	D	Peptide065	Protein17	Gene17	0	106.379
+S19_D_B1	D	Peptide066	Protein17	Gene17	0	67.319
+S19_D_B1	D	Peptide067	Protein17	Gene17	0	257.683
+S19_D_B1	D	Peptide068	Protein17	Gene17	0	117.889
+S19_D_B1	D	Peptide069	Protein18	Gene18	0	259.172
+S19_D_B1	D	Peptide070	Protein18	Gene18	0	200.533
+S19_D_B1	D	Peptide071	Protein18	Gene18	0	245.576
+S19_D_B1	D	Peptide072	Protein18	Gene18	0	
+S19_D_B1	D	Peptide073	Protein19	Gene19	0	184.438
+S19_D_B1	D	Peptide074	Protein19	Gene19	0	197.002
+S19_D_B1	D	Peptide075	Protein19	Gene19	0	229.244
+S19_D_B1	D	Peptide076	Protein19	Gene19	0	414.957
+S19_D_B1	D	Peptide077	Protein20	Gene20	0	231.769
+S19_D_B1	D	Peptide078	Protein20	Gene20	0	277.61
+S19_D_B1	D	Peptide079	Protein20	Gene20	0	439.837
+S19_D_B1	D	Peptide080	Protein20	Gene20	0	461.788
+S19_D_B1	D	Peptide081	Protein21	Gene21	0	492.073
+S19_D_B1	D	Peptide082	Protein21	Gene21	0	381.327
+S19_D_B1	D	Peptide083	Protein21	Gene21	0	542.632
+S19_D_B1	D	Peptide084	Protein21	Gene21	0	470.701
+S19_D_B1	D	Peptide085	Protein22	Gene22	0	339.717
+S19_D_B1	D	Peptide086	Protein22	Gene22	0	990.023
+S19_D_B1	D	Peptide087	Protein22	Gene22	0	227.81
+S19_D_B1	D	Peptide088	Protein22	Gene22	0	743.207
+S19_D_B1	D	Peptide089	Protein23	Gene23	0	637.425
+S19_D_B1	D	Peptide090	Protein23	Gene23	0	590.415
+S19_D_B1	D	Peptide091	Protein23	Gene23	0	479.666
+S19_D_B1	D	Peptide092	Protein23	Gene23	0	587.001
+S19_D_B1	D	Peptide093	Protein24	Gene24	0	1466.077
+S19_D_B1	D	Peptide094	Protein24	Gene24	0	702.791
+S19_D_B1	D	Peptide095	Protein24	Gene24	0	659.518
+S19_D_B1	D	Peptide096	Protein24	Gene24	0	568.001
+S19_D_B1	D	Peptide097	Protein25	Gene25	0	704.389
+S19_D_B1	D	Peptide098	Protein25	Gene25	0	883.942
+S19_D_B1	D	Peptide099	Protein25	Gene25	0	550.485
+S19_D_B1	D	Peptide100	Protein25	Gene25	0	1646.993
+S20_D_B1	D	Peptide001	Protein01	Gene01	0	
+S20_D_B1	D	Peptide002	Protein01	Gene01	0	
+S20_D_B1	D	Peptide003	Protein01	Gene01	0	
+S20_D_B1	D	Peptide004	Protein01	Gene01	0	
+S20_D_B1	D	Peptide005	Protein02	Gene02	0	
+S20_D_B1	D	Peptide006	Protein02	Gene02	0	
+S20_D_B1	D	Peptide007	Protein02	Gene02	0	
+S20_D_B1	D	Peptide008	Protein02	Gene02	0	5.806
+S20_D_B1	D	Peptide009	Protein03	Gene03	0	
+S20_D_B1	D	Peptide010	Protein03	Gene03	0	
+S20_D_B1	D	Peptide011	Protein03	Gene03	0	
+S20_D_B1	D	Peptide012	Protein03	Gene03	0	3.067
+S20_D_B1	D	Peptide013	Protein04	Gene04	0	11.167
+S20_D_B1	D	Peptide014	Protein04	Gene04	0	8.834
+S20_D_B1	D	Peptide015	Protein04	Gene04	0	
+S20_D_B1	D	Peptide016	Protein04	Gene04	0	
+S20_D_B1	D	Peptide017	Protein05	Gene05	0	7.355
+S20_D_B1	D	Peptide018	Protein05	Gene05	0	
+S20_D_B1	D	Peptide019	Protein05	Gene05	0	11.609
+S20_D_B1	D	Peptide020	Protein05	Gene05	0	21.657
+S20_D_B1	D	Peptide021	Protein06	Gene06	0	
+S20_D_B1	D	Peptide022	Protein06	Gene06	0	16.148
+S20_D_B1	D	Peptide023	Protein06	Gene06	0	7.402
+S20_D_B1	D	Peptide024	Protein06	Gene06	0	
+S20_D_B1	D	Peptide025	Protein07	Gene07	0	10.567
+S20_D_B1	D	Peptide026	Protein07	Gene07	0	
+S20_D_B1	D	Peptide027	Protein07	Gene07	0	11.879
+S20_D_B1	D	Peptide028	Protein07	Gene07	0	
+S20_D_B1	D	Peptide029	Protein08	Gene08	0	
+S20_D_B1	D	Peptide030	Protein08	Gene08	0	
+S20_D_B1	D	Peptide031	Protein08	Gene08	0	13.936
+S20_D_B1	D	Peptide032	Protein08	Gene08	0	
+S20_D_B1	D	Peptide033	Protein09	Gene09	0	
+S20_D_B1	D	Peptide034	Protein09	Gene09	0	
+S20_D_B1	D	Peptide035	Protein09	Gene09	0	
+S20_D_B1	D	Peptide036	Protein09	Gene09	0	35.519
+S20_D_B1	D	Peptide037	Protein10	Gene10	0	13.355
+S20_D_B1	D	Peptide038	Protein10	Gene10	0	26.737
+S20_D_B1	D	Peptide039	Protein10	Gene10	0	
+S20_D_B1	D	Peptide040	Protein10	Gene10	0	
+S20_D_B1	D	Peptide041	Protein11	Gene11	0	
+S20_D_B1	D	Peptide042	Protein11	Gene11	0	
+S20_D_B1	D	Peptide043	Protein11	Gene11	0	40.16
+S20_D_B1	D	Peptide044	Protein11	Gene11	0	30.28
+S20_D_B1	D	Peptide045	Protein12	Gene12	0	
+S20_D_B1	D	Peptide046	Protein12	Gene12	0	30.265
+S20_D_B1	D	Peptide047	Protein12	Gene12	0	42.227
+S20_D_B1	D	Peptide048	Protein12	Gene12	0	46.091
+S20_D_B1	D	Peptide049	Protein13	Gene13	0	106.188
+S20_D_B1	D	Peptide050	Protein13	Gene13	0	
+S20_D_B1	D	Peptide051	Protein13	Gene13	0	77.123
+S20_D_B1	D	Peptide052	Protein13	Gene13	0	58.515
+S20_D_B1	D	Peptide053	Protein14	Gene14	0	76.519
+S20_D_B1	D	Peptide054	Protein14	Gene14	0	59.083
+S20_D_B1	D	Peptide055	Protein14	Gene14	0	114.987
+S20_D_B1	D	Peptide056	Protein14	Gene14	0	42.891
+S20_D_B1	D	Peptide057	Protein15	Gene15	0	
+S20_D_B1	D	Peptide058	Protein15	Gene15	0	98.476
+S20_D_B1	D	Peptide059	Protein15	Gene15	0	159.829
+S20_D_B1	D	Peptide060	Protein15	Gene15	0	99.25
+S20_D_B1	D	Peptide061	Protein16	Gene16	0	141.675
+S20_D_B1	D	Peptide062	Protein16	Gene16	0	143.915
+S20_D_B1	D	Peptide063	Protein16	Gene16	0	98.493
+S20_D_B1	D	Peptide064	Protein16	Gene16	0	131.658
+S20_D_B1	D	Peptide065	Protein17	Gene17	0	136.385
+S20_D_B1	D	Peptide066	Protein17	Gene17	0	242.912
+S20_D_B1	D	Peptide067	Protein17	Gene17	0	178.14
+S20_D_B1	D	Peptide068	Protein17	Gene17	0	192.472
+S20_D_B1	D	Peptide069	Protein18	Gene18	0	478.081
+S20_D_B1	D	Peptide070	Protein18	Gene18	0	226.841
+S20_D_B1	D	Peptide071	Protein18	Gene18	0	234.599
+S20_D_B1	D	Peptide072	Protein18	Gene18	0	
+S20_D_B1	D	Peptide073	Protein19	Gene19	0	429.647
+S20_D_B1	D	Peptide074	Protein19	Gene19	0	356.037
+S20_D_B1	D	Peptide075	Protein19	Gene19	0	290.594
+S20_D_B1	D	Peptide076	Protein19	Gene19	0	207.079
+S20_D_B1	D	Peptide077	Protein20	Gene20	0	327.567
+S20_D_B1	D	Peptide078	Protein20	Gene20	0	316.734
+S20_D_B1	D	Peptide079	Protein20	Gene20	0	147.161
+S20_D_B1	D	Peptide080	Protein20	Gene20	0	175.974
+S20_D_B1	D	Peptide081	Protein21	Gene21	0	167.5
+S20_D_B1	D	Peptide082	Protein21	Gene21	0	672.86
+S20_D_B1	D	Peptide083	Protein21	Gene21	0	511.03
+S20_D_B1	D	Peptide084	Protein21	Gene21	0	157.237
+S20_D_B1	D	Peptide085	Protein22	Gene22	0	536.747
+S20_D_B1	D	Peptide086	Protein22	Gene22	0	480.032
+S20_D_B1	D	Peptide087	Protein22	Gene22	0	444.407
+S20_D_B1	D	Peptide088	Protein22	Gene22	0	383.635
+S20_D_B1	D	Peptide089	Protein23	Gene23	0	326.219
+S20_D_B1	D	Peptide090	Protein23	Gene23	0	837.239
+S20_D_B1	D	Peptide091	Protein23	Gene23	0	486.591
+S20_D_B1	D	Peptide092	Protein23	Gene23	0	619.163
+S20_D_B1	D	Peptide093	Protein24	Gene24	0	883.104
+S20_D_B1	D	Peptide094	Protein24	Gene24	0	914.064
+S20_D_B1	D	Peptide095	Protein24	Gene24	0	657.075
+S20_D_B1	D	Peptide096	Protein24	Gene24	0	653.662
+S20_D_B1	D	Peptide097	Protein25	Gene25	0	964.239
+S20_D_B1	D	Peptide098	Protein25	Gene25	0	560.829
+S20_D_B1	D	Peptide099	Protein25	Gene25	0	1099.685
+S20_D_B1	D	Peptide100	Protein25	Gene25	0	1100.611
+S21_D_B1	D	Peptide001	Protein01	Gene01	0	
+S21_D_B1	D	Peptide002	Protein01	Gene01	0	
+S21_D_B1	D	Peptide003	Protein01	Gene01	0	
+S21_D_B1	D	Peptide004	Protein01	Gene01	0	
+S21_D_B1	D	Peptide005	Protein02	Gene02	0	
+S21_D_B1	D	Peptide006	Protein02	Gene02	0	6.163
+S21_D_B1	D	Peptide007	Protein02	Gene02	0	
+S21_D_B1	D	Peptide008	Protein02	Gene02	0	
+S21_D_B1	D	Peptide009	Protein03	Gene03	0	
+S21_D_B1	D	Peptide010	Protein03	Gene03	0	
+S21_D_B1	D	Peptide011	Protein03	Gene03	0	
+S21_D_B1	D	Peptide012	Protein03	Gene03	0	10.111
+S21_D_B1	D	Peptide013	Protein04	Gene04	0	
+S21_D_B1	D	Peptide014	Protein04	Gene04	0	
+S21_D_B1	D	Peptide015	Protein04	Gene04	0	
+S21_D_B1	D	Peptide016	Protein04	Gene04	0	13.436
+S21_D_B1	D	Peptide017	Protein05	Gene05	0	
+S21_D_B1	D	Peptide018	Protein05	Gene05	0	19.254
+S21_D_B1	D	Peptide019	Protein05	Gene05	0	12.792
+S21_D_B1	D	Peptide020	Protein05	Gene05	0	
+S21_D_B1	D	Peptide021	Protein06	Gene06	0	14.82
+S21_D_B1	D	Peptide022	Protein06	Gene06	0	
+S21_D_B1	D	Peptide023	Protein06	Gene06	0	
+S21_D_B1	D	Peptide024	Protein06	Gene06	0	20.607
+S21_D_B1	D	Peptide025	Protein07	Gene07	0	
+S21_D_B1	D	Peptide026	Protein07	Gene07	0	
+S21_D_B1	D	Peptide027	Protein07	Gene07	0	
+S21_D_B1	D	Peptide028	Protein07	Gene07	0	33.473
+S21_D_B1	D	Peptide029	Protein08	Gene08	0	
+S21_D_B1	D	Peptide030	Protein08	Gene08	0	
+S21_D_B1	D	Peptide031	Protein08	Gene08	0	
+S21_D_B1	D	Peptide032	Protein08	Gene08	0	
+S21_D_B1	D	Peptide033	Protein09	Gene09	0	17.354
+S21_D_B1	D	Peptide034	Protein09	Gene09	0	21.595
+S21_D_B1	D	Peptide035	Protein09	Gene09	0	34.674
+S21_D_B1	D	Peptide036	Protein09	Gene09	0	
+S21_D_B1	D	Peptide037	Protein10	Gene10	0	18.198
+S21_D_B1	D	Peptide038	Protein10	Gene10	0	52.295
+S21_D_B1	D	Peptide039	Protein10	Gene10	0	57.496
+S21_D_B1	D	Peptide040	Protein10	Gene10	0	65.861
+S21_D_B1	D	Peptide041	Protein11	Gene11	0	
+S21_D_B1	D	Peptide042	Protein11	Gene11	0	33.48
+S21_D_B1	D	Peptide043	Protein11	Gene11	0	
+S21_D_B1	D	Peptide044	Protein11	Gene11	0	36.862
+S21_D_B1	D	Peptide045	Protein12	Gene12	0	37.187
+S21_D_B1	D	Peptide046	Protein12	Gene12	0	39.406
+S21_D_B1	D	Peptide047	Protein12	Gene12	0	35.135
+S21_D_B1	D	Peptide048	Protein12	Gene12	0	44.026
+S21_D_B1	D	Peptide049	Protein13	Gene13	0	51.253
+S21_D_B1	D	Peptide050	Protein13	Gene13	0	67.452
+S21_D_B1	D	Peptide051	Protein13	Gene13	0	84.671
+S21_D_B1	D	Peptide052	Protein13	Gene13	0	103.676
+S21_D_B1	D	Peptide053	Protein14	Gene14	0	52.766
+S21_D_B1	D	Peptide054	Protein14	Gene14	0	79.251
+S21_D_B1	D	Peptide055	Protein14	Gene14	0	
+S21_D_B1	D	Peptide056	Protein14	Gene14	0	71.87
+S21_D_B1	D	Peptide057	Protein15	Gene15	0	125.323
+S21_D_B1	D	Peptide058	Protein15	Gene15	0	72.86
+S21_D_B1	D	Peptide059	Protein15	Gene15	0	160.462
+S21_D_B1	D	Peptide060	Protein15	Gene15	0	136.711
+S21_D_B1	D	Peptide061	Protein16	Gene16	0	78.66
+S21_D_B1	D	Peptide062	Protein16	Gene16	0	186.678
+S21_D_B1	D	Peptide063	Protein16	Gene16	0	205.863
+S21_D_B1	D	Peptide064	Protein16	Gene16	0	196.8
+S21_D_B1	D	Peptide065	Protein17	Gene17	0	45.597
+S21_D_B1	D	Peptide066	Protein17	Gene17	0	
+S21_D_B1	D	Peptide067	Protein17	Gene17	0	303.439
+S21_D_B1	D	Peptide068	Protein17	Gene17	0	158.831
+S21_D_B1	D	Peptide069	Protein18	Gene18	0	137.193
+S21_D_B1	D	Peptide070	Protein18	Gene18	0	178.921
+S21_D_B1	D	Peptide071	Protein18	Gene18	0	74.892
+S21_D_B1	D	Peptide072	Protein18	Gene18	0	132.918
+S21_D_B1	D	Peptide073	Protein19	Gene19	0	217.644
+S21_D_B1	D	Peptide074	Protein19	Gene19	0	337.838
+S21_D_B1	D	Peptide075	Protein19	Gene19	0	275.721
+S21_D_B1	D	Peptide076	Protein19	Gene19	0	348.596
+S21_D_B1	D	Peptide077	Protein20	Gene20	0	183.82
+S21_D_B1	D	Peptide078	Protein20	Gene20	0	
+S21_D_B1	D	Peptide079	Protein20	Gene20	0	518.182
+S21_D_B1	D	Peptide080	Protein20	Gene20	0	431.787
+S21_D_B1	D	Peptide081	Protein21	Gene21	0	328.758
+S21_D_B1	D	Peptide082	Protein21	Gene21	0	534.632
+S21_D_B1	D	Peptide083	Protein21	Gene21	0	305.327
+S21_D_B1	D	Peptide084	Protein21	Gene21	0	290.047
+S21_D_B1	D	Peptide085	Protein22	Gene22	0	174.941
+S21_D_B1	D	Peptide086	Protein22	Gene22	0	506.579
+S21_D_B1	D	Peptide087	Protein22	Gene22	0	188.955
+S21_D_B1	D	Peptide088	Protein22	Gene22	0	517.603
+S21_D_B1	D	Peptide089	Protein23	Gene23	0	664.403
+S21_D_B1	D	Peptide090	Protein23	Gene23	0	812.185
+S21_D_B1	D	Peptide091	Protein23	Gene23	0	946.08
+S21_D_B1	D	Peptide092	Protein23	Gene23	0	844.932
+S21_D_B1	D	Peptide093	Protein24	Gene24	0	483.911
+S21_D_B1	D	Peptide094	Protein24	Gene24	0	1059.818
+S21_D_B1	D	Peptide095	Protein24	Gene24	0	794.512
+S21_D_B1	D	Peptide096	Protein24	Gene24	0	376.883
+S21_D_B1	D	Peptide097	Protein25	Gene25	0	825.826
+S21_D_B1	D	Peptide098	Protein25	Gene25	0	436.051
+S21_D_B1	D	Peptide099	Protein25	Gene25	0	624.734
+S21_D_B1	D	Peptide100	Protein25	Gene25	0	791.468
+S22_D_B2	D	Peptide001	Protein01	Gene01	0	
+S22_D_B2	D	Peptide002	Protein01	Gene01	0	
+S22_D_B2	D	Peptide003	Protein01	Gene01	0	
+S22_D_B2	D	Peptide004	Protein01	Gene01	0	
+S22_D_B2	D	Peptide005	Protein02	Gene02	0	
+S22_D_B2	D	Peptide006	Protein02	Gene02	0	
+S22_D_B2	D	Peptide007	Protein02	Gene02	0	
+S22_D_B2	D	Peptide008	Protein02	Gene02	0	
+S22_D_B2	D	Peptide009	Protein03	Gene03	0	
+S22_D_B2	D	Peptide010	Protein03	Gene03	0	
+S22_D_B2	D	Peptide011	Protein03	Gene03	0	
+S22_D_B2	D	Peptide012	Protein03	Gene03	0	5.16
+S22_D_B2	D	Peptide013	Protein04	Gene04	0	7.327
+S22_D_B2	D	Peptide014	Protein04	Gene04	0	
+S22_D_B2	D	Peptide015	Protein04	Gene04	0	
+S22_D_B2	D	Peptide016	Protein04	Gene04	0	7.043
+S22_D_B2	D	Peptide017	Protein05	Gene05	0	
+S22_D_B2	D	Peptide018	Protein05	Gene05	0	
+S22_D_B2	D	Peptide019	Protein05	Gene05	0	
+S22_D_B2	D	Peptide020	Protein05	Gene05	0	
+S22_D_B2	D	Peptide021	Protein06	Gene06	0	
+S22_D_B2	D	Peptide022	Protein06	Gene06	0	
+S22_D_B2	D	Peptide023	Protein06	Gene06	0	
+S22_D_B2	D	Peptide024	Protein06	Gene06	0	
+S22_D_B2	D	Peptide025	Protein07	Gene07	0	12.399
+S22_D_B2	D	Peptide026	Protein07	Gene07	0	14.042
+S22_D_B2	D	Peptide027	Protein07	Gene07	0	
+S22_D_B2	D	Peptide028	Protein07	Gene07	0	
+S22_D_B2	D	Peptide029	Protein08	Gene08	0	
+S22_D_B2	D	Peptide030	Protein08	Gene08	0	
+S22_D_B2	D	Peptide031	Protein08	Gene08	0	10.235
+S22_D_B2	D	Peptide032	Protein08	Gene08	0	
+S22_D_B2	D	Peptide033	Protein09	Gene09	0	13.314
+S22_D_B2	D	Peptide034	Protein09	Gene09	0	26.214
+S22_D_B2	D	Peptide035	Protein09	Gene09	0	20.407
+S22_D_B2	D	Peptide036	Protein09	Gene09	0	27.19
+S22_D_B2	D	Peptide037	Protein10	Gene10	0	
+S22_D_B2	D	Peptide038	Protein10	Gene10	0	29.677
+S22_D_B2	D	Peptide039	Protein10	Gene10	0	63.223
+S22_D_B2	D	Peptide040	Protein10	Gene10	0	75.931
+S22_D_B2	D	Peptide041	Protein11	Gene11	0	13.353
+S22_D_B2	D	Peptide042	Protein11	Gene11	0	19.981
+S22_D_B2	D	Peptide043	Protein11	Gene11	0	23.287
+S22_D_B2	D	Peptide044	Protein11	Gene11	0	26.154
+S22_D_B2	D	Peptide045	Protein12	Gene12	0	111.664
+S22_D_B2	D	Peptide046	Protein12	Gene12	0	75.882
+S22_D_B2	D	Peptide047	Protein12	Gene12	0	
+S22_D_B2	D	Peptide048	Protein12	Gene12	0	
+S22_D_B2	D	Peptide049	Protein13	Gene13	0	150.706
+S22_D_B2	D	Peptide050	Protein13	Gene13	0	81.112
+S22_D_B2	D	Peptide051	Protein13	Gene13	0	137.733
+S22_D_B2	D	Peptide052	Protein13	Gene13	0	
+S22_D_B2	D	Peptide053	Protein14	Gene14	0	46.995
+S22_D_B2	D	Peptide054	Protein14	Gene14	0	121.398
+S22_D_B2	D	Peptide055	Protein14	Gene14	0	119.32
+S22_D_B2	D	Peptide056	Protein14	Gene14	0	125.062
+S22_D_B2	D	Peptide057	Protein15	Gene15	0	112.729
+S22_D_B2	D	Peptide058	Protein15	Gene15	0	80.082
+S22_D_B2	D	Peptide059	Protein15	Gene15	0	152.921
+S22_D_B2	D	Peptide060	Protein15	Gene15	0	234.967
+S22_D_B2	D	Peptide061	Protein16	Gene16	0	193.036
+S22_D_B2	D	Peptide062	Protein16	Gene16	0	68.632
+S22_D_B2	D	Peptide063	Protein16	Gene16	0	157.031
+S22_D_B2	D	Peptide064	Protein16	Gene16	0	137.027
+S22_D_B2	D	Peptide065	Protein17	Gene17	0	149.497
+S22_D_B2	D	Peptide066	Protein17	Gene17	0	141.348
+S22_D_B2	D	Peptide067	Protein17	Gene17	0	95.269
+S22_D_B2	D	Peptide068	Protein17	Gene17	0	195.756
+S22_D_B2	D	Peptide069	Protein18	Gene18	0	316.484
+S22_D_B2	D	Peptide070	Protein18	Gene18	0	376.811
+S22_D_B2	D	Peptide071	Protein18	Gene18	0	246.343
+S22_D_B2	D	Peptide072	Protein18	Gene18	0	157.105
+S22_D_B2	D	Peptide073	Protein19	Gene19	0	177.094
+S22_D_B2	D	Peptide074	Protein19	Gene19	0	185.096
+S22_D_B2	D	Peptide075	Protein19	Gene19	0	324.44
+S22_D_B2	D	Peptide076	Protein19	Gene19	0	242.048
+S22_D_B2	D	Peptide077	Protein20	Gene20	0	944.852
+S22_D_B2	D	Peptide078	Protein20	Gene20	0	267.102
+S22_D_B2	D	Peptide079	Protein20	Gene20	0	335.9
+S22_D_B2	D	Peptide080	Protein20	Gene20	0	306.504
+S22_D_B2	D	Peptide081	Protein21	Gene21	0	270.43
+S22_D_B2	D	Peptide082	Protein21	Gene21	0	531.526
+S22_D_B2	D	Peptide083	Protein21	Gene21	0	317.303
+S22_D_B2	D	Peptide084	Protein21	Gene21	0	418.329
+S22_D_B2	D	Peptide085	Protein22	Gene22	0	393.099
+S22_D_B2	D	Peptide086	Protein22	Gene22	0	144.167
+S22_D_B2	D	Peptide087	Protein22	Gene22	0	
+S22_D_B2	D	Peptide088	Protein22	Gene22	0	558.324
+S22_D_B2	D	Peptide089	Protein23	Gene23	0	387.768
+S22_D_B2	D	Peptide090	Protein23	Gene23	0	1030.965
+S22_D_B2	D	Peptide091	Protein23	Gene23	0	365.82
+S22_D_B2	D	Peptide092	Protein23	Gene23	0	312.295
+S22_D_B2	D	Peptide093	Protein24	Gene24	0	519.937
+S22_D_B2	D	Peptide094	Protein24	Gene24	0	447.13
+S22_D_B2	D	Peptide095	Protein24	Gene24	0	1074.736
+S22_D_B2	D	Peptide096	Protein24	Gene24	0	848.25
+S22_D_B2	D	Peptide097	Protein25	Gene25	0	742.136
+S22_D_B2	D	Peptide098	Protein25	Gene25	0	919.041
+S22_D_B2	D	Peptide099	Protein25	Gene25	0	651.922
+S22_D_B2	D	Peptide100	Protein25	Gene25	0	1104.387
+S23_D_B2	D	Peptide001	Protein01	Gene01	0	
+S23_D_B2	D	Peptide002	Protein01	Gene01	0	
+S23_D_B2	D	Peptide003	Protein01	Gene01	0	
+S23_D_B2	D	Peptide004	Protein01	Gene01	0	
+S23_D_B2	D	Peptide005	Protein02	Gene02	0	
+S23_D_B2	D	Peptide006	Protein02	Gene02	0	
+S23_D_B2	D	Peptide007	Protein02	Gene02	0	
+S23_D_B2	D	Peptide008	Protein02	Gene02	0	11.633
+S23_D_B2	D	Peptide009	Protein03	Gene03	0	7.772
+S23_D_B2	D	Peptide010	Protein03	Gene03	0	
+S23_D_B2	D	Peptide011	Protein03	Gene03	0	8.361
+S23_D_B2	D	Peptide012	Protein03	Gene03	0	
+S23_D_B2	D	Peptide013	Protein04	Gene04	0	
+S23_D_B2	D	Peptide014	Protein04	Gene04	0	11.511
+S23_D_B2	D	Peptide015	Protein04	Gene04	0	
+S23_D_B2	D	Peptide016	Protein04	Gene04	0	
+S23_D_B2	D	Peptide017	Protein05	Gene05	0	
+S23_D_B2	D	Peptide018	Protein05	Gene05	0	
+S23_D_B2	D	Peptide019	Protein05	Gene05	0	
+S23_D_B2	D	Peptide020	Protein05	Gene05	0	9.915
+S23_D_B2	D	Peptide021	Protein06	Gene06	0	
+S23_D_B2	D	Peptide022	Protein06	Gene06	0	
+S23_D_B2	D	Peptide023	Protein06	Gene06	0	
+S23_D_B2	D	Peptide024	Protein06	Gene06	0	
+S23_D_B2	D	Peptide025	Protein07	Gene07	0	13.206
+S23_D_B2	D	Peptide026	Protein07	Gene07	0	
+S23_D_B2	D	Peptide027	Protein07	Gene07	0	16.876
+S23_D_B2	D	Peptide028	Protein07	Gene07	0	39.899
+S23_D_B2	D	Peptide029	Protein08	Gene08	0	
+S23_D_B2	D	Peptide030	Protein08	Gene08	0	
+S23_D_B2	D	Peptide031	Protein08	Gene08	0	
+S23_D_B2	D	Peptide032	Protein08	Gene08	0	15.434
+S23_D_B2	D	Peptide033	Protein09	Gene09	0	
+S23_D_B2	D	Peptide034	Protein09	Gene09	0	19.609
+S23_D_B2	D	Peptide035	Protein09	Gene09	0	
+S23_D_B2	D	Peptide036	Protein09	Gene09	0	17.963
+S23_D_B2	D	Peptide037	Protein10	Gene10	0	
+S23_D_B2	D	Peptide038	Protein10	Gene10	0	26.475
+S23_D_B2	D	Peptide039	Protein10	Gene10	0	35.907
+S23_D_B2	D	Peptide040	Protein10	Gene10	0	
+S23_D_B2	D	Peptide041	Protein11	Gene11	0	62.239
+S23_D_B2	D	Peptide042	Protein11	Gene11	0	44.902
+S23_D_B2	D	Peptide043	Protein11	Gene11	0	
+S23_D_B2	D	Peptide044	Protein11	Gene11	0	28.113
+S23_D_B2	D	Peptide045	Protein12	Gene12	0	31.871
+S23_D_B2	D	Peptide046	Protein12	Gene12	0	
+S23_D_B2	D	Peptide047	Protein12	Gene12	0	45.815
+S23_D_B2	D	Peptide048	Protein12	Gene12	0	88.137
+S23_D_B2	D	Peptide049	Protein13	Gene13	0	
+S23_D_B2	D	Peptide050	Protein13	Gene13	0	71.542
+S23_D_B2	D	Peptide051	Protein13	Gene13	0	
+S23_D_B2	D	Peptide052	Protein13	Gene13	0	127.932
+S23_D_B2	D	Peptide053	Protein14	Gene14	0	87.933
+S23_D_B2	D	Peptide054	Protein14	Gene14	0	
+S23_D_B2	D	Peptide055	Protein14	Gene14	0	
+S23_D_B2	D	Peptide056	Protein14	Gene14	0	95.817
+S23_D_B2	D	Peptide057	Protein15	Gene15	0	81.067
+S23_D_B2	D	Peptide058	Protein15	Gene15	0	
+S23_D_B2	D	Peptide059	Protein15	Gene15	0	96.164
+S23_D_B2	D	Peptide060	Protein15	Gene15	0	143.081
+S23_D_B2	D	Peptide061	Protein16	Gene16	0	
+S23_D_B2	D	Peptide062	Protein16	Gene16	0	516.219
+S23_D_B2	D	Peptide063	Protein16	Gene16	0	145.669
+S23_D_B2	D	Peptide064	Protein16	Gene16	0	109.068
+S23_D_B2	D	Peptide065	Protein17	Gene17	0	135.754
+S23_D_B2	D	Peptide066	Protein17	Gene17	0	191.05
+S23_D_B2	D	Peptide067	Protein17	Gene17	0	209.941
+S23_D_B2	D	Peptide068	Protein17	Gene17	0	
+S23_D_B2	D	Peptide069	Protein18	Gene18	0	76.388
+S23_D_B2	D	Peptide070	Protein18	Gene18	0	183.777
+S23_D_B2	D	Peptide071	Protein18	Gene18	0	285.757
+S23_D_B2	D	Peptide072	Protein18	Gene18	0	228.669
+S23_D_B2	D	Peptide073	Protein19	Gene19	0	345.729
+S23_D_B2	D	Peptide074	Protein19	Gene19	0	282.264
+S23_D_B2	D	Peptide075	Protein19	Gene19	0	299.571
+S23_D_B2	D	Peptide076	Protein19	Gene19	0	536.978
+S23_D_B2	D	Peptide077	Protein20	Gene20	0	181.541
+S23_D_B2	D	Peptide078	Protein20	Gene20	0	214.894
+S23_D_B2	D	Peptide079	Protein20	Gene20	0	371.222
+S23_D_B2	D	Peptide080	Protein20	Gene20	0	371.247
+S23_D_B2	D	Peptide081	Protein21	Gene21	0	142.256
+S23_D_B2	D	Peptide082	Protein21	Gene21	0	467.277
+S23_D_B2	D	Peptide083	Protein21	Gene21	0	231.093
+S23_D_B2	D	Peptide084	Protein21	Gene21	0	251.035
+S23_D_B2	D	Peptide085	Protein22	Gene22	0	906.49
+S23_D_B2	D	Peptide086	Protein22	Gene22	0	757.395
+S23_D_B2	D	Peptide087	Protein22	Gene22	0	362.189
+S23_D_B2	D	Peptide088	Protein22	Gene22	0	1045.739
+S23_D_B2	D	Peptide089	Protein23	Gene23	0	443.654
+S23_D_B2	D	Peptide090	Protein23	Gene23	0	897.09
+S23_D_B2	D	Peptide091	Protein23	Gene23	0	1096.552
+S23_D_B2	D	Peptide092	Protein23	Gene23	0	1137.883
+S23_D_B2	D	Peptide093	Protein24	Gene24	0	1165.826
+S23_D_B2	D	Peptide094	Protein24	Gene24	0	649.304
+S23_D_B2	D	Peptide095	Protein24	Gene24	0	616.483
+S23_D_B2	D	Peptide096	Protein24	Gene24	0	1378.73
+S23_D_B2	D	Peptide097	Protein25	Gene25	0	
+S23_D_B2	D	Peptide098	Protein25	Gene25	0	689.268
+S23_D_B2	D	Peptide099	Protein25	Gene25	0	632.181
+S23_D_B2	D	Peptide100	Protein25	Gene25	0	1759.496
+S24_D_B2	D	Peptide001	Protein01	Gene01	0	
+S24_D_B2	D	Peptide002	Protein01	Gene01	0	
+S24_D_B2	D	Peptide003	Protein01	Gene01	0	
+S24_D_B2	D	Peptide004	Protein01	Gene01	0	
+S24_D_B2	D	Peptide005	Protein02	Gene02	0	
+S24_D_B2	D	Peptide006	Protein02	Gene02	0	
+S24_D_B2	D	Peptide007	Protein02	Gene02	0	
+S24_D_B2	D	Peptide008	Protein02	Gene02	0	
+S24_D_B2	D	Peptide009	Protein03	Gene03	0	
+S24_D_B2	D	Peptide010	Protein03	Gene03	0	
+S24_D_B2	D	Peptide011	Protein03	Gene03	0	
+S24_D_B2	D	Peptide012	Protein03	Gene03	0	
+S24_D_B2	D	Peptide013	Protein04	Gene04	0	3.799
+S24_D_B2	D	Peptide014	Protein04	Gene04	0	
+S24_D_B2	D	Peptide015	Protein04	Gene04	0	6.867
+S24_D_B2	D	Peptide016	Protein04	Gene04	0	
+S24_D_B2	D	Peptide017	Protein05	Gene05	0	11.854
+S24_D_B2	D	Peptide018	Protein05	Gene05	0	
+S24_D_B2	D	Peptide019	Protein05	Gene05	0	
+S24_D_B2	D	Peptide020	Protein05	Gene05	0	
+S24_D_B2	D	Peptide021	Protein06	Gene06	0	14.062
+S24_D_B2	D	Peptide022	Protein06	Gene06	0	11.459
+S24_D_B2	D	Peptide023	Protein06	Gene06	0	22.452
+S24_D_B2	D	Peptide024	Protein06	Gene06	0	
+S24_D_B2	D	Peptide025	Protein07	Gene07	0	
+S24_D_B2	D	Peptide026	Protein07	Gene07	0	
+S24_D_B2	D	Peptide027	Protein07	Gene07	0	
+S24_D_B2	D	Peptide028	Protein07	Gene07	0	19.903
+S24_D_B2	D	Peptide029	Protein08	Gene08	0	29.105
+S24_D_B2	D	Peptide030	Protein08	Gene08	0	
+S24_D_B2	D	Peptide031	Protein08	Gene08	0	21.395
+S24_D_B2	D	Peptide032	Protein08	Gene08	0	23.633
+S24_D_B2	D	Peptide033	Protein09	Gene09	0	61.235
+S24_D_B2	D	Peptide034	Protein09	Gene09	0	46.162
+S24_D_B2	D	Peptide035	Protein09	Gene09	0	26.978
+S24_D_B2	D	Peptide036	Protein09	Gene09	0	24.861
+S24_D_B2	D	Peptide037	Protein10	Gene10	0	64.628
+S24_D_B2	D	Peptide038	Protein10	Gene10	0	
+S24_D_B2	D	Peptide039	Protein10	Gene10	0	39.736
+S24_D_B2	D	Peptide040	Protein10	Gene10	0	61.272
+S24_D_B2	D	Peptide041	Protein11	Gene11	0	29.129
+S24_D_B2	D	Peptide042	Protein11	Gene11	0	
+S24_D_B2	D	Peptide043	Protein11	Gene11	0	35.869
+S24_D_B2	D	Peptide044	Protein11	Gene11	0	47.754
+S24_D_B2	D	Peptide045	Protein12	Gene12	0	
+S24_D_B2	D	Peptide046	Protein12	Gene12	0	41.801
+S24_D_B2	D	Peptide047	Protein12	Gene12	0	70.595
+S24_D_B2	D	Peptide048	Protein12	Gene12	0	63.341
+S24_D_B2	D	Peptide049	Protein13	Gene13	0	68.081
+S24_D_B2	D	Peptide050	Protein13	Gene13	0	32.166
+S24_D_B2	D	Peptide051	Protein13	Gene13	0	72.02
+S24_D_B2	D	Peptide052	Protein13	Gene13	0	
+S24_D_B2	D	Peptide053	Protein14	Gene14	0	
+S24_D_B2	D	Peptide054	Protein14	Gene14	0	112.869
+S24_D_B2	D	Peptide055	Protein14	Gene14	0	150.382
+S24_D_B2	D	Peptide056	Protein14	Gene14	0	78.424
+S24_D_B2	D	Peptide057	Protein15	Gene15	0	71.843
+S24_D_B2	D	Peptide058	Protein15	Gene15	0	87.877
+S24_D_B2	D	Peptide059	Protein15	Gene15	0	142.171
+S24_D_B2	D	Peptide060	Protein15	Gene15	0	103.718
+S24_D_B2	D	Peptide061	Protein16	Gene16	0	96.867
+S24_D_B2	D	Peptide062	Protein16	Gene16	0	119.249
+S24_D_B2	D	Peptide063	Protein16	Gene16	0	226.359
+S24_D_B2	D	Peptide064	Protein16	Gene16	0	92.959
+S24_D_B2	D	Peptide065	Protein17	Gene17	0	126.698
+S24_D_B2	D	Peptide066	Protein17	Gene17	0	98.295
+S24_D_B2	D	Peptide067	Protein17	Gene17	0	409.177
+S24_D_B2	D	Peptide068	Protein17	Gene17	0	140.099
+S24_D_B2	D	Peptide069	Protein18	Gene18	0	262.939
+S24_D_B2	D	Peptide070	Protein18	Gene18	0	193.811
+S24_D_B2	D	Peptide071	Protein18	Gene18	0	187.578
+S24_D_B2	D	Peptide072	Protein18	Gene18	0	
+S24_D_B2	D	Peptide073	Protein19	Gene19	0	
+S24_D_B2	D	Peptide074	Protein19	Gene19	0	417.009
+S24_D_B2	D	Peptide075	Protein19	Gene19	0	327.501
+S24_D_B2	D	Peptide076	Protein19	Gene19	0	270.462
+S24_D_B2	D	Peptide077	Protein20	Gene20	0	179.081
+S24_D_B2	D	Peptide078	Protein20	Gene20	0	243.939
+S24_D_B2	D	Peptide079	Protein20	Gene20	0	469.469
+S24_D_B2	D	Peptide080	Protein20	Gene20	0	220.882
+S24_D_B2	D	Peptide081	Protein21	Gene21	0	278.498
+S24_D_B2	D	Peptide082	Protein21	Gene21	0	517.48
+S24_D_B2	D	Peptide083	Protein21	Gene21	0	463.069
+S24_D_B2	D	Peptide084	Protein21	Gene21	0	325.618
+S24_D_B2	D	Peptide085	Protein22	Gene22	0	878.835
+S24_D_B2	D	Peptide086	Protein22	Gene22	0	284.883
+S24_D_B2	D	Peptide087	Protein22	Gene22	0	890.765
+S24_D_B2	D	Peptide088	Protein22	Gene22	0	733.578
+S24_D_B2	D	Peptide089	Protein23	Gene23	0	231.131
+S24_D_B2	D	Peptide090	Protein23	Gene23	0	668.145
+S24_D_B2	D	Peptide091	Protein23	Gene23	0	863.075
+S24_D_B2	D	Peptide092	Protein23	Gene23	0	470.655
+S24_D_B2	D	Peptide093	Protein24	Gene24	0	688.801
+S24_D_B2	D	Peptide094	Protein24	Gene24	0	372.486
+S24_D_B2	D	Peptide095	Protein24	Gene24	0	530.577
+S24_D_B2	D	Peptide096	Protein24	Gene24	0	866.363
+S24_D_B2	D	Peptide097	Protein25	Gene25	0	968.957
+S24_D_B2	D	Peptide098	Protein25	Gene25	0	887.859
+S24_D_B2	D	Peptide099	Protein25	Gene25	0	701.614
+S24_D_B2	D	Peptide100	Protein25	Gene25	0	1310.853
+S25_PB_B1	PB	Peptide001	Protein01	Gene01	0	12.407
+S25_PB_B1	PB	Peptide002	Protein01	Gene01	0	12.787
+S25_PB_B1	PB	Peptide003	Protein01	Gene01	0	12.948
+S25_PB_B1	PB	Peptide004	Protein01	Gene01	0	14.015
+S25_PB_B1	PB	Peptide005	Protein02	Gene02	0	13.709
+S25_PB_B1	PB	Peptide006	Protein02	Gene02	0	14.655
+S25_PB_B1	PB	Peptide007	Protein02	Gene02	0	15.592
+S25_PB_B1	PB	Peptide008	Protein02	Gene02	0	15.301
+S25_PB_B1	PB	Peptide009	Protein03	Gene03	0	15.061
+S25_PB_B1	PB	Peptide010	Protein03	Gene03	0	13.464
+S25_PB_B1	PB	Peptide011	Protein03	Gene03	0	14.645
+S25_PB_B1	PB	Peptide012	Protein03	Gene03	0	13.067
+S25_PB_B1	PB	Peptide013	Protein04	Gene04	0	13.799
+S25_PB_B1	PB	Peptide014	Protein04	Gene04	0	
+S25_PB_B1	PB	Peptide015	Protein04	Gene04	0	16.867
+S25_PB_B1	PB	Peptide016	Protein04	Gene04	0	17.043
+S25_PB_B1	PB	Peptide017	Protein05	Gene05	0	15.578
+S25_PB_B1	PB	Peptide018	Protein05	Gene05	0	15.413
+S25_PB_B1	PB	Peptide019	Protein05	Gene05	0	16
+S25_PB_B1	PB	Peptide020	Protein05	Gene05	0	19.915
+S25_PB_B1	PB	Peptide021	Protein06	Gene06	0	16.797
+S25_PB_B1	PB	Peptide022	Protein06	Gene06	0	17.085
+S25_PB_B1	PB	Peptide023	Protein06	Gene06	0	17.402
+S25_PB_B1	PB	Peptide024	Protein06	Gene06	0	21.447
+S25_PB_B1	PB	Peptide025	Protein07	Gene07	0	20.567
+S25_PB_B1	PB	Peptide026	Protein07	Gene07	0	21.512
+S25_PB_B1	PB	Peptide027	Protein07	Gene07	0	20.39
+S25_PB_B1	PB	Peptide028	Protein07	Gene07	0	17.819
+S25_PB_B1	PB	Peptide029	Protein08	Gene08	0	
+S25_PB_B1	PB	Peptide030	Protein08	Gene08	0	21
+S25_PB_B1	PB	Peptide031	Protein08	Gene08	0	20.235
+S25_PB_B1	PB	Peptide032	Protein08	Gene08	0	21.472
+S25_PB_B1	PB	Peptide033	Protein09	Gene09	0	23.314
+S25_PB_B1	PB	Peptide034	Protein09	Gene09	0	20.29
+S25_PB_B1	PB	Peptide035	Protein09	Gene09	0	21.64
+S25_PB_B1	PB	Peptide036	Protein09	Gene09	0	23.91
+S25_PB_B1	PB	Peptide037	Protein10	Gene10	0	23.355
+S25_PB_B1	PB	Peptide038	Protein10	Gene10	0	33.677
+S25_PB_B1	PB	Peptide039	Protein10	Gene10	0	22.314
+S25_PB_B1	PB	Peptide040	Protein10	Gene10	0	
+S25_PB_B1	PB	Peptide041	Protein11	Gene11	0	23.353
+S25_PB_B1	PB	Peptide042	Protein11	Gene11	0	29.981
+S25_PB_B1	PB	Peptide043	Protein11	Gene11	0	26.305
+S25_PB_B1	PB	Peptide044	Protein11	Gene11	0	31.202
+S25_PB_B1	PB	Peptide045	Protein12	Gene12	0	28.426
+S25_PB_B1	PB	Peptide046	Protein12	Gene12	0	33.122
+S25_PB_B1	PB	Peptide047	Protein12	Gene12	0	24.995
+S25_PB_B1	PB	Peptide048	Protein12	Gene12	0	37.636
+S25_PB_B1	PB	Peptide049	Protein13	Gene13	0	47.714
+S25_PB_B1	PB	Peptide050	Protein13	Gene13	0	30.987
+S25_PB_B1	PB	Peptide051	Protein13	Gene13	0	44.522
+S25_PB_B1	PB	Peptide052	Protein13	Gene13	0	40.939
+S25_PB_B1	PB	Peptide053	Protein14	Gene14	0	54.722
+S25_PB_B1	PB	Peptide054	Protein14	Gene14	0	58.217
+S25_PB_B1	PB	Peptide055	Protein14	Gene14	0	50.827
+S25_PB_B1	PB	Peptide056	Protein14	Gene14	0	52.891
+S25_PB_B1	PB	Peptide057	Protein15	Gene15	0	64.75
+S25_PB_B1	PB	Peptide058	Protein15	Gene15	0	60.537
+S25_PB_B1	PB	Peptide059	Protein15	Gene15	0	39.672
+S25_PB_B1	PB	Peptide060	Protein15	Gene15	0	53.151
+S25_PB_B1	PB	Peptide061	Protein16	Gene16	0	70.432
+S25_PB_B1	PB	Peptide062	Protein16	Gene16	0	78.632
+S25_PB_B1	PB	Peptide063	Protein16	Gene16	0	99.092
+S25_PB_B1	PB	Peptide064	Protein16	Gene16	0	73.118
+S25_PB_B1	PB	Peptide065	Protein17	Gene17	0	55.597
+S25_PB_B1	PB	Peptide066	Protein17	Gene17	0	77.319
+S25_PB_B1	PB	Peptide067	Protein17	Gene17	0	
+S25_PB_B1	PB	Peptide068	Protein17	Gene17	0	92.797
+S25_PB_B1	PB	Peptide069	Protein18	Gene18	0	68.688
+S25_PB_B1	PB	Peptide070	Protein18	Gene18	0	97.465
+S25_PB_B1	PB	Peptide071	Protein18	Gene18	0	84.892
+S25_PB_B1	PB	Peptide072	Protein18	Gene18	0	99.156
+S25_PB_B1	PB	Peptide073	Protein19	Gene19	0	99.009
+S25_PB_B1	PB	Peptide074	Protein19	Gene19	0	95.757
+S25_PB_B1	PB	Peptide075	Protein19	Gene19	0	121.755
+S25_PB_B1	PB	Peptide076	Protein19	Gene19	0	
+S25_PB_B1	PB	Peptide077	Protein20	Gene20	0	164.559
+S25_PB_B1	PB	Peptide078	Protein20	Gene20	0	138.195
+S25_PB_B1	PB	Peptide079	Protein20	Gene20	0	157.161
+S25_PB_B1	PB	Peptide080	Protein20	Gene20	0	185.974
+S25_PB_B1	PB	Peptide081	Protein21	Gene21	0	152.256
+S25_PB_B1	PB	Peptide082	Protein21	Gene21	0	177.787
+S25_PB_B1	PB	Peptide083	Protein21	Gene21	0	201.857
+S25_PB_B1	PB	Peptide084	Protein21	Gene21	0	167.237
+S25_PB_B1	PB	Peptide085	Protein22	Gene22	0	184.941
+S25_PB_B1	PB	Peptide086	Protein22	Gene22	0	154.167
+S25_PB_B1	PB	Peptide087	Protein22	Gene22	0	198.955
+S25_PB_B1	PB	Peptide088	Protein22	Gene22	0	260.092
+S25_PB_B1	PB	Peptide089	Protein23	Gene23	0	239.634
+S25_PB_B1	PB	Peptide090	Protein23	Gene23	0	258.181
+S25_PB_B1	PB	Peptide091	Protein23	Gene23	0	367.607
+S25_PB_B1	PB	Peptide092	Protein23	Gene23	0	322.295
+S25_PB_B1	PB	Peptide093	Protein24	Gene24	0	358.959
+S25_PB_B1	PB	Peptide094	Protein24	Gene24	0	312.072
+S25_PB_B1	PB	Peptide095	Protein24	Gene24	0	354.769
+S25_PB_B1	PB	Peptide096	Protein24	Gene24	0	386.883
+S25_PB_B1	PB	Peptide097	Protein25	Gene25	0	343.558
+S25_PB_B1	PB	Peptide098	Protein25	Gene25	0	377.783
+S25_PB_B1	PB	Peptide099	Protein25	Gene25	0	402.635
+S25_PB_B1	PB	Peptide100	Protein25	Gene25	0	507.921
+S26_PB_B2	PB	Peptide001	Protein01	Gene01	0	7.407
+S26_PB_B2	PB	Peptide002	Protein01	Gene01	0	7.787
+S26_PB_B2	PB	Peptide003	Protein01	Gene01	0	
+S26_PB_B2	PB	Peptide004	Protein01	Gene01	0	9.015
+S26_PB_B2	PB	Peptide005	Protein02	Gene02	0	8.709
+S26_PB_B2	PB	Peptide006	Protein02	Gene02	0	9.655
+S26_PB_B2	PB	Peptide007	Protein02	Gene02	0	10.592
+S26_PB_B2	PB	Peptide008	Protein02	Gene02	0	10.301
+S26_PB_B2	PB	Peptide009	Protein03	Gene03	0	10.061
+S26_PB_B2	PB	Peptide010	Protein03	Gene03	0	8.464
+S26_PB_B2	PB	Peptide011	Protein03	Gene03	0	
+S26_PB_B2	PB	Peptide012	Protein03	Gene03	0	8.067
+S26_PB_B2	PB	Peptide013	Protein04	Gene04	0	8.799
+S26_PB_B2	PB	Peptide014	Protein04	Gene04	0	10.648
+S26_PB_B2	PB	Peptide015	Protein04	Gene04	0	11.867
+S26_PB_B2	PB	Peptide016	Protein04	Gene04	0	12.043
+S26_PB_B2	PB	Peptide017	Protein05	Gene05	0	10.578
+S26_PB_B2	PB	Peptide018	Protein05	Gene05	0	10.413
+S26_PB_B2	PB	Peptide019	Protein05	Gene05	0	11
+S26_PB_B2	PB	Peptide020	Protein05	Gene05	0	14.915
+S26_PB_B2	PB	Peptide021	Protein06	Gene06	0	11.797
+S26_PB_B2	PB	Peptide022	Protein06	Gene06	0	12.085
+S26_PB_B2	PB	Peptide023	Protein06	Gene06	0	12.402
+S26_PB_B2	PB	Peptide024	Protein06	Gene06	0	16.447
+S26_PB_B2	PB	Peptide025	Protein07	Gene07	0	15.567
+S26_PB_B2	PB	Peptide026	Protein07	Gene07	0	16.512
+S26_PB_B2	PB	Peptide027	Protein07	Gene07	0	15.39
+S26_PB_B2	PB	Peptide028	Protein07	Gene07	0	12.819
+S26_PB_B2	PB	Peptide029	Protein08	Gene08	0	12.207
+S26_PB_B2	PB	Peptide030	Protein08	Gene08	0	16
+S26_PB_B2	PB	Peptide031	Protein08	Gene08	0	15.235
+S26_PB_B2	PB	Peptide032	Protein08	Gene08	0	16.472
+S26_PB_B2	PB	Peptide033	Protein09	Gene09	0	18.314
+S26_PB_B2	PB	Peptide034	Protein09	Gene09	0	15.29
+S26_PB_B2	PB	Peptide035	Protein09	Gene09	0	16.64
+S26_PB_B2	PB	Peptide036	Protein09	Gene09	0	18.91
+S26_PB_B2	PB	Peptide037	Protein10	Gene10	0	18.355
+S26_PB_B2	PB	Peptide038	Protein10	Gene10	0	28.677
+S26_PB_B2	PB	Peptide039	Protein10	Gene10	0	17.314
+S26_PB_B2	PB	Peptide040	Protein10	Gene10	0	19.62
+S26_PB_B2	PB	Peptide041	Protein11	Gene11	0	18.353
+S26_PB_B2	PB	Peptide042	Protein11	Gene11	0	24.981
+S26_PB_B2	PB	Peptide043	Protein11	Gene11	0	
+S26_PB_B2	PB	Peptide044	Protein11	Gene11	0	26.202
+S26_PB_B2	PB	Peptide045	Protein12	Gene12	0	23.426
+S26_PB_B2	PB	Peptide046	Protein12	Gene12	0	28.122
+S26_PB_B2	PB	Peptide047	Protein12	Gene12	0	19.995
+S26_PB_B2	PB	Peptide048	Protein12	Gene12	0	32.636
+S26_PB_B2	PB	Peptide049	Protein13	Gene13	0	42.714
+S26_PB_B2	PB	Peptide050	Protein13	Gene13	0	25.987
+S26_PB_B2	PB	Peptide051	Protein13	Gene13	0	39.522
+S26_PB_B2	PB	Peptide052	Protein13	Gene13	0	35.939
+S26_PB_B2	PB	Peptide053	Protein14	Gene14	0	49.722
+S26_PB_B2	PB	Peptide054	Protein14	Gene14	0	53.217
+S26_PB_B2	PB	Peptide055	Protein14	Gene14	0	45.827
+S26_PB_B2	PB	Peptide056	Protein14	Gene14	0	47.891
+S26_PB_B2	PB	Peptide057	Protein15	Gene15	0	59.75
+S26_PB_B2	PB	Peptide058	Protein15	Gene15	0	55.537
+S26_PB_B2	PB	Peptide059	Protein15	Gene15	0	34.672
+S26_PB_B2	PB	Peptide060	Protein15	Gene15	0	48.151
+S26_PB_B2	PB	Peptide061	Protein16	Gene16	0	65.432
+S26_PB_B2	PB	Peptide062	Protein16	Gene16	0	73.632
+S26_PB_B2	PB	Peptide063	Protein16	Gene16	0	94.092
+S26_PB_B2	PB	Peptide064	Protein16	Gene16	0	68.118
+S26_PB_B2	PB	Peptide065	Protein17	Gene17	0	50.597
+S26_PB_B2	PB	Peptide066	Protein17	Gene17	0	72.319
+S26_PB_B2	PB	Peptide067	Protein17	Gene17	0	100.269
+S26_PB_B2	PB	Peptide068	Protein17	Gene17	0	87.797
+S26_PB_B2	PB	Peptide069	Protein18	Gene18	0	63.688
+S26_PB_B2	PB	Peptide070	Protein18	Gene18	0	92.465
+S26_PB_B2	PB	Peptide071	Protein18	Gene18	0	79.892
+S26_PB_B2	PB	Peptide072	Protein18	Gene18	0	94.156
+S26_PB_B2	PB	Peptide073	Protein19	Gene19	0	94.009
+S26_PB_B2	PB	Peptide074	Protein19	Gene19	0	90.757
+S26_PB_B2	PB	Peptide075	Protein19	Gene19	0	116.755
+S26_PB_B2	PB	Peptide076	Protein19	Gene19	0	183.103
+S26_PB_B2	PB	Peptide077	Protein20	Gene20	0	159.559
+S26_PB_B2	PB	Peptide078	Protein20	Gene20	0	133.195
+S26_PB_B2	PB	Peptide079	Protein20	Gene20	0	152.161
+S26_PB_B2	PB	Peptide080	Protein20	Gene20	0	180.974
+S26_PB_B2	PB	Peptide081	Protein21	Gene21	0	147.256
+S26_PB_B2	PB	Peptide082	Protein21	Gene21	0	172.787
+S26_PB_B2	PB	Peptide083	Protein21	Gene21	0	196.857
+S26_PB_B2	PB	Peptide084	Protein21	Gene21	0	162.237
+S26_PB_B2	PB	Peptide085	Protein22	Gene22	0	179.941
+S26_PB_B2	PB	Peptide086	Protein22	Gene22	0	149.167
+S26_PB_B2	PB	Peptide087	Protein22	Gene22	0	193.955
+S26_PB_B2	PB	Peptide088	Protein22	Gene22	0	255.092
+S26_PB_B2	PB	Peptide089	Protein23	Gene23	0	234.634
+S26_PB_B2	PB	Peptide090	Protein23	Gene23	0	253.181
+S26_PB_B2	PB	Peptide091	Protein23	Gene23	0	362.607
+S26_PB_B2	PB	Peptide092	Protein23	Gene23	0	317.295
+S26_PB_B2	PB	Peptide093	Protein24	Gene24	0	353.959
+S26_PB_B2	PB	Peptide094	Protein24	Gene24	0	307.072
+S26_PB_B2	PB	Peptide095	Protein24	Gene24	0	349.769
+S26_PB_B2	PB	Peptide096	Protein24	Gene24	0	
+S26_PB_B2	PB	Peptide097	Protein25	Gene25	0	338.558
+S26_PB_B2	PB	Peptide098	Protein25	Gene25	0	372.783
+S26_PB_B2	PB	Peptide099	Protein25	Gene25	0	
+S26_PB_B2	PB	Peptide100	Protein25	Gene25	0	502.921
