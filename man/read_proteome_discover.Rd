@@ -18,7 +18,6 @@ tidy \code{data.table} with
 \item "EG.PrecursorId",
 \item "PG.ProteinAccessions",
 \item "EG.Qvalue",
-\item "EG.IsImputed",
 \item "Sample"
 \item "Batch"
 }

@@ -11,7 +11,6 @@
 #' - "EG.PrecursorId",
 #' - "PG.ProteinAccessions",
 #' - "EG.Qvalue",
-#' - "EG.IsImputed",
 #' - "Sample"
 #' - "Batch"
 #'
@@ -27,7 +26,6 @@ read_proteome_discover <- function(filename, re_condition) {
 
   tidy <- .pivot_pd_longer(raw) |>
     fmutate(
-      "EG.IsImputed" = FALSE,
       "Sample" = R.FileName,
       "Group" = stringi::stri_replace_all_regex(
         stringi::stri_extract_first_regex(Sample, re_condition),
@@ -47,7 +45,6 @@ read_proteome_discover <- function(filename, re_condition) {
       "Group",
       "EG.PrecursorId",
       "PG.ProteinAccessions",
-      "EG.IsImputed",
       "EG.Qvalue",
       "EG.TotalQuantity"
     )
