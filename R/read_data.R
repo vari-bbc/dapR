@@ -87,7 +87,7 @@ read_data <- function(
     res$Group <- factor(res$Group, levels = group_order)
   }
 
-  # PROCESS SAMEPLE ID
+  # PROCESS SAMPLE ID
   if (!is.null(re_sample_id)) {
     res$SampleID <- stringi::stri_extract_first_regex(res$Sample, re_sample_id)
   }
