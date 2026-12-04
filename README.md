@@ -1,5 +1,9 @@
 # dapR
 
+<!-- badges: start -->
+[![R-CMD-check](https://github.com/vari-bbc/dapR/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/vari-bbc/dapR/actions/workflows/R-CMD-check.yaml)
+<!-- badges: end -->
+
 Differential abundance of peptides and proteins with
 R/[limpa](https://bioconductor.org/packages/release/bioc/html/limpa.html).
 
