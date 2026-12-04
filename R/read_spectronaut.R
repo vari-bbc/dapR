@@ -14,7 +14,6 @@
 #' - "Sample": filename of the raw data used to uniquely identify a sample (from `R.FileName`)
 #' - "Group": The `R.Condition` column
 #' - "EG.PrecursorId"
-#' - "PG.ProteinAccessions"
 #' - "PG.Genes"
 #' - "PG.ProteinAccessions": Protein Accessions,
 #' - "EG.TotalQuantity": intensities

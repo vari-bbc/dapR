@@ -19,7 +19,6 @@ tidy \code{data.table} with
 \item "Sample": filename of the raw data used to uniquely identify a sample (from \code{R.FileName})
 \item "Group": The \code{R.Condition} column
 \item "EG.PrecursorId"
-\item "PG.ProteinAccessions"
 \item "PG.Genes"
 \item "PG.ProteinAccessions": Protein Accessions,
 \item "EG.TotalQuantity": intensities
