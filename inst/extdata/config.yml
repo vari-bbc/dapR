@@ -49,7 +49,7 @@ analysis:
     # reference: "N2-Eluent"
   contrasts:
     - "A - B"                   # must have a space surrounding the '-'
-    # - "(A - B) - (C - D)"     # for delta-delta contrasts
+    - "(A - B) - (C - D)"     # for delta-delta contrasts
   blocking_variable: "batch variable goes here"
   blank_fold_change_threshold: 3
   treat_fold_change_threshold: 1.25

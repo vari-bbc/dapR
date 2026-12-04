@@ -45,7 +45,9 @@ validate_config <- function(config) {
   info("Data is {.strong {ifelse(analysis$batched, '', 'not ')}batched}")
   info("Data is {.strong {ifelse(analysis$paired, '', 'not ')}paired}")
   if (analysis$batched && analysis$paired) {
-    cli::cli_abort("This workflow does not support both batched and paired design")
+    cli::cli_abort(
+      "This workflow does not support both batched and paired design"
+    )
   }
 
   h2("Samples")
@@ -61,7 +63,10 @@ validate_config <- function(config) {
 
   h3("Filtering thresholds")
   analysis <- config$analysis
-  thresholds <- analysis[c("blank_fold_change_threshold", "treat_fold_change_threshold")]
+  thresholds <- analysis[c(
+    "blank_fold_change_threshold",
+    "treat_fold_change_threshold"
+  )]
   check_values(thresholds, "Threshold")
   info("Using a blank fold change threshold of {.val {thresholds[[1]]}}")
   info("Using a treat fold change threshold of {.val {thresholds[[2]]}}")
@@ -150,7 +155,11 @@ check_contrasts <- function(contrasts, print = TRUE) {
     strsplit(contrasts, " - ", fixed = TRUE)
   ))
 
-  contrasts[del_del] <- paste(contrasts[del_del], cli::col_yellow("Δ-Δ"))
+  # print delta-delta ask greek symbols with ascii code
+  contrasts[del_del] <- paste(
+    contrasts[del_del],
+    cli::col_yellow("\u0394-\u0394")
+  )
   cli::cli_ul(contrasts)
   cli::cat_line()
 }
@@ -165,6 +174,8 @@ check_contrasts <- function(contrasts, print = TRUE) {
 check_values <- function(values, config_field) {
   missing <- vapply(values, is.null, FUN.VALUE = logical(1), USE.NAMES = TRUE)
   if (any(missing)) {
-    cli::cli_abort(c("{.field {config_field}} not specifed: {.val {names(values[missing])}}"))
+    cli::cli_abort(c(
+      "{.field {config_field}} not specifed: {.val {names(values[missing])}}"
+    ))
   }
 }
