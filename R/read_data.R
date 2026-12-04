@@ -9,7 +9,7 @@
 #'
 #' @param filename File path to Spectronaut or Proteome Discover data
 #' @param type The proteomics software used to produce the input data
-#' `"spectronaut"` or `"Proteome Discover"`
+#' `"Spectronaut"` or `"Proteome Discover"`
 #' @param is_batched Whether there are batches in the data
 #' @param re_batch Regular expression used to extract batch identifier
 #' @param re_condition Regular expression used to extract condition identifier

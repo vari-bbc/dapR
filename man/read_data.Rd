@@ -19,7 +19,7 @@ read_data(
 \item{filename}{File path to Spectronaut or Proteome Discover data}
 
 \item{type}{The proteomics software used to produce the input data
-\code{"spectronaut"} or \code{"Proteome Discover"}}
+\code{"Spectronaut"} or \code{"Proteome Discover"}}
 
 \item{is_batched}{Whether there are batches in the data}
 
