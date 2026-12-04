@@ -9,7 +9,7 @@ check_values(values, config_field)
 \arguments{
 \item{values}{A named list of config fields}
 
-\item{field}{The field name used in the error message}
+\item{config_field}{The field name used in the error message}
 }
 \value{
 None, provides errors if null

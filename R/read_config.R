@@ -167,7 +167,7 @@ check_contrasts <- function(contrasts, print = TRUE) {
 #' Check that input list elements not null
 #'
 #' @param values A named list of config fields
-#' @param field The field name used in the error message
+#' @param config_field The field name used in the error message
 #'
 #' @return None, provides errors if null
 #' @keywords internal
