@@ -31,7 +31,7 @@ read_proteome_discover <- function(filename, re_condition) {
       "Sample" = R.FileName,
       "Group" = stringi::stri_replace_all_regex(
         stringi::stri_extract_first_regex(Sample, re_condition),
-        "[^A-Za-z1-9]+",
+        "[^A-Za-z0-9]+",
         "_"
       ),
       "EG.TotalQuantity" = log2(EG.TotalQuantity)
