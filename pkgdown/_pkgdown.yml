@@ -1,0 +1,56 @@
+url: https://vari-bbc.github.io/dapR
+template:
+  bootstrap: 5
+  light-switch: true
+  math-rendering: mathjax
+  bslib:
+    code_font: [ "monospace" ]
+
+navbar:
+  structure:
+    right: [search, github, lightswitch]
+
+sidebar:
+  structure: [links, license, community, citation, authors, dev]
+
+reference:
+  - title: Config import
+    contents:
+      - read_config
+      - validate_config
+  - title: Data import
+    contents:
+      - read_data
+      - read_spectronaut
+      - read_proteome_discover
+      - make_elist
+  - title: QC
+    contents:
+      - filter_blanks
+      - get_blank_drop_table
+      - drop_blank_filtered
+      - get_zero_var_rows
+      - filter_zero_var
+      - count_annotations
+      - get_annotation_table
+      - plot_annotations
+      - get_median_by_condition
+      - plot_median_by_condition
+  - subtitle: PCA
+    contents:
+      - get_pca
+      - plot_pca
+  - title: Modelling
+    contents:
+      - get_dpc
+      - get_diff_abundance
+      - annotate_results
+      - annotate_sig
+  - title: Plotting
+    contents:
+      - get_volcano_data
+      - plot_abundance_heatmap
+      - plot_volcano
+      - plot_all_volcanoes
+      - get_annotation_colors
+      - volcano_plotter
