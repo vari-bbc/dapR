@@ -7,6 +7,8 @@ Authors@R: c(person("James", "Eapen", , "james.eapen@vai.org", role = c("aut", "
 Description: An analysis pipeline to get differential abundance of peptides or proteins
              from proteomics data with limpa. Provides functions for QC and blank
              filtering. Model fitting is done with limpa and results may be plotted as volcano plots.
+URL: https://vari-bbc.github.io/dapR, https://github.com/vari-bbc/dapR
+BugReports: https://github.com/vari-bbc/dapR/issues
 Depends:
   R (>= 4.6)
 Imports:
