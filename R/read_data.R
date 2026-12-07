@@ -40,7 +40,9 @@ read_data <- function(
   stopifnot(
     "Please specify whether data contains batches with `is_batched`" = !is.null(is_batched) & is.logical(is_batched)
   )
-  stopifnot("Please specify batch regex with `re_batch`" = !is.null(re_batch))
+  if (is_batched && is.null(re_batch)) {
+    cli::cli_abort("Please specify batch regex with `re_batch`")
+  }
 
   res <- switch(
     type,
