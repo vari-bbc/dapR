@@ -2,7 +2,7 @@
 % Please edit documentation in R/plot_volcano.R
 \name{volcano_plotter}
 \alias{volcano_plotter}
-\title{Volcano plot}
+\title{Volcano plotter}
 \usage{
 volcano_plotter(
   pd,
@@ -34,6 +34,6 @@ generation p-value (\code{"sgpv"})}
 Volcano ggplot
 }
 \description{
-Volcano plot
+Volcano plotter
 }
 \keyword{internal}

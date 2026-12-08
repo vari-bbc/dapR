@@ -1,5 +1,9 @@
 #' Plot volcano for a single contrast
 #'
+#' Uses the annotated gene columns as point labels. If unavailable it falls
+#' back and looks for genes ("PG.Genes") or protein labels
+#' ("PG.ProteinAccessions") from the raw data.
+#'
 #' @param top_table The `topTable` results from `pAdjustData()`
 #' @param contrast Contrast to plot
 #' @param sig_det The method to use to determine significance: p-value <
@@ -70,7 +74,7 @@ annotate_sig <- function(logFC, p_val, fdr_threshold, sig_det = c("fdr", "sgpv")
   )
 }
 
-#' Volcano plot
+#' Volcano plotter
 #'
 #' @param pd Plot data produced by `volcano_data()`
 #' @param alpha_level Significance cutoff level
@@ -105,7 +109,10 @@ volcano_plotter <- function(
   sig_det <- match.arg(sig_det)
   sig_det_col <- switch(sig_det, "fdr" = "adj.P.Val", "sgpv" = "sg.P.Val")
 
-  gene <- Direction <- NULL
+  Direction <- NULL
+
+  # if the gene annotation isn't available, try to use the protein or genes from the data
+  label_col <- identify_label_col(pd)
 
   ggplot(
     pd,
@@ -113,13 +120,13 @@ volcano_plotter <- function(
       x = .data$logFC,
       y = -log10(.data$adj.P.Val),
       color = .data$Direction,
-      label = .data$gene
+      label = .data[[label_col]]
     )
   ) +
     geom_point(size = point_size) +
     geom_text_repel(
-      data = pd[!is.na(gene) & Direction != "NS"],
-      aes(label = .data$gene),
+      data = pd[!is.na(label_col) & Direction != "NS"],
+      aes(label = .data[[label_col]]),
       show.legend = FALSE,
       max.overlaps = 10,
       size = 4
@@ -135,6 +142,24 @@ volcano_plotter <- function(
     ) +
     theme(legend.position = "top")
 }
+
+# Get the column to use for labels depending on whats available: annotated
+# genes, genes from input data, protein protein accessions from input data
+identify_label_col <- function(pd, avail) {
+  avail_cols <- colnames(pd)
+  label_col <- "gene"
+  if ("gene" %notin% avail_cols) {
+    cli::cli_alert_danger("{.val gene} column not found in the data.")
+    fallback_cols <- c("PG.Genes", "PG.ProteinAccessions")
+    label_col <- fallback_cols[fallback_cols %in% avail_cols][1]
+    if (is.na(label_col)) {
+      cli::cli_abort("Data does not contain {.or {.val {fallback_cols}}} columns to fall back on", call = NULL)
+    }
+  }
+  cli::cli_alert_info("Using {.val {label_col}} instead")
+  label_col
+}
+
 
 #' Plot volcanoes for all input contrasts
 #'
