@@ -58,7 +58,13 @@ get_annotation_table <- function(counts) {
     names = "is_unique",
     values = "n_peptides"
   )
-  setnames(peptides_by_unique, c("FALSE", "TRUE"), c("Non-unique peptides", "Unique peptides"))
+
+  # PIVOT created true/false cols from is_unique so need to make informative colnames from TRUE/FALSE of uniqueness
+  colnames(peptides_by_unique) <- vapply(
+    colnames(peptides_by_unique),
+    \(x) switch(x, "FALSE" = "Non-unique peptides", "TRUE" = "Unique peptides", x),
+    FUN.VALUE = character(1)
+  )
   annot_table <- join(peptides_by_unique, counts$n_proteins_by_group, on = c("Sample", "Group"), verbose = FALSE)
   setnames(annot_table, "n_proteins", "Unique proteins")
   annot_table
