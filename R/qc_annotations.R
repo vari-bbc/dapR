@@ -18,16 +18,16 @@ count_annotations <- function(input_data) {
     fmutate(is_unique = !grepl(";", PG.ProteinAccessions, fixed = TRUE))
 
   # get unique counts at each level with full dataset
-  n_peptides_by_unique <- fgroup_by(unique_or_not, c("Sample", "Group", "is_unique")) |>
+  n_by_unique <- fgroup_by(unique_or_not, c("Sample", "Group", "is_unique")) |>
     fsummarise(
       n_peptides = fnunique(EG.PrecursorId),
       n_proteins = fnunique(PG.ProteinAccessions)
     )
 
   # then aggregate the smaller summary within Sample and Group
-  by_group <- fgroup_by(n_peptides_by_unique, c("Sample", "Group"))
+  by_group <- fgroup_by(n_by_unique, c("Sample", "Group"))
   counts_list <- list(
-    n_peptides_by_unique = n_peptides_by_unique,
+    n_by_unique = n_by_unique,
     n_peptides_by_group = fsummarise(by_group, n_peptides = fsum(n_peptides)),
     n_proteins_by_group = fsummarise(by_group, n_proteins = fsum(n_proteins))
   )
@@ -52,7 +52,7 @@ count_annotations <- function(input_data) {
 #' @export
 get_annotation_table <- function(counts) {
   peptides_by_unique <- pivot(
-    counts$n_peptides_by_unique,
+    counts$n_by_unique,
     how = "wider",
     ids = c("Sample", "Group"),
     names = "is_unique",
