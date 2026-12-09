@@ -73,6 +73,9 @@ read_data <- function(
   # BATCHES
   if (is_batched) {
     res$Batch <- stringi::stri_extract_first_regex(res$Sample, re_batch)
+    if (all(is.na(res$Batch))) {
+      cli::cli_warn("The {.val Batch} column is all NA: the batch regex may have failed")
+    }
     setcolorder(res, "Batch", after = "Group")
   } else {
     cli::cli_alert_info("`is_batched` is set to FALSE: batch column will not be populated")
