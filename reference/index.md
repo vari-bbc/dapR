@@ -3,9 +3,8 @@
 ## Config import
 
 - [`read_config()`](https://vari-bbc.github.io/dapR/reference/read_config.md)
+  [`validate_config()`](https://vari-bbc.github.io/dapR/reference/read_config.md)
   : Read and validate the config file
-- [`validate_config()`](https://vari-bbc.github.io/dapR/reference/validate_config.md)
-  : Validate a config
 
 ## Data import
 

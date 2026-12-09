@@ -6,6 +6,8 @@ Read and validate the config file
 
 ``` r
 read_config(yaml_file)
+
+validate_config(config)
 ```
 
 ## Arguments
@@ -13,6 +15,11 @@ read_config(yaml_file)
 - yaml_file:
 
   Path to the yaml config file
+
+- config:
+
+  Named list config from
+  [`yaml::read_yaml()`](https://yaml.r-lib.org/reference/read_yaml.html)
 
 ## Value
 
