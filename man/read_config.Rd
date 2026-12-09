@@ -2,12 +2,17 @@
 % Please edit documentation in R/read_config.R
 \name{read_config}
 \alias{read_config}
+\alias{validate_config}
 \title{Read and validate the config file}
 \usage{
 read_config(yaml_file)
+
+validate_config(config)
 }
 \arguments{
 \item{yaml_file}{Path to the yaml config file}
+
+\item{config}{Named list config from \code{yaml::read_yaml()}}
 }
 \value{
 yaml list object if validated, error if not

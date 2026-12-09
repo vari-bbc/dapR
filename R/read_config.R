@@ -9,11 +9,9 @@ read_config <- function(yaml_file) {
   validate_config(config)
 }
 
-#' Validate a config
+#' @rdname read_config
 #'
 #' @param config Named list config from `yaml::read_yaml()`
-#'
-#' @return yaml list object if validated, error if not
 #' @export
 validate_config <- function(config) {
   info <- cli::cli_alert_info
