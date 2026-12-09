@@ -1,6 +1,6 @@
-# Volcano plot
+# Volcano plotter
 
-Volcano plot
+Volcano plotter
 
 ## Usage
 

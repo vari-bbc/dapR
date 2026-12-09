@@ -1,6 +1,8 @@
 # Plot volcano for a single contrast
 
-Plot volcano for a single contrast
+Uses the annotated gene columns as point labels. If unavailable it falls
+back and looks for genes ("PG.Genes") or protein labels
+("PG.ProteinAccessions") from the raw data.
 
 ## Usage
 

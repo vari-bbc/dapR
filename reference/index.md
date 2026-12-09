@@ -89,4 +89,4 @@
   : Get plot colors for experimental groups with a separate color for
   blanks
 - [`volcano_plotter()`](https://vari-bbc.github.io/dapR/reference/volcano_plotter.md)
-  : Volcano plot
+  : Volcano plotter
