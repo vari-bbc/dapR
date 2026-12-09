@@ -30,6 +30,7 @@ get_pca <- function(elist) {
 #' @param label_by The column (`"Group"` or `"Batch"`) by which to label the points
 #' @param point_size The size of the [`ggplot2::geom_point()`]
 #' @param point_alpha The transparency of the [`ggplot2::geom_point()`]
+#' @param ellipse Whether to draw an ellipse with [`ggplot2::stat_ellipse()`]
 #' @param ellipse_alpha The transparency of the [`ggplot2::stat_ellipse()`]
 #' @param regex_label A regular expression used on the Sample column with
 #' `stringi::stri_extract_first_regex()` to produce labels for the points on
@@ -51,6 +52,7 @@ plot_pca <- function(
   label_by = c("Group", "Batch"),
   point_size = 3,
   point_alpha = 0.8,
+  ellipse = TRUE,
   ellipse_alpha = 0.5,
   regex_label = NULL
 ) {
@@ -81,7 +83,7 @@ plot_pca <- function(
     pal = if (color_by == "Group") pals::tol() else pals::glasbey()
   )
 
-  ggplot(
+  p <- ggplot(
     pd,
     aes(
       x = .data[[xaxis]],
@@ -100,21 +102,26 @@ plot_pca <- function(
       fill = scales::alpha(c("white"), 0.5),
       fontface = 2
     ) +
-    stat_ellipse(
-      aes(fill = .data[[color_by]]),
-      geom = "polygon",
-      na.rm = TRUE,
-      show.legend = FALSE,
-      alpha = ellipse_alpha
-    ) +
     geom_line(aes(y = 0), color = "black") +
     geom_line(aes(x = 0), color = "black") +
     scale_color_manual(values = group_colors) +
-    scale_fill_manual(values = group_colors) +
     labs(
       x = sprintf("%s (%.2f%%)", x, pca$varex[x]),
       y = sprintf("%s (%.2f%%)", y, pca$varex[y]),
       title = sprintf("PCA: %s vs %s", x, y),
       color = color_by
     )
+
+  if (ellipse) {
+    p <- p +
+      stat_ellipse(
+        aes(fill = .data[[color_by]]),
+        geom = "polygon",
+        na.rm = TRUE,
+        show.legend = FALSE,
+        alpha = ellipse_alpha
+      ) +
+      scale_fill_manual(values = group_colors)
+  }
+  p
 }

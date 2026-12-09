@@ -12,6 +12,7 @@ plot_pca(
   label_by = c("Group", "Batch"),
   point_size = 3,
   point_alpha = 0.8,
+  ellipse = TRUE,
   ellipse_alpha = 0.5,
   regex_label = NULL
 )
@@ -28,6 +29,8 @@ plot_pca(
 \item{point_size}{The size of the \code{\link[ggplot2:geom_point]{ggplot2::geom_point()}}}
 
 \item{point_alpha}{The transparency of the \code{\link[ggplot2:geom_point]{ggplot2::geom_point()}}}
+
+\item{ellipse}{Whether to draw an ellipse with \code{\link[ggplot2:stat_ellipse]{ggplot2::stat_ellipse()}}}
 
 \item{ellipse_alpha}{The transparency of the \code{\link[ggplot2:stat_ellipse]{ggplot2::stat_ellipse()}}}
 
