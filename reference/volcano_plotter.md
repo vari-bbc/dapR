@@ -11,6 +11,7 @@ volcano_plotter(
   sig_det = c("fdr", "sgpv"),
   point_colors = c(`Up regulated` = "#276419", `Down regulated` = "#8E0152", NS = "grey"),
   point_size = 2,
+  label_size = 1.5,
   point_alpha = 0.7,
   interactive = FALSE
 )
@@ -40,6 +41,11 @@ volcano_plotter(
 
   Size of the
   [`ggplot2::geom_point()`](https://ggplot2.tidyverse.org/reference/geom_point.html)
+
+- label_size:
+
+  Size of the
+  [`ggrepel::geom_text_repel()`](https://ggrepel.slowkow.com/reference/geom_text_repel.html)
 
 - point_alpha:
 
