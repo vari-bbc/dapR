@@ -27,12 +27,13 @@ get_pca <- function(elist) {
 #' @param pca The PCA and variance explained data from `get_pca()`
 #' @param x,y The principal components (prefixed with "PC") to plot on the X and Y axes
 #' @param color_by The column (`"Group"` or `"Batch"`) by which to color the points (using `aes(fill = ...)`)
+#' @param label_by The column (`"Group"` or `"Batch"`) by which to label the points
 #' @param point_size The size of the [`ggplot2::geom_point()`]
 #' @param point_alpha The transparency of the [`ggplot2::geom_point()`]
 #' @param ellipse_alpha The transparency of the [`ggplot2::stat_ellipse()`]
-#' @param regex_label The regular expression used on the Sample column to
-#' produce labels for the points on the PCA plot. The default behaviour is to
-#' extract the Sample identifier from the Group label to the end of the string.
+#' @param regex_label A regular expression used on the Sample column with
+#' `stringi::stri_extract_first_regex()` to produce labels for the points on
+#' the PCA plot as an alternative to whats specified by `label_by`.
 #'
 #' @returns A named list where `pca` is the PCA data and `varex` which contains
 #' the percent variance explained for each PC.
@@ -47,6 +48,7 @@ plot_pca <- function(
   x = "PC1",
   y = "PC2",
   color_by = c("Group", "Batch"),
+  label_by = c("Group", "Batch"),
   point_size = 3,
   point_alpha = 0.8,
   ellipse_alpha = 0.5,
@@ -59,13 +61,18 @@ plot_pca <- function(
     }
   )
   color_by <- match.arg(color_by)
-  if (color_by == "Batch" && is.null(pca$pca$Batch)) {
+  label_by <- match.arg(label_by)
+
+  if ((color_by == "Batch" || label_by == "Batch") && is.null(pca$pca$Batch)) {
     stop("The data does not contain batches")
   }
 
   pd <- pca$pca
-  regex_label <- regex_label %||% sprintf(".*(%s)", paste(funique(pd[[color_by]]), collapse = "|"))
-  pd <- fmutate(pd, label = gsub(regex_label, "\\1", Sample))
+  pd$label <- pd[[label_by]]
+  if (!is.null(regex_label)) {
+    pd$label <- stringi::stri_extract_first_regex(pd$Sample, regex_label)
+  }
+
   xaxis <- x
   yaxis <- y
   group_colors <- get_annotation_colors(

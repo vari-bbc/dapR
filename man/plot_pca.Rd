@@ -9,6 +9,7 @@ plot_pca(
   x = "PC1",
   y = "PC2",
   color_by = c("Group", "Batch"),
+  label_by = c("Group", "Batch"),
   point_size = 3,
   point_alpha = 0.8,
   ellipse_alpha = 0.5,
@@ -22,15 +23,17 @@ plot_pca(
 
 \item{color_by}{The column (\code{"Group"} or \code{"Batch"}) by which to color the points (using \code{aes(fill = ...)})}
 
+\item{label_by}{The column (\code{"Group"} or \code{"Batch"}) by which to label the points}
+
 \item{point_size}{The size of the \code{\link[ggplot2:geom_point]{ggplot2::geom_point()}}}
 
 \item{point_alpha}{The transparency of the \code{\link[ggplot2:geom_point]{ggplot2::geom_point()}}}
 
 \item{ellipse_alpha}{The transparency of the \code{\link[ggplot2:stat_ellipse]{ggplot2::stat_ellipse()}}}
 
-\item{regex_label}{The regular expression used on the Sample column to
-produce labels for the points on the PCA plot. The default behaviour is to
-extract the Sample identifier from the Group label to the end of the string.}
+\item{regex_label}{A regular expression used on the Sample column with
+\code{stringi::stri_extract_first_regex()} to produce labels for the points on
+the PCA plot as an alternative to whats specified by \code{label_by}.}
 }
 \value{
 A named list where \code{pca} is the PCA data and \code{varex} which contains
