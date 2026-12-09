@@ -38,6 +38,10 @@
 
       Suggests = with pkgs.rPackages; [
         testthat
+        patchwork
+        DT
+        quarto
+        org_Hs_eg_db
         writexl
       ];
 
@@ -51,6 +55,7 @@
       ];
 
       devDeps = with pkgs; [
+        air-formatter
         checkbashisms
         html-tidy
         texliveSmall
