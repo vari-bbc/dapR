@@ -11,8 +11,10 @@ plot_pca(
   x = "PC1",
   y = "PC2",
   color_by = c("Group", "Batch"),
+  label_by = c("Group", "Batch"),
   point_size = 3,
   point_alpha = 0.8,
+  ellipse = TRUE,
   ellipse_alpha = 0.5,
   regex_label = NULL
 )
@@ -35,6 +37,10 @@ plot_pca(
   The column (`"Group"` or `"Batch"`) by which to color the points
   (using `aes(fill = ...)`)
 
+- label_by:
+
+  The column (`"Group"` or `"Batch"`) by which to label the points
+
 - point_size:
 
   The size of the
@@ -45,6 +51,11 @@ plot_pca(
   The transparency of the
   [`ggplot2::geom_point()`](https://ggplot2.tidyverse.org/reference/geom_point.html)
 
+- ellipse:
+
+  Whether to draw an ellipse with
+  [`ggplot2::stat_ellipse()`](https://ggplot2.tidyverse.org/reference/stat_ellipse.html)
+
 - ellipse_alpha:
 
   The transparency of the
@@ -52,9 +63,10 @@ plot_pca(
 
 - regex_label:
 
-  The regular expression used on the Sample column to produce labels for
-  the points on the PCA plot. The default behaviour is to extract the
-  Sample identifier from the Group label to the end of the string.
+  A regular expression used on the Sample column with
+  [`stringi::stri_extract_first_regex()`](https://rdrr.io/pkg/stringi/man/stri_extract.html)
+  to produce labels for the points on the PCA plot as an alternative to
+  whats specified by `label_by`.
 
 ## Value
 
