@@ -10,6 +10,7 @@ volcano_plotter(
   sig_det = c("fdr", "sgpv"),
   point_colors = c(`Up regulated` = "#276419", `Down regulated` = "#8E0152", NS = "grey"),
   point_size = 2,
+  label_size = 1.5,
   point_alpha = 0.7,
   interactive = FALSE
 )
@@ -25,6 +26,8 @@ generation p-value (\code{"sgpv"})}
 \item{point_colors}{Named vector of colors for \code{"Up regulated"}, \code{"Down regulated"}, and \code{"NS"} points}
 
 \item{point_size}{Size of the \code{ggplot2::geom_point()}}
+
+\item{label_size}{Size of the \code{ggrepel::geom_text_repel()}}
 
 \item{point_alpha}{The transparency of the \code{\link[ggplot2:geom_point]{ggplot2::geom_point()}}}
 

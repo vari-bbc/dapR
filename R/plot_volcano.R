@@ -83,6 +83,7 @@ annotate_sig <- function(logFC, p_val, fdr_threshold, sig_det = c("fdr", "sgpv")
 #' @param point_colors Named vector of colors for `"Up regulated"`, `"Down
 #' regulated"`, and `"NS"` points
 #' @param point_size Size of the `ggplot2::geom_point()`
+#' @param label_size Size of the `ggrepel::geom_text_repel()`
 #' @param point_alpha The transparency of the [`ggplot2::geom_point()`]
 #' @param interactive Whether to plot as interactive with `ggiraph::geom_point_interactive()`
 #' @returns Volcano ggplot
@@ -103,6 +104,7 @@ volcano_plotter <- function(
     "NS" = "grey"
   ),
   point_size = 2,
+  label_size = 1.5,
   point_alpha = 0.7,
   interactive = FALSE
 ) {
@@ -129,7 +131,7 @@ volcano_plotter <- function(
       aes(label = .data[[label_col]]),
       show.legend = FALSE,
       max.overlaps = 10,
-      size = 4
+      size = label_size
     ) +
     scale_color_manual(values = point_colors) +
     labs(
