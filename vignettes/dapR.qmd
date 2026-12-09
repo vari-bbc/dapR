@@ -1,0 +1,307 @@
+---
+title: Getting started with dapR
+author: "BBC, Analyst: James Eapen"
+date: now
+execute:
+  echo: true
+knitr:
+  opts_chunk:
+    message: false
+format:
+  html:
+    theme: yeti
+    toc: true
+    toc-location: left
+---
+
+```{r}
+#| label: setup
+library("dapR")
+library("collapse")
+library("patchwork")
+library("ggplot2")
+theme_set(theme_bw(base_size = 10))
+```
+
+## Get example dataset
+
+This vignette uses a simulated dataset (`inst/scripts/sim_dataset.R`) in the
+Spectronaut format. The package also comes with an example config file.
+
+```{r}
+#| label: get files
+#| error: true
+extdata <- file.path(system.file(package = "dapR"), "extdata")
+spectronaut_file <- list.files(extdata, pattern = "spec", full.names = TRUE)
+config_file <- list.files(extdata, pattern = "config.yml", full.names = TRUE)
+read_config(config_file)
+```
+
+`read_config` contains validation which flags that the file specified `raw_file`
+does not exist. For the purposes of this vignette, the yaml config needs to be
+updated with the actual path to the example dataset. In its current form
+`read_config` will reject the config since the specified data path does not
+exist. So here we modify the `paths$data$raw_file` field to the actual file
+location. Then write this fixed config to a temporary file and read it in.
+
+```{r}
+#| label: read config
+#| message: true
+#| collapse: true
+yml <- yaml::read_yaml(config_file)
+yml$paths$data$raw_file <- spectronaut_file
+tmp_config_file <- tempfile("config", fileext = ".yml")
+yaml::write_yaml(yml, tmp_config_file)
+
+cfg <- read_config(tmp_config_file)
+```
+
+```{r}
+#| label: cli-hooks2
+#| echo: false
+#| output: asis
+#| eval: false
+do.call(knitr::knit_hooks$set, old_hooks)
+```
+
+
+
+`read_config()` provides information about the config as shown above. It
+validates that the input file exists and checks the contrast formatting.
+Contrasts must not use the dash character for any purpose but delineating groups
+to compare. Any dashes in group names are flagged as errors. Delta-delta
+contrasts are supported and are flagged with the delta symbol for review.
+
+Next we get the required fields from the config.
+
+```{r}
+#| label: setup vars from config
+processor <- cfg$project$processor
+raw_file <- cfg$paths$data$raw_file
+
+batched <- cfg$experiment$batched
+paired <- cfg$experiment$paired
+
+sample_parsing <- cfg$sample_parsing
+condition_regex <- sample_parsing$condition_regex
+sample_id_regex <- sample_parsing$sample_id_regex
+batch_regex <- sample_parsing$re_batch
+blank_regex <- sample_parsing$re_blank
+ordering <- cfg$analysis$custom_plotting_order
+
+contrasts <- cfg$analysis$contrasts
+is_protein_level <- cfg$analysis$protein_level
+```
+
+and read the dataset.
+
+```{r}
+#| label: read data
+raw_data <- read_data(
+  raw_file,
+  type = processor,
+  is_batched = batched,
+  re_condition = condition_regex,
+  re_batch = batch_regex,
+  group_order = ordering
+)
+```
+
+## QC
+
+QC involves examining the abundances and annotations in the data.
+
+### Median abundance by group
+
+```{r}
+#| label: plot_medians
+pep <- plot_median_by_condition(raw_data, group_by = "Group", level = "peptide")
+prot <- plot_median_by_condition(raw_data, group_by = "Group", level = "protein")
+pep + prot + plot_layout(guides = "collect")
+```
+
+## Proportion of uniquely identified protein annotations
+
+```{r}
+#| label: counts
+counts_raw <- count_annotations(raw_data)
+annot_table <- get_annotation_table(counts_raw)
+library(DT)
+datatable(annot_table)
+
+plot_annotations(counts_raw$n_by_unique, kind = "peptide", color_by = "is_unique")
+```
+
+### Compounds detected
+
+These plots are built off raw data released by the Mass Spec Core and have been
+minimally processed. The first plot helps us see how many peptides/precursors
+were detected per group, nested within gel/batch if applicable. For this plot
+we're looking to make sure these counts are as expected (e.g. the process blank
+"PB" is lower than the experimental groups or that none of the groups are
+unexpectedly lower than others). The second plot is the same data, but grouped
+by experimental group allowing us to see how much variance exists between
+samples under the same conditions. Here we're looking for any individuals that
+are quite different from others in their group.
+
+```{r}
+#| label: grouped annotations
+#| fig-height: 7
+#| fig-width: 15
+plot_grouped_annotations <- function(counts) {
+  g_pep <- plot_annotations(
+    counts$n_peptides_by_group,
+    kind = "peptide",
+    label_counts = TRUE,
+    facet_batch = TRUE
+  )
+
+  g_prot <- plot_annotations(
+    counts$n_proteins_by_group,
+    kind = "protein",
+    label_counts = TRUE,
+    facet_batch = TRUE
+)
+  g_pep + g_prot +
+    plot_layout(guides = "collect") &
+    coord_flip(clip = "off") &
+    theme(legend.position = "bottom", plot.margin = margin(t = 10, r = 75, b = 10, l = 10))
+}
+
+plot_grouped_annotations(counts_raw)
+```
+
+### Model the missingness profile
+
+`limpa::dpc` fits a Detection Probability Curve to the data to define the
+missingness profile for imputation. It can be slow and appear to hang since it
+offers no feedback on its status. `dapR` provides a wrapper that shows a spinner
+as it runs so you can see it running even if it takes a long time to complete.
+
+```{r}
+#| label: dpc
+elist_raw <- make_elist(raw_data)
+dpc_fit <- get_dpc(elist_raw)
+limpa::plotDPC(dpc_fit)
+```
+
+```{r}
+#| label: tbl-dpc
+knitr::kable(dpc_fit$dpc, caption = "DPC coefficients")
+```
+
+### Blank filtering
+
+Peptides are filtered using the configured process blank threshold. For each
+batch, the process blank value is subtracted from matched experimental samples.
+Values less than the configured fold threshold above blank are set to missing.
+
+```{r}
+#| label: restore-hooks2
+#| echo: false
+#| output: asis
+#| eval: false
+old_hooks <- cli_set_knit_hooks(knitr::knit_hooks, which = c("output", "message", "error"))
+```
+
+
+
+```{r}
+#| label: blank filtering
+#| message: true
+#| collapse: true
+.c(drop_table, blanks) %=% get_blank_drop_table(raw_data, re_blank = "PB", fc_threshold = 3)
+bf_data <- drop_blank_filtered(raw_data, drop_table, blanks, batched)
+elist_bf <- make_elist(bf_data)
+```
+
+```{r}
+#| label: restore hooks2
+#| echo: false
+#| eval: false
+
+do.call(knitr::knit_hooks$set, old_hooks)
+```
+
+### PCA
+
+```{r}
+#| label: pca
+#| layout-ncol: 2
+#| fig-cap: "PCA colored by group"
+#| fig-height: 7
+pca_raw <- get_pca(elist_raw) 
+pca_bf <- get_pca(elist_bf)
+plot_pca(pca_raw) + labs(title = "Before blank filtering")
+plot_pca(pca_bf, regex_label = ".*") + labs(title = "After blank filtering")
+```
+
+```{r}
+#| label: pca-batch
+#| layout-ncol: 2
+#| fig-cap: "PCA colored by batch"
+#| fig-height: 7
+plot_pca(pca_raw, color_by = "Batch") + labs(title = "Before blank filtering")
+plot_pca(pca_bf, color_by = "Batch", label_by = "Batch") + labs(title = "After blank filtering")
+```
+
+
+### Zero-variance filtering
+
+This vignette doesn't run Zero-variance filtering since its simulated and the
+filtering removes too much data.
+
+```{r}
+#| label: zero variance
+#| eval: false
+filter_zero_var(elist_bf)
+```
+
+## Imputation
+
+This step uses `limpa::dpcQuant()` directly and must be passed the
+`dpc_fit` from earlier to properly impute.
+
+```{r}
+#| label: imputation
+elist_imputed <- limpa::dpcQuant(elist_bf, protein.id = "PG.ProteinAccessions", dpc = dpc_fit)
+```
+
+
+### Plot abundances
+
+```{r}
+#| label: heatmap
+plot_abundance_heatmap(
+  elist_imputed,
+  color = colorRampPalette(RColorBrewer::brewer.pal(11, "PiYG"))(100),
+  scale = "row",
+  show_rownames = FALSE,
+  cluster_cols = FALSE
+)
+```
+
+`get_diff_abundance()` gets 
+
+```{r}
+#| label: diff_abundance
+dap <- get_diff_abundance(
+  elist_imputed,
+  contrasts <- contrasts,
+  is_protein_level = is_protein_level,
+  is_batched = batched,
+  is_paired = paired
+)
+
+# dap_annot <- annotate_results(elist_imputed)
+```
+
+
+```{r}
+#| label: volcanoes
+#| fig-height: 14
+#| fig-width: 8
+#| column: screen
+plot_volcano(dap, contrasts, sig_det = "fdr") |>
+  wrap_plots()
+```
