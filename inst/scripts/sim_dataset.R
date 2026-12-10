@@ -12,20 +12,24 @@ set.seed(42)
 # SIM
 n_per_group <- 6
 elist <- limpa::simProteinDataSet(
+  n.peptides = 1000,
   n.group = 4,
   samples.per.group = n_per_group,
+  prop.de = 0.6,
+  fc = 12,
   prop.missing = 0.3
 )
-elist$E <- 2^elist$E
-elist$E <- round(elist$E, 3)
 
 # BLANKS
-b1 <- matrixStats::rowMins(elist$E, na.rm = TRUE) + 10
-b2 <- matrixStats::rowMins(elist$E, na.rm = TRUE) + 5
+b1 <- matrixStats::rowMins(elist$E, na.rm = TRUE) - 10
+b2 <- matrixStats::rowMins(elist$E, na.rm = TRUE) - 5
 na_idx1 <- sample(seq(nrow(elist$E)), size = 5)
 na_idx2 <- sample(seq(nrow(elist$E)), size = 5)
 b1[na_idx1] <- NA
 b2[na_idx2] <- NA
+
+elist$E <- 2^elist$E
+elist$E <- round(elist$E, 3)
 
 blanks <- matrix(c(b1, b2), nrow = nrow(elist$E))
 blank_names <- paste0("S", 25:26)
@@ -34,7 +38,7 @@ elist$E <- cbind(elist$E, blanks)
 
 # replace Group numbers with letters and add batches, blanks
 elist$targets$Group <- LETTERS[elist$targets$Group]
-batch_names <- paste0("B", 1:2)
+batch_names <- paste0("Batch", 1:2)
 elist$targets["Batch"] <- rep(batch_names, each = n_per_group / 2)
 
 blank_targets <- data.frame(
