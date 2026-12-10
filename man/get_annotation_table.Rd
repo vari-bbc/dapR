@@ -2,7 +2,7 @@
 % Please edit documentation in R/qc_annotations.R
 \name{get_annotation_table}
 \alias{get_annotation_table}
-\title{Get counts table of all proteins and unique and non-unique peptides}
+\title{Get counts table of all unique and non-unique peptides and proteins}
 \usage{
 get_annotation_table(counts)
 }
@@ -13,5 +13,5 @@ get_annotation_table(counts)
 a \code{data.table} with proteins and unique and non-unique peptides
 }
 \description{
-Get counts table of all proteins and unique and non-unique peptides
+Get counts table of all unique and non-unique peptides and proteins
 }
