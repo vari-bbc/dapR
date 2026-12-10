@@ -7,11 +7,10 @@ execute:
 knitr:
   opts_chunk:
     message: false
-format:
-  html:
-    theme: yeti
-    toc: true
-    toc-location: left
+vignette: >
+  %\VignetteIndexEntry{Vignette's Title}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
 ---
 
 ```{r}
