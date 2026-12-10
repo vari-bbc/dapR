@@ -24,7 +24,7 @@ experiment:
 
 # string: regular expressions and identifiers
 sample_parsing:
-  re_batch: "B[0-9]+$"                # to extract batch identifier
+  re_batch: "Batch[0-9]+$"                # to extract batch identifier
   re_pair:                            # to extract batch identifier
   re_sample_id: "^S[0-9]+"            # to extract sample ids from longer sample names
   re_blank: "PB"                      # to identify blank samples
@@ -54,7 +54,12 @@ analysis:
     # reference: "N2-Eluent"
   contrasts:
     - "A - B"                   # must have a space surrounding the '-'
-    - "(A - B) - (C - D)"     # for delta-delta contrasts
+    - "A - C"
+    - "B - C"
+    - "B - D"
+    - "C - D"
+    - "C - D"
+    - "(A - C) - (B - D)"       # for delta-delta contrasts
   blocking_variable: "Batch"
   blank_fold_change_threshold: 3
   treat_fold_change_threshold: 1.25
