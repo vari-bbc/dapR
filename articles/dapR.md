@@ -178,14 +178,14 @@ plot_grouped_annotations <- function(counts) {
     counts$n_peptides_by_group,
     kind = "peptide",
     label_counts = TRUE,
-    facet_batch = TRUE
+    facet_batch = batched
   )
 
   g_prot <- plot_annotations(
     counts$n_proteins_by_group,
     kind = "protein",
     label_counts = TRUE,
-    facet_batch = TRUE
+    facet_batch = batched
 )
   g_pep + g_prot +
     plot_layout(guides = "collect") &
@@ -239,7 +239,7 @@ above blank are set to missing.
 
 .c(drop_table, blanks) %=% get_blank_drop_table(raw_data, re_blank = "PB", fc_threshold = 3)
 ## ℹ Identifying blank samples
-## ✔ Identified blank samples [5ms]
+## ✔ Identified blank samples [7ms]
 ## 
 ## ℹ Identified 24 peptides across 746 samples and 2 batches
 bf_data <- drop_blank_filtered(raw_data, drop_table, blanks, batched)
