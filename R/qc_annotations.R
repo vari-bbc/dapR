@@ -60,20 +60,14 @@ get_annotation_table <- function(counts) {
   )
 
   # PIVOT created true/false cols from is_unique so need to make informative colnames from TRUE/FALSE of uniqueness
-  colnames(by_unique) <- vapply(
-    colnames(by_unique),
-    \(x) {
-      switch(
-        x,
-        "n_peptides_FALSE" = "Non-unique peptides",
-        "n_peptides_TRUE" = "Unique peptides",
-        "n_proteins_FALSE" = "Non-unique proteins",
-        "n_proteins_TRUE" = "Unique proteins",
-        x
-      )
-    },
-    FUN.VALUE = character(1)
+  rename_map <- c(
+    "n_peptides_FALSE" = "Non-unique peptides",
+    "n_peptides_TRUE" = "Unique peptides",
+    "n_proteins_FALSE" = "Non-unique proteins",
+    "n_proteins_TRUE" = "Unique proteins"
   )
+  cols <- colnames(by_unique) %in% names(rename_map)
+  colnames(by_unique)[cols] <- rename_map[colnames(by_unique)[cols]]
   by_unique
 }
 
