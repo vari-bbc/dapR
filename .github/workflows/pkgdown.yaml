@@ -8,6 +8,13 @@ on:
      - '**.nix'
      - 'flake.lock'
      - '.gitignore'
+  pull_request:
+    branches: [main, master]
+    paths-ignore:
+     - '**.toml'
+     - '**.nix'
+     - 'flake.lock'
+     - '.gitignore'
   release:
     types: [published]
   workflow_dispatch:
