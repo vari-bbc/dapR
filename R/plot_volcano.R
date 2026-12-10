@@ -35,7 +35,7 @@ plot_volcano <- function(
   alpha_level = 0.05,
   ...
 ) {
-  plots <- lapply(contrasts, function(x) {
+  plots <- lapply(contrasts, function(contrast) {
     pd <- get_volcano_data(top_table, contrast, sig_det, alpha_level)
     volcano_plotter(pd, alpha_level, sig_det, ...) +
       theme(plot.caption = element_text(size = rel(0.5)))
