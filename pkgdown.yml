@@ -3,7 +3,7 @@ pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
   dapR: dapR.html
-last_built: 2026-12-10T03:09Z
+last_built: 2026-12-10T16:02Z
 urls:
   reference: https://vari-bbc.github.io/dapR/reference
   article: https://vari-bbc.github.io/dapR/articles
