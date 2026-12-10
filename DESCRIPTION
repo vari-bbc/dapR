@@ -40,6 +40,7 @@ Suggests:
   quarto,
   testthat,
   writexl,
+  org.Hs.eg.db
 License: GPL (>= 3) + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
