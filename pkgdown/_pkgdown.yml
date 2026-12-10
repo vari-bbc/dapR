@@ -45,12 +45,8 @@ reference:
       - get_dpc
       - get_diff_abundance
       - annotate_results
-      - annotate_sig
   - title: Plotting
     contents:
-      - get_volcano_data
       - plot_abundance_heatmap
       - plot_volcano
-      - plot_all_volcanoes
       - get_annotation_colors
-      - volcano_plotter

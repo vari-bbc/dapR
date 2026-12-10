@@ -1,40 +1,52 @@
-#' Plot volcano for a single contrast
+#' Plot differential abundance volcanoes
 #'
-#' Uses the annotated gene columns as point labels. If unavailable it falls
+#' This set of functions are used to produce volcano plot data and make the
+#' visualizations. The top user-level function is `plot_volcano()` which
+#' supports plotting multiple contrasts. It calls `get_volcano_data()` for each
+#' contrast to get and format the data and `volcano_plotter()` to make the
+#' plot. Plots can use significance cutoffs based on FDR or second-generation
+#' P-values, computed with `annotate_sig()`.
+#'
+#' @details
+#' `plot_volcano()` uses the annotated gene columns produced by
+#' `annotate_results()` as point labels. If this column is missing it falls
 #' back and looks for genes ("PG.Genes") or protein labels
-#' ("PG.ProteinAccessions") from the raw data.
+#' ("PG.ProteinAccessions") provided in the raw data.
 #'
 #' @param top_table The `topTable` results from `pAdjustData()`
-#' @param contrast Contrast to plot
+#' @param contrasts Vector of contrasts to plot
 #' @param sig_det The method to use to determine significance: p-value <
 #' `alpha_level` with FDR (`"fdr"`) or second-generation p-value == 0
 #' (`"sgpv"`)
 #' @param alpha_level Significance cutoff level
 #' @param ... Geom aesthetics passed to `volcano_plotter()`.
 #'
-#' @returns Volcano ggplot
+#' @returns `plot_volcano()`: A list of ggplots named according to the contrast
 #'
 #' @importFrom ggplot2 labs theme element_text rel
+#' @importFrom stats setNames
 #'
+#' @order 1
 #' @export
 plot_volcano <- function(
   top_table,
-  contrast,
+  contrasts,
   sig_det = c("fdr", "sgpv"),
   alpha_level = 0.05,
   ...
 ) {
-  pd <- get_volcano_data(top_table, contrast, sig_det, alpha_level)
-  volcano_plotter(pd, alpha_level, sig_det, ...) +
-    theme(plot.caption = element_text(size = rel(0.5)))
+  plots <- lapply(contrasts, function(x) {
+    pd <- get_volcano_data(top_table, contrast, sig_det, alpha_level)
+    volcano_plotter(pd, alpha_level, sig_det, ...) +
+      theme(plot.caption = element_text(size = rel(0.5)))
+  })
+  setNames(plots, contrasts)
 }
 
 
-#' Produce volcano plot data for a single contrast
+#' @rdname plot_volcano
 #'
-#' @inheritParams plot_volcano
-#'
-#' @returns data.table ready for plotting with `volcano_plotter()`
+#' @returns `get_volcano_data()`: data.table ready for plotting with `volcano_plotter()`
 #'
 #' @importFrom collapse fsubset fmutate
 #'
@@ -54,7 +66,7 @@ get_volcano_data <- function(
   pd
 }
 
-#' Helper to annotate change direction and significance for FDR and SGPV
+#' @rdname plot_volcano
 #'
 #' @param logFC vector of log2 fold changes
 #' @param p_val vector of FDR or second-generation p-values
@@ -74,19 +86,16 @@ annotate_sig <- function(logFC, p_val, fdr_threshold, sig_det = c("fdr", "sgpv")
   )
 }
 
-#' Volcano plotter
+#' @rdname plot_volcano
+#' @order 2
 #'
 #' @param pd Plot data produced by `volcano_data()`
-#' @param alpha_level Significance cutoff level
-#' @param sig_det P-value adjustment to determine significance: `"fdr"` or second
-#' generation p-value (`"sgpv"`)
 #' @param point_colors Named vector of colors for `"Up regulated"`, `"Down
 #' regulated"`, and `"NS"` points
 #' @param point_size Size of the `ggplot2::geom_point()`
 #' @param label_size Size of the `ggrepel::geom_text_repel()`
 #' @param point_alpha The transparency of the [`ggplot2::geom_point()`]
-#' @param interactive Whether to plot as interactive with `ggiraph::geom_point_interactive()`
-#' @returns Volcano ggplot
+#' @returns `volcano_plotter()`: Single contrast volcano ggplot
 #'
 #' @importFrom ggplot2 ggplot aes geom_point labs scale_color_manual theme
 #' @importFrom ggrepel geom_text_repel
@@ -105,8 +114,7 @@ volcano_plotter <- function(
   ),
   point_size = 2,
   label_size = 1.5,
-  point_alpha = 0.7,
-  interactive = FALSE
+  point_alpha = 0.7
 ) {
   sig_det <- match.arg(sig_det)
   sig_det_col <- switch(sig_det, "fdr" = "adj.P.Val", "sgpv" = "sg.P.Val")
@@ -160,27 +168,4 @@ identify_label_col <- function(pd, avail) {
   }
   cli::cli_alert_info("Using {.val {label_col}} instead")
   label_col
-}
-
-
-#' Plot volcanoes for all input contrasts
-#'
-#' @inheritParams plot_volcano -contrast
-#' @inheritDotParams plot_volcano
-#' @param contrasts Vector of contrasts to plot
-#'
-#' @returns A list of plots
-#'
-#' @importFrom stats setNames
-#'
-#' @export
-plot_all_volcanoes <- function(
-  top_table,
-  contrasts,
-  sig_det = c("fdr", "sgpv"),
-  alpha_level = 0.05,
-  ...
-) {
-  plots <- lapply(contrasts, \(x) plot_volcano(top_table, x, sig_det, alpha_level, ...))
-  setNames(plots, contrasts)
 }

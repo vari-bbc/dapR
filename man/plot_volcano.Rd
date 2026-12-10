@@ -2,20 +2,42 @@
 % Please edit documentation in R/plot_volcano.R
 \name{plot_volcano}
 \alias{plot_volcano}
-\title{Plot volcano for a single contrast}
+\alias{volcano_plotter}
+\alias{get_volcano_data}
+\alias{annotate_sig}
+\title{Plot differential abundance volcanoes}
 \usage{
 plot_volcano(
   top_table,
-  contrast,
+  contrasts,
   sig_det = c("fdr", "sgpv"),
   alpha_level = 0.05,
   ...
 )
+
+volcano_plotter(
+  pd,
+  alpha_level,
+  sig_det = c("fdr", "sgpv"),
+  point_colors = c(`Up regulated` = "#276419", `Down regulated` = "#8E0152", NS = "grey"),
+  point_size = 2,
+  label_size = 1.5,
+  point_alpha = 0.7
+)
+
+get_volcano_data(
+  top_table,
+  contrast,
+  sig_det = c("fdr", "sgpv"),
+  alpha_level = 0.05
+)
+
+annotate_sig(logFC, p_val, fdr_threshold, sig_det = c("fdr", "sgpv"))
 }
 \arguments{
 \item{top_table}{The \code{topTable} results from \code{pAdjustData()}}
 
-\item{contrast}{Contrast to plot}
+\item{contrasts}{Vector of contrasts to plot}
 
 \item{sig_det}{The method to use to determine significance: p-value <
 \code{alpha_level} with FDR (\code{"fdr"}) or second-generation p-value == 0
@@ -24,12 +46,44 @@ plot_volcano(
 \item{alpha_level}{Significance cutoff level}
 
 \item{...}{Geom aesthetics passed to \code{volcano_plotter()}.}
+
+\item{pd}{Plot data produced by \code{volcano_data()}}
+
+\item{point_colors}{Named vector of colors for \code{"Up regulated"}, \code{"Down regulated"}, and \code{"NS"} points}
+
+\item{point_size}{Size of the \code{ggplot2::geom_point()}}
+
+\item{label_size}{Size of the \code{ggrepel::geom_text_repel()}}
+
+\item{point_alpha}{The transparency of the \code{\link[ggplot2:geom_point]{ggplot2::geom_point()}}}
+
+\item{logFC}{vector of log2 fold changes}
+
+\item{p_val}{vector of FDR or second-generation p-values}
+
+\item{fdr_threshold}{Significance threshold for FDR significance}
 }
 \value{
-Volcano ggplot
+\code{plot_volcano()}: A list of ggplots named according to the contrast
+
+\code{volcano_plotter()}: Single contrast volcano ggplot
+
+\code{get_volcano_data()}: data.table ready for plotting with \code{volcano_plotter()}
+
+Vector of "Up-" and "Down-regulated", or "NS"
 }
 \description{
-Uses the annotated gene columns as point labels. If unavailable it falls
-back and looks for genes ("PG.Genes") or protein labels
-("PG.ProteinAccessions") from the raw data.
+This set of functions are used to produce volcano plot data and make the
+visualizations. The top user-level function is \code{plot_volcano()} which
+supports plotting multiple contrasts. It calls \code{get_volcano_data()} for each
+contrast to get and format the data and \code{volcano_plotter()} to make the
+plot. Plots can use significance cutoffs based on FDR or second-generation
+P-values, computed with \code{annotate_sig()}.
 }
+\details{
+\code{plot_volcano()} uses the annotated gene columns produced by
+\code{annotate_results()} as point labels. If this column is missing it falls
+back and looks for genes ("PG.Genes") or protein labels
+("PG.ProteinAccessions") provided in the raw data.
+}
+\keyword{internal}
