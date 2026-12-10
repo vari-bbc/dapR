@@ -152,14 +152,14 @@ plot_grouped_annotations <- function(counts) {
     counts$n_peptides_by_group,
     kind = "peptide",
     label_counts = TRUE,
-    facet_batch = TRUE
+    facet_batch = batched
   )
 
   g_prot <- plot_annotations(
     counts$n_proteins_by_group,
     kind = "protein",
     label_counts = TRUE,
-    facet_batch = TRUE
+    facet_batch = batched
 )
   g_pep + g_prot +
     plot_layout(guides = "collect") &
