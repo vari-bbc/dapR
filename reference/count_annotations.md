@@ -18,8 +18,8 @@ count_annotations(input_data)
 
 `list` of `data.tables`:
 
-- `n_peptides_by_unique`: peptide and protein counts by Sample, Group
-  and uniqueness, specified by the `is_unique` column
+- `n_by_unique`: peptide and protein counts by Sample, Group and
+  uniqueness, specified by the `is_unique` column
 
 - `n_peptides_by_group`: peptide counts by Sample and Group
 
