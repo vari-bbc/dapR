@@ -70,22 +70,16 @@
 - [`annotate_results()`](https://vari-bbc.github.io/dapR/reference/annotate_results.md)
   : Annotate the differentially abundant proteins with their gene names,
   fold change, and 2nd-gen p-values
-- [`annotate_sig()`](https://vari-bbc.github.io/dapR/reference/annotate_sig.md)
-  : Helper to annotate change direction and significance for FDR and
-  SGPV
 
 ## Plotting
 
-- [`get_volcano_data()`](https://vari-bbc.github.io/dapR/reference/get_volcano_data.md)
-  : Produce volcano plot data for a single contrast
 - [`plot_abundance_heatmap()`](https://vari-bbc.github.io/dapR/reference/plot_abundance_heatmap.md)
   : Plot peptide abundance
 - [`plot_volcano()`](https://vari-bbc.github.io/dapR/reference/plot_volcano.md)
-  : Plot volcano for a single contrast
-- [`plot_all_volcanoes()`](https://vari-bbc.github.io/dapR/reference/plot_all_volcanoes.md)
-  : Plot volcanoes for all input contrasts
+  [`volcano_plotter()`](https://vari-bbc.github.io/dapR/reference/plot_volcano.md)
+  [`get_volcano_data()`](https://vari-bbc.github.io/dapR/reference/plot_volcano.md)
+  [`annotate_sig()`](https://vari-bbc.github.io/dapR/reference/plot_volcano.md)
+  : Plot differential abundance volcanoes
 - [`get_annotation_colors()`](https://vari-bbc.github.io/dapR/reference/get_annotation_colors.md)
   : Get plot colors for experimental groups with a separate color for
   blanks
-- [`volcano_plotter()`](https://vari-bbc.github.io/dapR/reference/volcano_plotter.md)
-  : Volcano plotter

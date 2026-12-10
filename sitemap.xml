@@ -5,7 +5,6 @@
 <url><loc>https://vari-bbc.github.io/dapR/authors.html</loc></url>
 <url><loc>https://vari-bbc.github.io/dapR/index.html</loc></url>
 <url><loc>https://vari-bbc.github.io/dapR/reference/annotate_results.html</loc></url>
-<url><loc>https://vari-bbc.github.io/dapR/reference/annotate_sig.html</loc></url>
 <url><loc>https://vari-bbc.github.io/dapR/reference/check_contrasts.html</loc></url>
 <url><loc>https://vari-bbc.github.io/dapR/reference/check_data_paths.html</loc></url>
 <url><loc>https://vari-bbc.github.io/dapR/reference/check_values.html</loc></url>
@@ -24,12 +23,10 @@
 <url><loc>https://vari-bbc.github.io/dapR/reference/get_dpc.html</loc></url>
 <url><loc>https://vari-bbc.github.io/dapR/reference/get_median_by_condition.html</loc></url>
 <url><loc>https://vari-bbc.github.io/dapR/reference/get_pca.html</loc></url>
-<url><loc>https://vari-bbc.github.io/dapR/reference/get_volcano_data.html</loc></url>
 <url><loc>https://vari-bbc.github.io/dapR/reference/get_zero_var_rows.html</loc></url>
 <url><loc>https://vari-bbc.github.io/dapR/reference/index.html</loc></url>
 <url><loc>https://vari-bbc.github.io/dapR/reference/make_elist.html</loc></url>
 <url><loc>https://vari-bbc.github.io/dapR/reference/plot_abundance_heatmap.html</loc></url>
-<url><loc>https://vari-bbc.github.io/dapR/reference/plot_all_volcanoes.html</loc></url>
 <url><loc>https://vari-bbc.github.io/dapR/reference/plot_annotations.html</loc></url>
 <url><loc>https://vari-bbc.github.io/dapR/reference/plot_median_by_condition.html</loc></url>
 <url><loc>https://vari-bbc.github.io/dapR/reference/plot_pca.html</loc></url>
@@ -39,6 +36,5 @@
 <url><loc>https://vari-bbc.github.io/dapR/reference/read_proteome_discover.html</loc></url>
 <url><loc>https://vari-bbc.github.io/dapR/reference/read_spectronaut.html</loc></url>
 <url><loc>https://vari-bbc.github.io/dapR/reference/verify_contrasts.html</loc></url>
-<url><loc>https://vari-bbc.github.io/dapR/reference/volcano_plotter.html</loc></url>
 </urlset>
 
