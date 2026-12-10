@@ -3,7 +3,7 @@
 #' @param input_data Input dataset
 #'
 #' @return `list` of `data.tables`:
-#' - `n_peptides_by_unique`: peptide and protein counts by Sample, Group and
+#' - `n_by_unique`: peptide and protein counts by Sample, Group and
 #' uniqueness, specified by the `is_unique` column
 #' - `n_peptides_by_group`: peptide counts by Sample and Group
 #' - `n_proteins_by_group`: protein counts by Sample and Group

@@ -12,7 +12,7 @@ count_annotations(input_data)
 \value{
 \code{list} of \code{data.tables}:
 \itemize{
-\item \code{n_peptides_by_unique}: peptide and protein counts by Sample, Group and
+\item \code{n_by_unique}: peptide and protein counts by Sample, Group and
 uniqueness, specified by the \code{is_unique} column
 \item \code{n_peptides_by_group}: peptide counts by Sample and Group
 \item \code{n_proteins_by_group}: protein counts by Sample and Group
