@@ -1,8 +1,9 @@
 pandoc: 3.8.3
 pkgdown: 2.2.1
 pkgdown_sha: ~
-articles: {}
-last_built: 2026-12-10T01:28Z
+articles:
+  dapR: dapR.html
+last_built: 2026-12-10T03:09Z
 urls:
   reference: https://vari-bbc.github.io/dapR/reference
   article: https://vari-bbc.github.io/dapR/articles
