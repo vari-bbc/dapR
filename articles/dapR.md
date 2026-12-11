@@ -239,7 +239,7 @@ above blank are set to missing.
 
 .c(drop_table, blanks) %=% get_blank_drop_table(raw_data, re_blank = "PB", fc_threshold = 3)
 ## ℹ Identifying blank samples
-## ✔ Identified blank samples [14ms]
+## ✔ Identified blank samples [6ms]
 ## 
 ## ℹ Identified 24 peptides across 746 samples and 2 batches
 bf_data <- drop_blank_filtered(raw_data, drop_table, blanks, batched)
@@ -280,8 +280,15 @@ PCA colored by batch
 
 ### Zero-variance filtering
 
-This vignette doesn’t run Zero-variance filtering since its simulated
-and the filtering removes too much data.
+This step drops intensities with zero variance as well as completely
+missing intensities.
+
+``` r
+
+dim(elist_bf)
+```
+
+    [1] 1000   24
 
 ``` r
 
@@ -292,7 +299,10 @@ DT::datatable(data.table::data.table(`Zero-variance peptides` = names(zv)))
 ``` r
 
 elist_zv <- filter_zero_var(elist_bf, zv)
+dim(elist_zv)
 ```
+
+    [1] 913  24
 
 ## Imputation
 
