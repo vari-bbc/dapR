@@ -16,7 +16,8 @@ plot_annotations(
 )
 }
 \arguments{
-\item{counts}{One counts \code{data.table} element from \code{count_annotations()} output}
+\item{counts}{Annotation counts list object from \code{count_annotations()}
+containing \verb{$n_by_unique} and \verb{$n_by_group}.}
 
 \item{kind}{Whether to plot \code{"peptides"} or \code{"proteins"}}
 

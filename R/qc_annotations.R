@@ -72,7 +72,8 @@ get_annotation_table <- function(counts) {
 
 #' Plot uniquely annotated features
 #'
-#' @param counts One counts `data.table` element from `count_annotations()` output
+#' @param counts Annotation counts list object from `count_annotations()`
+#' containing `$n_by_unique` and `$n_by_group`.
 #' @param kind Whether to plot `"peptides"` or `"proteins"`
 #' @param color_by Whether to color annotations at the `"Group"` level or
 #' based on whether the annotation `"is_unique"` at the Sample level
@@ -98,16 +99,22 @@ plot_annotations <- function(
 ) {
   kind <- match.arg(kind)
   color_by <- match.arg(color_by)
-  kind_col <- paste0("n_", kind, "s")
+  pd <- switch(
+    color_by,
+    "Group" = counts$n_by_group,
+    "is_unique" = counts$n_by_unique
+  )
   legend_title <- switch(color_by, Group = "Group", is_unique = "")
-  if (facet_batch && is.null(counts$Batch)) {
+
+  kind_col <- paste0("n_", kind, "s")
+  if (facet_batch && is.null(pd$Batch)) {
     stop('`facet_batches` set to TRUE, but the data does not contain a `Batch` column')
   }
 
   # set up color labels for unique vs non unique
   if (color_by == "is_unique") {
-    counts$is_unique <- ifelse(
-      counts$is_unique,
+    pd$is_unique <- ifelse(
+      pd$is_unique,
       paste("Unique", kind, "annotation"),
       paste("Non-unique", kind, "annotation")
     )
@@ -116,7 +123,7 @@ plot_annotations <- function(
   # get colors, with specific blank color only when blanks are present
   # shouldn't be when plotting by uniqueness
   colors <- get_annotation_colors(
-    counts,
+    pd,
     column = color_by,
     pal = pal,
     blank_color = blank_color,
@@ -124,14 +131,14 @@ plot_annotations <- function(
   )
 
   # use SampleID if available and order like Group, using only unique levels
-  x_axis <- ifelse(is.null(counts$SampleID) || color_by == "is_unique", "Sample", "SampleID")
-  sample_map <- unique(fselect(counts, c(x_axis, "Group")))
-  counts[[x_axis]] <- factor(
-    counts[[x_axis]],
+  x_axis <- ifelse(is.null(pd$SampleID) || color_by == "is_unique", "Sample", "SampleID")
+  sample_map <- unique(fselect(pd, c(x_axis, "Group")))
+  pd[[x_axis]] <- factor(
+    pd[[x_axis]],
     levels = sample_map[[x_axis]][rev(order(sample_map$Group))]
   )
 
-  p <- ggplot(counts, aes(x = .data[[x_axis]], y = .data[[kind_col]], fill = .data[[color_by]])) +
+  p <- ggplot(pd, aes(x = .data[[x_axis]], y = .data[[kind_col]], fill = .data[[color_by]])) +
     geom_bar(stat = "identity", position = "dodge") +
     labs(
       y = NULL,
