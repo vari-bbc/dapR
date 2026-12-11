@@ -110,13 +110,32 @@ raw_data <- read_data(
 
 QC involves examining the abundances and annotations in the data.
 
-### Median abundance by group
+### Median abundance by group and batch
 
 ```{r}
 #| label: plot_medians
-pep <- plot_median_by_condition(raw_data, group_by = "Group", level = "peptide")
-prot <- plot_median_by_condition(raw_data, group_by = "Group", level = "protein")
-pep + prot + plot_layout(guides = "collect")
+#| fig-width: 8
+#| fig-height: 6
+plot_args <- expand.grid(
+  group_by = c("Group", "Batch"),
+  level = c("peptide", "protein"),
+  stringsAsFactors = FALSE
+) |> roworderv("group_by", decreasing = TRUE)
+
+lapply(seq_row(plot_args), function(i) {
+  plot_median_by_condition(
+    raw_data,
+    group_by = plot_args[i, "group_by"],
+    level = plot_args[i, "level"]
+  )
+}) |>
+  wrap_plots(nrow = 2) +
+  plot_layout(
+    guides = "collect",
+    axes = "collect_y",
+    axis_titles = "collect"
+  ) &
+  theme(plot.title = element_text(size = 10))
 ```
 
 ### Median abundance by batch
