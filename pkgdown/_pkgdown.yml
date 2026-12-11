@@ -24,12 +24,8 @@ reference:
       - read_spectronaut
       - read_proteome_discover
       - make_elist
-  - title: QC
+  - title: Data Exploration
     contents:
-      - filter_blanks
-      - get_blank_drop_table
-      - drop_blank_filtered
-      - filter_zero_var
       - count_annotations
       - get_annotation_table
       - plot_annotations
@@ -38,6 +34,12 @@ reference:
   - subtitle: PCA
     contents:
       - pca
+  - title: QC
+    contents:
+      - filter_blanks
+      - get_blank_drop_table
+      - drop_blank_filtered
+      - filter_zero_var
   - title: Modelling
     contents:
       - get_dpc
