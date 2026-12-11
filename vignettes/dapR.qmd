@@ -119,6 +119,15 @@ prot <- plot_median_by_condition(raw_data, group_by = "Group", level = "protein"
 pep + prot + plot_layout(guides = "collect")
 ```
 
+### Median abundance by batch
+
+```{r}
+#| label: plot_medians2
+pep2 <- plot_median_by_condition(raw_data, group_by = "Batch", level = "peptide")
+prot2 <- plot_median_by_condition(raw_data, group_by = "Batch", level = "protein")
+pep2 + prot2 + plot_layout(guides = "collect")
+```
+
 ## Proportion of uniquely identified protein annotations
 
 `count_annotations()` counts unique and non-unique peptide and protein
