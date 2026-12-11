@@ -24,57 +24,40 @@ pak::pak("vari-bbc/dapR")
 ## Data import
 
 - [`read_data()`](https://vari-bbc.github.io/dapR/reference/read_data.md)
-  : Import proteomics data
-- [`read_spectronaut()`](https://vari-bbc.github.io/dapR/reference/read_spectronaut.md)
-  : Read data from Spectronaut
-- [`read_proteome_discover()`](https://vari-bbc.github.io/dapR/reference/read_proteome_discover.md)
-  : Read data from Proteome Discover
+  [`read_proteome_discover()`](https://vari-bbc.github.io/dapR/reference/read_data.md)
+  [`read_spectronaut()`](https://vari-bbc.github.io/dapR/reference/read_data.md)
+  : Import proteomics data from Spectronaut and Proteome Discoverer
 - [`make_elist()`](https://vari-bbc.github.io/dapR/reference/make_elist.md)
   : Create an EList object from tidy proteomics data
+
+## Data Exploration
+
+- [`count_annotations()`](https://vari-bbc.github.io/dapR/reference/count_annotations.md)
+  [`get_annotation_table()`](https://vari-bbc.github.io/dapR/reference/count_annotations.md)
+  [`plot_annotations()`](https://vari-bbc.github.io/dapR/reference/count_annotations.md)
+  : Count and plot uniquely annotated proteins and peptides
+- [`get_median_by_condition()`](https://vari-bbc.github.io/dapR/reference/get_median_by_condition.md)
+  [`plot_median_by_condition()`](https://vari-bbc.github.io/dapR/reference/get_median_by_condition.md)
+  : Get and plot abundances by condition and peptide or protein
+
+### PCA
+
+- [`get_pca()`](https://vari-bbc.github.io/dapR/reference/pca.md)
+  [`plot_pca()`](https://vari-bbc.github.io/dapR/reference/pca.md) : Get
+  and plot PCA of the dataset
 
 ## QC
 
 - [`filter_blanks()`](https://vari-bbc.github.io/dapR/reference/filter_blanks.md)
-  : Blank filter data by batch
-
-- [`get_blank_drop_table()`](https://vari-bbc.github.io/dapR/reference/get_blank_drop_table.md)
-  : Identify data that falls under the provided threshold by batch
-  across batches
-
-- [`drop_blank_filtered()`](https://vari-bbc.github.io/dapR/reference/drop_blank_filtered.md)
-  :
-
-  Drop data that fails to meet the blank fold change threshold as found
-  by
-  [`get_blank_drop_table()`](https://vari-bbc.github.io/dapR/reference/get_blank_drop_table.md)
+  [`get_blank_drop_table()`](https://vari-bbc.github.io/dapR/reference/filter_blanks.md)
+  [`drop_blank_filtered()`](https://vari-bbc.github.io/dapR/reference/filter_blanks.md)
+  : Identify and filter intensities below blank levels
 
 - [`filter_zero_var()`](https://vari-bbc.github.io/dapR/reference/filter_zero_var.md)
   [`get_zero_var_rows()`](https://vari-bbc.github.io/dapR/reference/filter_zero_var.md)
   :
 
   Identify and filter `EList` object for zero variance peptides
-
-- [`count_annotations()`](https://vari-bbc.github.io/dapR/reference/count_annotations.md)
-  : Count uniquely annotated proteins and peptides
-
-- [`get_annotation_table()`](https://vari-bbc.github.io/dapR/reference/get_annotation_table.md)
-  : Get counts table of all unique and non-unique peptides and proteins
-
-- [`plot_annotations()`](https://vari-bbc.github.io/dapR/reference/plot_annotations.md)
-  : Plot uniquely annotated features
-
-- [`get_median_by_condition()`](https://vari-bbc.github.io/dapR/reference/get_median_by_condition.md)
-  : Get abundances by condition and peptide or protein
-
-- [`plot_median_by_condition()`](https://vari-bbc.github.io/dapR/reference/plot_median_by_condition.md)
-  : Plot abundances by condition and peptide or protein
-
-### PCA
-
-- [`get_pca()`](https://vari-bbc.github.io/dapR/reference/get_pca.md) :
-  Get PCA of the dataset
-- [`plot_pca()`](https://vari-bbc.github.io/dapR/reference/plot_pca.md)
-  : Plot PCA
 
 ## Modelling
 

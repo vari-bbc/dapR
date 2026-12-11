@@ -71,24 +71,10 @@
 
       <dl><dt>
 
-          <code><a href="read_data.html">read_data()</a></code>
+          <code><a href="read_data.html">read_data()</a></code> <code><a href="read_data.html">read_proteome_discover()</a></code> <code><a href="read_data.html">read_spectronaut()</a></code>
 
         </dt>
-        <dd>Import proteomics data</dd>
-
-        <dt>
-
-          <code><a href="read_spectronaut.html">read_spectronaut()</a></code>
-
-        </dt>
-        <dd>Read data from Spectronaut</dd>
-
-        <dt>
-
-          <code><a href="read_proteome_discover.html">read_proteome_discover()</a></code>
-
-        </dt>
-        <dd>Read data from Proteome Discover</dd>
+        <dd>Import proteomics data from Spectronaut and Proteome Discoverer</dd>
 
         <dt>
 
@@ -97,7 +83,7 @@
         </dt>
         <dd>Create an EList object from tidy proteomics data</dd>
       </dl></div><div class="section level2">
-      <h2 id="qc">QC<a class="anchor" aria-label="anchor" href="#qc"></a></h2>
+      <h2 id="data-exploration">Data Exploration<a class="anchor" aria-label="anchor" href="#data-exploration"></a></h2>
 
 
 
@@ -108,66 +94,17 @@
 
       <dl><dt>
 
-          <code><a href="filter_blanks.html">filter_blanks()</a></code>
+          <code><a href="count_annotations.html">count_annotations()</a></code> <code><a href="count_annotations.html">get_annotation_table()</a></code> <code><a href="count_annotations.html">plot_annotations()</a></code>
 
         </dt>
-        <dd>Blank filter data by batch</dd>
+        <dd>Count and plot uniquely annotated proteins and peptides</dd>
 
         <dt>
 
-          <code><a href="get_blank_drop_table.html">get_blank_drop_table()</a></code>
+          <code><a href="get_median_by_condition.html">get_median_by_condition()</a></code> <code><a href="get_median_by_condition.html">plot_median_by_condition()</a></code>
 
         </dt>
-        <dd>Identify data that falls under the provided threshold by batch across batches</dd>
-
-        <dt>
-
-          <code><a href="drop_blank_filtered.html">drop_blank_filtered()</a></code>
-
-        </dt>
-        <dd>Drop data that fails to meet the blank fold change threshold as found by <code><a href="../reference/get_blank_drop_table.html">get_blank_drop_table()</a></code></dd>
-
-        <dt>
-
-          <code><a href="filter_zero_var.html">filter_zero_var()</a></code> <code><a href="filter_zero_var.html">get_zero_var_rows()</a></code>
-
-        </dt>
-        <dd>Identify and filter <code>EList</code> object for zero variance peptides</dd>
-
-        <dt>
-
-          <code><a href="count_annotations.html">count_annotations()</a></code>
-
-        </dt>
-        <dd>Count uniquely annotated proteins and peptides</dd>
-
-        <dt>
-
-          <code><a href="get_annotation_table.html">get_annotation_table()</a></code>
-
-        </dt>
-        <dd>Get counts table of all unique and non-unique peptides and proteins</dd>
-
-        <dt>
-
-          <code><a href="plot_annotations.html">plot_annotations()</a></code>
-
-        </dt>
-        <dd>Plot uniquely annotated features</dd>
-
-        <dt>
-
-          <code><a href="get_median_by_condition.html">get_median_by_condition()</a></code>
-
-        </dt>
-        <dd>Get abundances by condition and peptide or protein</dd>
-
-        <dt>
-
-          <code><a href="plot_median_by_condition.html">plot_median_by_condition()</a></code>
-
-        </dt>
-        <dd>Plot abundances by condition and peptide or protein</dd>
+        <dd>Get and plot abundances by condition and peptide or protein</dd>
       </dl></div><div class="section level2">
 
       <h3 id="pca">PCA<a class="anchor" aria-label="anchor" href="#pca"></a></h3>
@@ -180,17 +117,33 @@
 
       <dl><dt>
 
-          <code><a href="get_pca.html">get_pca()</a></code>
+          <code><a href="pca.html">get_pca()</a></code> <code><a href="pca.html">plot_pca()</a></code>
 
         </dt>
-        <dd>Get PCA of the dataset</dd>
+        <dd>Get and plot PCA of the dataset</dd>
+      </dl></div><div class="section level2">
+      <h2 id="qc">QC<a class="anchor" aria-label="anchor" href="#qc"></a></h2>
+
+
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="filter_blanks.html">filter_blanks()</a></code> <code><a href="filter_blanks.html">get_blank_drop_table()</a></code> <code><a href="filter_blanks.html">drop_blank_filtered()</a></code>
+
+        </dt>
+        <dd>Identify and filter intensities below blank levels</dd>
 
         <dt>
 
-          <code><a href="plot_pca.html">plot_pca()</a></code>
+          <code><a href="filter_zero_var.html">filter_zero_var()</a></code> <code><a href="filter_zero_var.html">get_zero_var_rows()</a></code>
 
         </dt>
-        <dd>Plot PCA</dd>
+        <dd>Identify and filter <code>EList</code> object for zero variance peptides</dd>
       </dl></div><div class="section level2">
       <h2 id="modelling">Modelling<a class="anchor" aria-label="anchor" href="#modelling"></a></h2>
 

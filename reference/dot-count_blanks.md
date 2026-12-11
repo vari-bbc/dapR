@@ -22,10 +22,10 @@ contain data below the blank fold-change threshold
 - .solo:
 
   Whether
-  [`get_blank_drop_table()`](https://vari-bbc.github.io/dapR/reference/get_blank_drop_table.md)
+  [`get_blank_drop_table()`](https://vari-bbc.github.io/dapR/reference/filter_blanks.md)
   was called directly (`TRUE`) or through
   [`filter_blanks()`](https://vari-bbc.github.io/dapR/reference/filter_blanks.md)
-  (`FALSE`). Used for formatting alerts.
+  (`FALSE`). Internally used for formatting alerts.
 
 ## Value
 

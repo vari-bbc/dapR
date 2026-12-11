@@ -1,11 +1,13 @@
-# Import proteomics data
+# Import proteomics data from Spectronaut and Proteome Discoverer
 
 Handles import from Spectronaut and Proteome Discover. Dispatches the
 required reader function to read data and adds batch identifiers if
-present. Can also format the condition and sample names and set the
+present. Then can format the condition and sample names and set the
 levels of the `Group` column that get carried into the downsteram
 analysis and visualization. Identifies dashes in the Group or Condition
-names and replaces with underscores.
+names and replaces with underscores. `read_spectronaut()` reads with
+[`limpa::readSpectronaut()`](https://rdrr.io/pkg/limpa/man/readSpectronaut.html)
+and then tidies the resulting `EList` object for QC and filtering.
 
 ## Usage
 
@@ -20,13 +22,17 @@ read_data(
   group_order = NULL,
   exclude = NULL
 )
+
+read_proteome_discover(filename, re_condition)
+
+read_spectronaut(filename, re_condition = NULL)
 ```
 
 ## Arguments
 
 - filename:
 
-  File path to Spectronaut or Proteome Discover data
+  File path to Spectronaut (TSV) or Proteome Discover data (Excel file)
 
 - type:
 
@@ -43,9 +49,10 @@ read_data(
 
 - re_condition:
 
-  Regular expression used to extract condition identifier from proteome
-  discover into a `Group` column. With Spectronaut, it formats the
-  `R.Condition` column.
+  Regular expression used to extract condition identifier. With
+  Spectronaut, it formats the `R.Condition` column on top of what
+  [`limpa::readSpectronaut()`](https://rdrr.io/pkg/limpa/man/readSpectronaut.html)
+  populates using the `R.Condition` column.
 
 - re_sample_id:
 
@@ -54,8 +61,54 @@ read_data(
 
 - group_order:
 
-  Levels to set the `Group` column for downstream plotting
+  Levels to set the `Group` column for downstream plotting. These factor
+  levels are preserved through subsequent analysis steps.
 
 - exclude:
 
   Samples to exclude from the dataset
+
+## Value
+
+`read_data()`: tidy `data.table` with
+
+- "Sample",
+
+- "EG.PrecursorId",
+
+- "PG.ProteinAccessions",
+
+- "EG.Qvalue",
+
+- "SampleID"
+
+- "Batch"
+
+`read_proteome_discover()`: tidy `data.table` with
+
+- "R.FileName",
+
+- "EG.PrecursorId",
+
+- "PG.ProteinAccessions",
+
+- "EG.Qvalue",
+
+- "Sample"
+
+- "Batch"
+
+`read_spectronaut()`: tidy `data.table` with
+
+- "Sample": filename of the raw data used to uniquely identify a sample
+  (from `R.FileName`)
+
+- "Group": The `R.Condition` column
+
+- "EG.PrecursorId"
+
+- "PG.Genes"
+
+- "PG.ProteinAccessions": Protein Accessions,
+
+- "EG.TotalQuantity": intensities

@@ -1,6 +1,6 @@
-# Get abundances by condition and peptide or protein
+# Get and plot abundances by condition and peptide or protein
 
-Get abundances by condition and peptide or protein
+Get and plot abundances by condition and peptide or protein
 
 ## Usage
 
@@ -9,6 +9,15 @@ get_median_by_condition(
   input_data,
   group_by = c("Group", "Batch"),
   level = c("peptide", "protein")
+)
+
+plot_median_by_condition(
+  input_data,
+  group_by = c("Group", "Batch"),
+  level = c("peptide", "protein"),
+  re_blank = "PB|Process_Blank|Process Blank",
+  pal = pals::tol(),
+  blank_color = "#666666"
 )
 ```
 
@@ -26,6 +35,22 @@ get_median_by_condition(
 
   Whether to compute medians by `"peptide"` or `"protein"`
 
+- re_blank:
+
+  Regular expression to identify blanks
+
+- pal:
+
+  Vector of colors to use
+
+- blank_color:
+
+  Color to use for blanks
+
 ## Value
 
-`data.table` of median abundances by condition
+`get_median_by_condition()`: `data.table` of median abundances by
+condition
+
+`plot_median_by_condition()`: `ggplot` of abundances by condition and
+group

@@ -141,7 +141,24 @@ pep + prot + plot_layout(guides = "collect")
 
 ![](dapR_files/figure-html/plot_medians-1.png)
 
+### Median abundance by batch
+
+``` r
+
+pep2 <- plot_median_by_condition(raw_data, group_by = "Batch", level = "peptide")
+prot2 <- plot_median_by_condition(raw_data, group_by = "Batch", level = "protein")
+pep2 + prot2 + plot_layout(guides = "collect")
+```
+
+![](dapR_files/figure-html/plot_medians2-1.png)
+
 ## Proportion of uniquely identified protein annotations
+
+[`count_annotations()`](https://vari-bbc.github.io/dapR/reference/count_annotations.md)
+counts unique and non-unique peptide and protein annotations as well as
+total counts of both features. `$n_by_unique` contains counts by
+uniqueness and `$n_by_group` summarizes those within group to get counts
+by group\`.
 
 ``` r
 
@@ -153,7 +170,7 @@ datatable(annot_table)
 
 ``` r
 
-plot_annotations(counts_raw$n_by_unique, kind = "peptide", color_by = "is_unique")
+plot_annotations(counts_raw, kind = "peptide", color_by = "is_unique")
 ```
 
 ![](dapR_files/figure-html/counts-2.png)
@@ -174,20 +191,15 @@ different from others in their group.
 ``` r
 
 plot_grouped_annotations <- function(counts) {
-  g_pep <- plot_annotations(
-    counts$n_peptides_by_group,
-    kind = "peptide",
-    label_counts = TRUE,
-    facet_batch = batched
-  )
-
-  g_prot <- plot_annotations(
-    counts$n_proteins_by_group,
-    kind = "protein",
-    label_counts = TRUE,
-    facet_batch = batched
-)
-  g_pep + g_prot +
+  lapply(c("peptide", "protein"), \(kind) {
+    plot_annotations(
+      counts,
+      kind = kind,
+      label_counts = TRUE,
+      facet_batch = batched
+    )
+  }) |>
+    wrap_plots(ncol = 2) +
     plot_layout(guides = "collect") &
     coord_flip(clip = "off") &
     theme(legend.position = "bottom", plot.margin = margin(t = 10, r = 75, b = 10, l = 10))
@@ -239,7 +251,7 @@ above blank are set to missing.
 
 .c(drop_table, blanks) %=% get_blank_drop_table(raw_data, re_blank = "PB", fc_threshold = 3)
 ## ℹ Identifying blank samples
-## ✔ Identified blank samples [6ms]
+## ✔ Identified blank samples [5ms]
 ## 
 ## ℹ Identified 24 peptides across 746 samples and 2 batches
 bf_data <- drop_blank_filtered(raw_data, drop_table, blanks, batched)

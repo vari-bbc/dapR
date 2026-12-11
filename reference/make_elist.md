@@ -15,4 +15,4 @@ make_elist(input_data)
   `data.table` from
   [`read_data()`](https://vari-bbc.github.io/dapR/reference/read_data.md)
   (or helpers
-  [`read_proteome_discover()`](https://vari-bbc.github.io/dapR/reference/read_proteome_discover.md)/[`read_spectronaut()`](https://vari-bbc.github.io/dapR/reference/read_spectronaut.md))
+  [`read_proteome_discover()`](https://vari-bbc.github.io/dapR/reference/read_data.md)/[`read_spectronaut()`](https://vari-bbc.github.io/dapR/reference/read_data.md))
