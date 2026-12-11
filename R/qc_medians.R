@@ -45,6 +45,7 @@ plot_median_by_condition <- function(
   group_by <- match.arg(group_by)
   level <- match.arg(level)
   pd <- get_median_by_condition(input_data, group_by, level)
+  by_label <- ifelse(group_by == "Group", "condition", "batch")
 
   ggplot(pd, aes(x = .data[[group_by]], y = .data$median_abundance, color = .data[[group_by]])) +
     ggforce::geom_sina(alpha = 0.5, na.rm = TRUE) +
@@ -57,5 +58,5 @@ plot_median_by_condition <- function(
         re_blank = re_blank
       )
     ) +
-    labs(title = paste("Median", level, "abundance by condition"), x = group_by, y = "Median Log Intensity")
+    labs(title = paste("Median", level, "abundance by", by_label), x = group_by, y = "Median Log Intensity")
 }
