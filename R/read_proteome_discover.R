@@ -1,12 +1,9 @@
-#' Read data from Proteome Discover
-#'
-#' @param filename File path to Proteome Discover `.xlsx` file
-#' @param re_condition Regex to extract the Condition label
+#' @rdname read_data
 #'
 #' @importFrom data.table setcolorder setDT setnames
 #' @importFrom collapse fmutate fselect
 #'
-#' @returns tidy `data.table` with
+#' @returns `read_proteome_discover()`: tidy `data.table` with
 #' - "R.FileName",
 #' - "EG.PrecursorId",
 #' - "PG.ProteinAccessions",

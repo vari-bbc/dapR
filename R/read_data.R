@@ -1,27 +1,38 @@
-#' Import proteomics data
+#' Import proteomics data from Spectronaut and Proteome Discoverer
 #'
 #' Handles import from Spectronaut and Proteome Discover. Dispatches the
 #' required reader function to read data and adds batch identifiers if present.
-#' Can also format the condition and sample names and set the levels of the
+#' Then can format the condition and sample names and set the levels of the
 #' `Group` column that get carried into the downsteram analysis and
 #' visualization. Identifies dashes in the Group or Condition names and
-#' replaces with underscores.
+#' replaces with underscores. `read_spectronaut()` reads with
+#' `limpa::readSpectronaut()` and then tidies the resulting `EList` object for
+#' QC and filtering.
 #'
-#' @param filename File path to Spectronaut or Proteome Discover data
+#' @param filename File path to Spectronaut (TSV) or Proteome Discover data (Excel file)
 #' @param type The proteomics software used to produce the input data
 #' `"Spectronaut"` or `"Proteome Discover"`
 #' @param is_batched Whether there are batches in the data
 #' @param re_batch Regular expression used to extract batch identifier
-#' @param re_condition Regular expression used to extract condition identifier
-#' from proteome discover into a `Group` column. With Spectronaut, it formats
-#' the `R.Condition` column.
+#' @param re_condition Regular expression used to extract condition identifier.
+#' With Spectronaut, it formats the `R.Condition` column on top of what
+#' `limpa::readSpectronaut()` populates using the `R.Condition` column.
 #' @param re_sample_id Regular expression used to extract Sample IDs to replace
 #' the default `Sample` values
-#' @param group_order Levels to set the `Group` column for downstream plotting
+#' @param group_order Levels to set the `Group` column for downstream plotting.
+#' These factor levels are preserved through subsequent analysis steps.
 #' @param exclude Samples to exclude from the dataset
 #'
 #' @importFrom collapse funique get_vars
 #' @importFrom data.table setcolorder
+#'
+#' @returns `read_data()`: tidy `data.table` with
+#' - "Sample",
+#' - "EG.PrecursorId",
+#' - "PG.ProteinAccessions",
+#' - "EG.Qvalue",
+#' - "SampleID"
+#' - "Batch"
 #'
 #' @concept import
 #' @export

@@ -1,16 +1,8 @@
-#' Read data from Spectronaut
-#'
-#' Reads data using `limpa::readSpectronaut` and then tidies the resulting
-#' `EList` object for QC and filtering
-#'
-#' @param filename File path to Spectronaut CSV file
-#' @param re_condition Regex to extract the Condition label. If specified, this
-#' runs on top of what `limpa::readSpectronaut()` populates using the
-#' `R.Condition` column.
+#' @rdname read_data
 #'
 #' @importFrom data.table setcolorder setnames
 #'
-#' @returns tidy `data.table` with
+#' @returns `read_spectronaut()`: tidy `data.table` with
 #' - "Sample": filename of the raw data used to uniquely identify a sample (from `R.FileName`)
 #' - "Group": The `R.Condition` column
 #' - "EG.PrecursorId"
