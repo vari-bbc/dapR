@@ -4,12 +4,10 @@
 \alias{get_zero_var_rows}
 \title{Identify rows with zero variance}
 \usage{
-get_zero_var_rows(elist, na.rm = TRUE)
+get_zero_var_rows(elist)
 }
 \arguments{
 \item{elist}{EList object}
-
-\item{na.rm}{Whether to drop NAs when computing variance.}
 }
 \value{
 Vector of row numbers with zero variance
