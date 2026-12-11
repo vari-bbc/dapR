@@ -171,13 +171,13 @@ are quite different from others in their group.
 #| label: grouped annotations
 #| fig-height: 7
 #| fig-width: 15
-plot_grouped_annotations <- function(counts) {
+plot_grouped_annotations <- function(counts, facet_batch = FALSE) {
   lapply(c("peptide", "protein"), \(kind) {
     plot_annotations(
       counts,
       kind = kind,
       label_counts = TRUE,
-      facet_batch = batched
+      facet_batch = facet_batch
     )
   }) |>
     wrap_plots(ncol = 2) +
@@ -186,6 +186,7 @@ plot_grouped_annotations <- function(counts) {
     theme(legend.position = "bottom", plot.margin = margin(t = 10, r = 75, b = 10, l = 10))
 }
 
+plot_grouped_annotations(counts_raw, facet_batch = TRUE)
 plot_grouped_annotations(counts_raw)
 ```
 
