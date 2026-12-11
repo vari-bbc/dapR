@@ -1,6 +1,6 @@
-# Get counts table of all proteins and unique and non-unique peptides
+# Get counts table of all unique and non-unique peptides and proteins
 
-Get counts table of all proteins and unique and non-unique peptides
+Get counts table of all unique and non-unique peptides and proteins
 
 ## Usage
 

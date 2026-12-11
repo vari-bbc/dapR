@@ -58,7 +58,7 @@ pak::pak("vari-bbc/dapR")
   : Count uniquely annotated proteins and peptides
 
 - [`get_annotation_table()`](https://vari-bbc.github.io/dapR/reference/get_annotation_table.md)
-  : Get counts table of all proteins and unique and non-unique peptides
+  : Get counts table of all unique and non-unique peptides and proteins
 
 - [`plot_annotations()`](https://vari-bbc.github.io/dapR/reference/plot_annotations.md)
   : Plot uniquely annotated features
