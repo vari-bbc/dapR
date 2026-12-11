@@ -333,5 +333,7 @@ accessions columns.
 #| message: true
 #| collapse: true
 plot_volcano(dap, contrasts, sig_det = "fdr") |>
-  wrap_plots()
+  wrap_plots() +
+  plot_layout(guides = "collect") &
+  theme(legend.position = "top")
 ```
