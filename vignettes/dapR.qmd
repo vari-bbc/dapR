@@ -252,8 +252,9 @@ filtering removes too much data.
 
 ```{r}
 #| label: zero variance
-#| eval: false
-filter_zero_var(elist_bf)
+zv <- get_zero_var_rows(elist_bf)
+DT::datatable(data.table::data.table(`Zero-variance peptides` = names(zv)))
+elist_zv <- filter_zero_var(elist_bf, zv)
 ```
 
 ## Imputation
@@ -263,7 +264,7 @@ This step uses `limpa::dpcQuant()` directly and must be passed the
 
 ```{r}
 #| label: imputation
-elist_imputed <- limpa::dpcQuant(elist_bf, protein.id = "PG.ProteinAccessions", dpc = dpc_fit)
+elist_imputed <- limpa::dpcQuant(elist_zv, protein.id = "PG.ProteinAccessions", dpc = dpc_fit)
 ```
 
 
