@@ -259,8 +259,10 @@ plot_pca(pca_bf, regex_label = ".*") + labs(title = "After blank filtering")
 #| layout-ncol: 2
 #| fig-cap: "PCA colored by batch"
 #| fig-height: 7
-plot_pca(pca_raw, color_by = "Batch") + labs(title = "Before blank filtering")
-plot_pca(pca_bf, color_by = "Batch", label_by = "Batch") + labs(title = "After blank filtering")
+if (batched) {
+  plot_pca(pca_raw, color_by = "Batch") + labs(title = "Before blank filtering")
+  plot_pca(pca_bf, color_by = "Batch", label_by = "Batch") + labs(title = "After blank filtering")
+}
 ```
 
 
