@@ -157,17 +157,6 @@ lapply(seq_row(plot_args), function(i) {
 
 ![](dapR_files/figure-html/plot_medians-1.png)
 
-### Median abundance by batch
-
-``` r
-
-pep2 <- plot_median_by_condition(raw_data, group_by = "Batch", level = "peptide")
-prot2 <- plot_median_by_condition(raw_data, group_by = "Batch", level = "protein")
-pep2 + prot2 + plot_layout(guides = "collect")
-```
-
-![](dapR_files/figure-html/plot_medians2-1.png)
-
 ## Proportion of uniquely identified protein annotations
 
 [`count_annotations()`](https://vari-bbc.github.io/dapR/reference/count_annotations.md)
@@ -267,7 +256,7 @@ above blank are set to missing.
 
 .c(drop_table, blanks) %=% get_blank_drop_table(raw_data, re_blank = "PB", fc_threshold = 3)
 ## ℹ Identifying blank samples
-## ✔ Identified blank samples [8ms]
+## ✔ Identified blank samples [7ms]
 ## 
 ## ℹ Identified 24 peptides across 746 samples and 2 batches
 bf_data <- drop_blank_filtered(raw_data, drop_table, blanks, batched)
