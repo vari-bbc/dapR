@@ -247,14 +247,16 @@ plot_pca(pca_bf, color_by = "Batch", label_by = "Batch") + labs(title = "After b
 
 ### Zero-variance filtering
 
-This vignette doesn't run Zero-variance filtering since its simulated and the
-filtering removes too much data.
+This step drops intensities with zero variance as well as completely missing
+intensities.
 
 ```{r}
 #| label: zero variance
+dim(elist_bf)
 zv <- get_zero_var_rows(elist_bf)
 DT::datatable(data.table::data.table(`Zero-variance peptides` = names(zv)))
 elist_zv <- filter_zero_var(elist_bf, zv)
+dim(elist_zv)
 ```
 
 ## Imputation
