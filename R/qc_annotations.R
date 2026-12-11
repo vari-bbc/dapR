@@ -1,12 +1,20 @@
-#' Count uniquely annotated proteins and peptides
+#' Count and plot uniquely annotated proteins and peptides
+#'
+#' `count_annotations()` counts peptides and proteins by Sample and by their
+#' uniqueness, defined by the presence of a `;` character in the protein
+#' accessions. `plot_annotations()` visualizes these counts by their kind,
+#' whether protein or peptide, coloring by Group or uniqueness. To show the
+#' counts table in a report, use `get_annotation_table()` which pivots the tidy
+#' counts by uniqueness wider making individual columns for unique and
+#' non-unique peptides and proteins.
 #'
 #' @param input_data Input dataset
 #'
-#' @return `list` of `data.tables`:
+#' @return `count_annotations()`: `list` of `data.tables`:
 #' - `n_by_unique`: peptide and protein counts by Sample, Group and
 #' uniqueness, specified by the `is_unique` column
-#' - `n_peptides_by_group`: peptide counts by Sample and Group
-#' - `n_proteins_by_group`: protein counts by Sample and Group
+#' - `n_by_group`: peptide and protein counts by Sample and Group, a summary by
+#' Sample of `n_by_unique`
 #'
 #' @importFrom collapse fgroup_by fnunique funique fsubset fsum fsummarise join
 #'
@@ -39,11 +47,12 @@ count_annotations <- function(input_data) {
 }
 
 
-#' Get counts table of all unique and non-unique peptides and proteins
+#' @rdname count_annotations
 #'
-#' @param counts Annotation count tables from `count_annotations()`
+#' @inheritParams plot_annotations counts
 #'
-#' @return a `data.table` with proteins and unique and non-unique peptides
+#' @return `get_annotation_table()`: a `data.table` with unique and non-unique
+#' counts of both peptides and proteins
 #'
 #' @importFrom collapse pivot join
 #' @importFrom data.table setnames
@@ -70,7 +79,7 @@ get_annotation_table <- function(counts) {
   by_unique
 }
 
-#' Plot uniquely annotated features
+#' @rdname count_annotations
 #'
 #' @param counts Annotation counts list object from `count_annotations()`
 #' containing `$n_by_unique` and `$n_by_group`.
@@ -80,10 +89,13 @@ get_annotation_table <- function(counts) {
 #' @param label_counts Whether to add the counts as labels above the bars
 #' @param facet_batch Whether to add faceting if batches are present
 #'
-#' @return `ggplot` bar plot of protein and peptide counts colored by uniqueness
+#' @return `plot_annotations()`: `ggplot` bar plot of protein and peptide
+#' counts colored by uniqueness
 #'
 #' @importFrom ggplot2 ggplot aes coord_flip element_blank facet_wrap geom_bar geom_label geom_text labs margin position_dodge scale_color_manual scale_fill_manual scale_x_discrete scale_y_continuous theme theme_classic
+#'
 #' @importFrom rlang .data
+#'
 #' @inheritParams get_annotation_colors re_blank pal blank_color
 #'
 #' @export

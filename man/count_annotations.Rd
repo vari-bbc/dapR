@@ -2,22 +2,67 @@
 % Please edit documentation in R/qc_annotations.R
 \name{count_annotations}
 \alias{count_annotations}
-\title{Count uniquely annotated proteins and peptides}
+\alias{get_annotation_table}
+\alias{plot_annotations}
+\title{Count and plot uniquely annotated proteins and peptides}
 \usage{
 count_annotations(input_data)
+
+get_annotation_table(counts)
+
+plot_annotations(
+  counts,
+  kind = c("peptide", "protein"),
+  color_by = c("Group", "is_unique"),
+  label_counts = FALSE,
+  facet_batch = FALSE,
+  re_blank = "PB|Process_Blank|Process Blank",
+  pal = pals::tol(),
+  blank_color = "#666666"
+)
 }
 \arguments{
 \item{input_data}{Input dataset}
+
+\item{counts}{Annotation counts list object from \code{count_annotations()}
+containing \verb{$n_by_unique} and \verb{$n_by_group}.}
+
+\item{kind}{Whether to plot \code{"peptides"} or \code{"proteins"}}
+
+\item{color_by}{Whether to color annotations at the \code{"Group"} level or
+based on whether the annotation \code{"is_unique"} at the Sample level}
+
+\item{label_counts}{Whether to add the counts as labels above the bars}
+
+\item{facet_batch}{Whether to add faceting if batches are present}
+
+\item{re_blank}{Regular expression to identify blanks}
+
+\item{pal}{Vector of colors to use}
+
+\item{blank_color}{Color to use for blanks}
 }
 \value{
-\code{list} of \code{data.tables}:
+\code{count_annotations()}: \code{list} of \code{data.tables}:
 \itemize{
 \item \code{n_by_unique}: peptide and protein counts by Sample, Group and
 uniqueness, specified by the \code{is_unique} column
-\item \code{n_peptides_by_group}: peptide counts by Sample and Group
-\item \code{n_proteins_by_group}: protein counts by Sample and Group
+\item \code{n_by_group}: peptide and protein counts by Sample and Group, a summary by
+Sample of \code{n_by_unique}
 }
+
+\code{get_annotation_table()}: a \code{data.table} with unique and non-unique
+counts of both peptides and proteins
+
+\code{plot_annotations()}: \code{ggplot} bar plot of protein and peptide
+counts colored by uniqueness
 }
 \description{
-Count uniquely annotated proteins and peptides
+\code{count_annotations()} counts peptides and proteins by Sample and by their
+uniqueness, defined by the presence of a \verb{;} character in the protein
+accessions. \code{plot_annotations()} visualizes these counts by their kind,
+whether protein or peptide, coloring by Group or uniqueness. To show the
+counts table in a report, use \code{get_annotation_table()} which pivots the tidy
+counts by uniqueness wider making individual columns for unique and
+non-unique peptides and proteins.
 }
