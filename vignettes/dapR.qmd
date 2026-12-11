@@ -311,7 +311,9 @@ plot_abundance_heatmap(
 )
 ```
 
-`get_diff_abundance()` gets 
+`get_diff_abundance()` gets the differential abundance which would usually be
+annotated with a package like `org.Hs.eg.db`. Here we don't since its dummy
+data.
 
 ```{r}
 #| label: diff_abundance
@@ -326,12 +328,17 @@ dap <- get_diff_abundance(
 # dap_annot <- annotate_results(elist_imputed)
 ```
 
+When the data has not been annotated with a "gene" column, the volcano plotter
+will fallback to the genes column that was in the input data or to the protein
+accessions columns.
 
 ```{r}
 #| label: volcanoes
-#| fig-height: 14
+#| fig-height: 10
 #| fig-width: 8
 #| column: screen
+#| message: true
+#| collapse: true
 plot_volcano(dap, contrasts, sig_det = "fdr") |>
   wrap_plots()
 ```
