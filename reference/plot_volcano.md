@@ -106,7 +106,7 @@ annotate_sig(logFC, p_val, fdr_threshold, sig_det = c("fdr", "sgpv"))
 `get_volcano_data()`: data.table ready for plotting with
 `volcano_plotter()`
 
-Vector of "Up-" and "Down-regulated", or "NS"
+`annotate_sig()`: Vector of "Up-" and "Down-regulated", or "NS"
 
 ## Details
 

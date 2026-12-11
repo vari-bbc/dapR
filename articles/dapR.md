@@ -210,17 +210,10 @@ plot_grouped_annotations <- function(counts, facet_batch = FALSE) {
     theme(legend.position = "bottom", plot.margin = margin(t = 10, r = 75, b = 10, l = 10))
 }
 
-plot_grouped_annotations(counts_raw, facet_batch = TRUE)
+plot_grouped_annotations(counts_raw, facet_batch = batched)
 ```
 
 ![](dapR_files/figure-html/grouped%20annotations-1.png)
-
-``` r
-
-plot_grouped_annotations(counts_raw)
-```
-
-![](dapR_files/figure-html/grouped%20annotations-2.png)
 
 ### Model the missingness profile
 
@@ -263,7 +256,7 @@ above blank are set to missing.
 
 .c(drop_table, blanks) %=% get_blank_drop_table(raw_data, re_blank = "PB", fc_threshold = 3)
 ## ℹ Identifying blank samples
-## ✔ Identified blank samples [6ms]
+## ✔ Identified blank samples [7ms]
 ## 
 ## ℹ Identified 24 peptides across 746 samples and 2 batches
 bf_data <- drop_blank_filtered(raw_data, drop_table, blanks, batched)
@@ -290,15 +283,13 @@ PCA colored by group
 
 ``` r
 
-plot_pca(pca_raw, color_by = "Batch") + labs(title = "Before blank filtering")
-plot_pca(pca_bf, color_by = "Batch", label_by = "Batch") + labs(title = "After blank filtering")
+if (batched) {
+  plot_pca(pca_raw, color_by = "Batch") + labs(title = "Before blank filtering")
+  plot_pca(pca_bf, color_by = "Batch", label_by = "Batch") + labs(title = "After blank filtering")
+}
 ```
 
 ![](dapR_files/figure-html/pca-batch-1.png)
-
-PCA colored by batch
-
-![](dapR_files/figure-html/pca-batch-2.png)
 
 PCA colored by batch
 
@@ -384,7 +375,9 @@ to the protein accessions columns.
 ``` r
 
 plot_volcano(dap, contrasts, sig_det = "fdr") |>
-  wrap_plots()
+  wrap_plots() +
+  plot_layout(guides = "collect") &
+  theme(legend.position = "top")
 ## ✖ "gene" column not found in the data.
 ## ℹ Using "PG.Genes" instead
 ## ✖ "gene" column not found in the data.
