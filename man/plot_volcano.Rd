@@ -70,7 +70,7 @@ annotate_sig(logFC, p_val, fdr_threshold, sig_det = c("fdr", "sgpv"))
 
 \code{get_volcano_data()}: data.table ready for plotting with \code{volcano_plotter()}
 
-Vector of "Up-" and "Down-regulated", or "NS"
+\code{annotate_sig()}: Vector of "Up-" and "Down-regulated", or "NS"
 }
 \description{
 This set of functions are used to produce volcano plot data and make the

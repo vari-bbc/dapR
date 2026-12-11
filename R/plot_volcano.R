@@ -75,7 +75,7 @@ get_volcano_data <- function(
 #'
 #' @importFrom data.table fcase
 #'
-#' @return Vector of "Up-" and "Down-regulated", or "NS"
+#' @return `annotate_sig()`: Vector of "Up-" and "Down-regulated", or "NS"
 #' @export
 annotate_sig <- function(logFC, p_val, fdr_threshold, sig_det = c("fdr", "sgpv")) {
   is_sig <- switch(sig_det, "fdr" = p_val < fdr_threshold, "sgpv" = p_val == 0)
