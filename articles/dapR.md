@@ -239,7 +239,7 @@ above blank are set to missing.
 
 .c(drop_table, blanks) %=% get_blank_drop_table(raw_data, re_blank = "PB", fc_threshold = 3)
 ## ℹ Identifying blank samples
-## ✔ Identified blank samples [5ms]
+## ✔ Identified blank samples [6ms]
 ## 
 ## ℹ Identified 24 peptides across 746 samples and 2 batches
 bf_data <- drop_blank_filtered(raw_data, drop_table, blanks, batched)
@@ -285,7 +285,13 @@ and the filtering removes too much data.
 
 ``` r
 
-filter_zero_var(elist_bf)
+zv <- get_zero_var_rows(elist_bf)
+DT::datatable(data.table::data.table(`Zero-variance peptides` = names(zv)))
+```
+
+``` r
+
+elist_zv <- filter_zero_var(elist_bf, zv)
 ```
 
 ## Imputation
@@ -297,10 +303,8 @@ impute.
 
 ``` r
 
-elist_imputed <- limpa::dpcQuant(elist_bf, protein.id = "PG.ProteinAccessions", dpc = dpc_fit)
+elist_imputed <- limpa::dpcQuant(elist_zv, protein.id = "PG.ProteinAccessions", dpc = dpc_fit)
 ```
-
-    Warning: Zero sample variances detected, have been offset away from zero
 
 ### Plot abundances
 

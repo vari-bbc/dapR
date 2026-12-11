@@ -48,11 +48,11 @@ pak::pak("vari-bbc/dapR")
   by
   [`get_blank_drop_table()`](https://vari-bbc.github.io/dapR/reference/get_blank_drop_table.md)
 
-- [`get_zero_var_rows()`](https://vari-bbc.github.io/dapR/reference/get_zero_var_rows.md)
-  : Identify rows with zero variance
-
 - [`filter_zero_var()`](https://vari-bbc.github.io/dapR/reference/filter_zero_var.md)
-  : Filter elist object for zero variance peptides
+  [`get_zero_var_rows()`](https://vari-bbc.github.io/dapR/reference/filter_zero_var.md)
+  :
+
+  Identify and filter `EList` object for zero variance peptides
 
 - [`count_annotations()`](https://vari-bbc.github.io/dapR/reference/count_annotations.md)
   : Count uniquely annotated proteins and peptides
