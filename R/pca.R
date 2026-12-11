@@ -1,4 +1,4 @@
-#' Get PCA of the dataset
+#' Get and plot PCA of the dataset
 #'
 #' @param elist EList object
 #'
@@ -8,6 +8,7 @@
 #' @importFrom data.table as.data.table
 #' @importFrom stats prcomp
 #'
+#' @name pca
 #' @export
 get_pca <- function(elist) {
   nona <- replace_na(elist$E, 0)
@@ -20,9 +21,7 @@ get_pca <- function(elist) {
   )
 }
 
-#' Plot PCA
-#'
-#' PCA scatter plot with blanks and QC pool observations marked with a border
+#' @rdname pca
 #'
 #' @param pca The PCA and variance explained data from `get_pca()`
 #' @param x,y The principal components (prefixed with "PC") to plot on the X and Y axes
