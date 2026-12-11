@@ -152,6 +152,7 @@ verify_contrasts <- function(contrasts, data_groups) {
 #' interactively.
 #' @param treat_fc_threshold The fold-change threshold used to define
 #' second-generation p-values
+#' @param annotate_genes Whether to query the `db` to add gene annotations
 #' @inheritParams AnnotationDbi::mapIds keytype column multiVals
 #'
 #' @return The `top_table` with a gene column corresponding to the protein
@@ -163,13 +164,19 @@ verify_contrasts <- function(contrasts, data_groups) {
 #' @export
 annotate_results <- function(
   top_table,
-  db,
+  db = NULL,
   treat_fc_threshold = 1.25,
+  annotate_genes = TRUE,
   column = "SYMBOL",
   keytype = "UNIPROT",
   multiVals = "first"
 ) {
-  rlang::check_installed(db, reason = "to annotate proteins with their corresponding genes")
+  if (annotate_genes) {
+    if (is.null(db)) {
+      cli::cli_abort("Annotating genes requires a database package but {.field db} is NULL")
+    }
+    rlang::check_installed(db, reason = "to annotate proteins with their corresponding genes")
+  }
 
   logFC <- adj.P.Val <- CI.L <- CI.R <- PG.ProteinAccessions <- NULL
 
@@ -184,6 +191,9 @@ annotate_results <- function(
     )$p.delta,
     "uniprot" = sub("-.*", "", PG.ProteinAccessions)
   )
+  if (!annotate_genes) {
+    return(top_table)
+  }
 
   mapping <- AnnotationDbi::mapIds(
     utils::getFromNamespace(db, db),

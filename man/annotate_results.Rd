@@ -6,8 +6,9 @@
 \usage{
 annotate_results(
   top_table,
-  db,
+  db = NULL,
   treat_fc_threshold = 1.25,
+  annotate_genes = TRUE,
   column = "SYMBOL",
   keytype = "UNIPROT",
   multiVals = "first"
@@ -22,6 +23,8 @@ interactively.}
 
 \item{treat_fc_threshold}{The fold-change threshold used to define
 second-generation p-values}
+
+\item{annotate_genes}{Whether to query the \code{db} to add gene annotations}
 
 \item{column}{the column to search on (for \code{mapIds}).  Different from 
     \code{columns} in that it can only have a single element for the value}
