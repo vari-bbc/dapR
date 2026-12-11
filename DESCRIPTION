@@ -38,6 +38,7 @@ Suggests:
     knitr,
     patchwork,
     quarto,
+    RColorBrewer,
     testthat (>= 3.0.0),
     writexl,
     org.Hs.eg.db
