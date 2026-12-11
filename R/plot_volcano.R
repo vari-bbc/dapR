@@ -62,6 +62,9 @@ get_volcano_data <- function(
 
   pd <- fsubset(top_table, Contrast == contrast)
   p_val_col <- switch(sig_det, "fdr" = "adj.P.Val", "sgpv" = "sg.P.Val")
+  if (is.null(pd[[p_val_col]])) {
+    cli::cli_abort("{.val p_val_col} not found in the {.field top_table}")
+  }
   pd$Direction <- annotate_sig(pd$logFC, pd[[p_val_col]], alpha_level, sig_det = sig_det)
   pd
 }
