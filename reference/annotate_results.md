@@ -8,8 +8,9 @@ the `gene` column value is `NA` to avoid inaccurate annotations.
 ``` r
 annotate_results(
   top_table,
-  db,
+  db = NULL,
   treat_fc_threshold = 1.25,
+  annotate_genes = TRUE,
   column = "SYMBOL",
   keytype = "UNIPROT",
   multiVals = "first"
@@ -32,6 +33,10 @@ annotate_results(
 - treat_fc_threshold:
 
   The fold-change threshold used to define second-generation p-values
+
+- annotate_genes:
+
+  Whether to query the `db` to add gene annotations
 
 - column:
 

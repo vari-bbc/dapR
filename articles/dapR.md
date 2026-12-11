@@ -256,7 +256,7 @@ above blank are set to missing.
 
 .c(drop_table, blanks) %=% get_blank_drop_table(raw_data, re_blank = "PB", fc_threshold = 3)
 ## ℹ Identifying blank samples
-## ✔ Identified blank samples [7ms]
+## ✔ Identified blank samples [6ms]
 ## 
 ## ℹ Identified 24 peptides across 746 samples and 2 batches
 bf_data <- drop_blank_filtered(raw_data, drop_table, blanks, batched)
@@ -347,8 +347,11 @@ plot_abundance_heatmap(
 ![](dapR_files/figure-html/heatmap-1.png)
 
 [`get_diff_abundance()`](https://vari-bbc.github.io/dapR/reference/get_diff_abundance.md)
-gets the differential abundance which would usually be annotated with a
-package like `org.Hs.eg.db`. Here we don’t since its dummy data.
+gets the differential abundance which would usually be annotated with
+genes using a package like `org.Hs.eg.db` and
+[`annotate_results()`](https://vari-bbc.github.io/dapR/reference/annotate_results.md).
+Since we’re using dummy data we set `annotate_genes` to `FALSE` but this
+can also be done if a database is unavailable.
 
 ``` r
 
@@ -365,7 +368,7 @@ dap <- get_diff_abundance(
 
 ``` r
 
-# dap_annot <- annotate_results(elist_imputed)
+dap_annot <- annotate_results(dap, annotate_genes = FALSE)
 ```
 
 When the data has not been annotated with a “gene” column, the volcano
@@ -374,7 +377,7 @@ to the protein accessions columns.
 
 ``` r
 
-plot_volcano(dap, contrasts, sig_det = "fdr") |>
+plot_volcano(dap_annot, contrasts, sig_det = "sgpv") |>
   wrap_plots() +
   plot_layout(guides = "collect") &
   theme(legend.position = "top")
