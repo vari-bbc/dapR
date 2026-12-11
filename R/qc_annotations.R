@@ -28,8 +28,7 @@ count_annotations <- function(input_data) {
   by_group <- fgroup_by(n_by_unique, c("Sample", "Group"))
   counts_list <- list(
     n_by_unique = n_by_unique,
-    n_peptides_by_group = fsummarise(by_group, n_peptides = fsum(n_peptides)),
-    n_proteins_by_group = fsummarise(by_group, n_proteins = fsum(n_proteins))
+    n_by_group = fsummarise(by_group, n_peptides = fsum(n_peptides), n_proteins = fsum(n_proteins))
   )
 
   # Batch and SampleID are optional so add them if present
