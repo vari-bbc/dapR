@@ -58,7 +58,6 @@ analysis:
     - "B - C"
     - "B - D"
     - "C - D"
-    - "C - D"
     - "(A - C) - (B - D)"       # for delta-delta contrasts
   blocking_variable: "Batch"
   blank_fold_change_threshold: 3
