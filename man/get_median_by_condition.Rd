@@ -2,12 +2,22 @@
 % Please edit documentation in R/qc_medians.R
 \name{get_median_by_condition}
 \alias{get_median_by_condition}
-\title{Get abundances by condition and peptide or protein}
+\alias{plot_median_by_condition}
+\title{Get and plot abundances by condition and peptide or protein}
 \usage{
 get_median_by_condition(
   input_data,
   group_by = c("Group", "Batch"),
   level = c("peptide", "protein")
+)
+
+plot_median_by_condition(
+  input_data,
+  group_by = c("Group", "Batch"),
+  level = c("peptide", "protein"),
+  re_blank = "PB|Process_Blank|Process Blank",
+  pal = pals::tol(),
+  blank_color = "#666666"
 )
 }
 \arguments{
@@ -16,10 +26,18 @@ get_median_by_condition(
 \item{group_by}{Whether to compute medians by \code{"Group"} or \code{"Batch"}}
 
 \item{level}{Whether to compute medians by \code{"peptide"} or \code{"protein"}}
+
+\item{re_blank}{Regular expression to identify blanks}
+
+\item{pal}{Vector of colors to use}
+
+\item{blank_color}{Color to use for blanks}
 }
 \value{
-\code{data.table} of median abundances by condition
+\code{get_median_by_condition()}: \code{data.table} of median abundances by condition
+
+\code{plot_median_by_condition()}: \code{ggplot} of abundances by condition and group
 }
 \description{
-Get abundances by condition and peptide or protein
+Get and plot abundances by condition and peptide or protein
 }

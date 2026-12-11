@@ -1,4 +1,4 @@
-#' Get abundances by condition and peptide or protein
+#' Get and plot abundances by condition and peptide or protein
 #'
 #' @param input_data tidy proteome dataset, `data.table`
 #' @param group_by Whether to compute medians by `"Group"` or `"Batch"`
@@ -6,7 +6,7 @@
 #'
 #' @importFrom collapse group_by_vars fmedian fsummarise
 #'
-#' @return `data.table` of median abundances by condition
+#' @return `get_median_by_condition()`: `data.table` of median abundances by condition
 #'
 #' @export
 get_median_by_condition <- function(input_data, group_by = c("Group", "Batch"), level = c("peptide", "protein")) {
@@ -23,16 +23,14 @@ get_median_by_condition <- function(input_data, group_by = c("Group", "Batch"), 
     fsummarise(median_abundance = fmedian(EG.TotalQuantity))
 }
 
-#' Plot abundances by condition and peptide or protein
+#' @rdname get_median_by_condition
 #'
-#' @param input_data Median abundances by peptide or protein
-#' @inheritParams get_median_by_condition group_by level
 #' @inheritParams get_annotation_colors re_blank pal blank_color
 #'
 #' @importFrom ggplot2 ggplot aes labs scale_color_manual
 #' @importFrom rlang .data
 #'
-#' @return ggplot of abundances by condition and group
+#' @return `plot_median_by_condition()`: `ggplot` of abundances by condition and group
 #' @export
 plot_median_by_condition <- function(
   input_data,
