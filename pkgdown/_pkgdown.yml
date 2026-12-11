@@ -37,8 +37,7 @@ reference:
       - plot_median_by_condition
   - subtitle: PCA
     contents:
-      - get_pca
-      - plot_pca
+      - pca
   - title: Modelling
     contents:
       - get_dpc
