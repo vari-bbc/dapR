@@ -2,9 +2,12 @@
 % Please edit documentation in R/filter_zero_var.R
 \name{filter_zero_var}
 \alias{filter_zero_var}
-\title{Filter elist object for zero variance peptides}
+\alias{get_zero_var_rows}
+\title{Identify and filter \code{EList} object for zero variance peptides}
 \usage{
 filter_zero_var(elist, zero_var_rows = NULL)
+
+get_zero_var_rows(elist)
 }
 \arguments{
 \item{elist}{EList object, usually post imputation with \code{limpa::dpcQuant()}}
@@ -14,7 +17,13 @@ filter_zero_var(elist, zero_var_rows = NULL)
 }
 \value{
 EList with zero variance peptides removed
+
+Vector of row numbers with zero variance
 }
 \description{
-Filter elist object for zero variance peptides
+Zero variance peptides include peptides with missing values across all
+samples as well as those with zero variance in their intensities. Use
+\code{get_zero_var_rows()} to identify such rows before filtering. NAs are
+removed during row variance calculations and any NAs among the zero variance
+row indices are treated as zero variance and dropped.
 }

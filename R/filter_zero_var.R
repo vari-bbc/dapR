@@ -1,4 +1,10 @@
-#' Filter elist object for zero variance peptides
+#' Identify and filter `EList` object for zero variance peptides
+#'
+#' Zero variance peptides include peptides with missing values across all
+#' samples as well as those with zero variance in their intensities. Use
+#' `get_zero_var_rows()` to identify such rows before filtering. NAs are
+#' removed during row variance calculations and any NAs among the zero variance
+#' row indices are treated as zero variance and dropped.
 #'
 #' @param elist EList object, usually post imputation with `limpa::dpcQuant()`
 #' @param zero_var_rows Rows with zero variance. Can be specified if
@@ -25,9 +31,7 @@ filter_zero_var <- function(elist, zero_var_rows = NULL) {
   elist[!zero_var_rows, ]
 }
 
-#' Identify rows with zero variance
-#'
-#' @param elist EList object
+#' @rdname filter_zero_var
 #'
 #' @return Vector of row numbers with zero variance
 #' @export
