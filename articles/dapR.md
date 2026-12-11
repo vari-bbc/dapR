@@ -74,7 +74,6 @@ cfg <- read_config(tmp_config_file)
 ## • B - C
 ## • B - D
 ## • C - D
-## • C - D
 ## • (A - C) - (B - D) Δ-Δ
 ## ℹ Using Batch as blocking variable
 ## 
@@ -130,13 +129,30 @@ raw_data <- read_data(
 
 QC involves examining the abundances and annotations in the data.
 
-### Median abundance by group
+### Median abundance by group and batch
 
 ``` r
 
-pep <- plot_median_by_condition(raw_data, group_by = "Group", level = "peptide")
-prot <- plot_median_by_condition(raw_data, group_by = "Group", level = "protein")
-pep + prot + plot_layout(guides = "collect")
+plot_args <- expand.grid(
+  group_by = c("Group", "Batch"),
+  level = c("peptide", "protein"),
+  stringsAsFactors = FALSE
+) |> roworderv("group_by", decreasing = TRUE)
+
+lapply(seq_row(plot_args), function(i) {
+  plot_median_by_condition(
+    raw_data,
+    group_by = plot_args[i, "group_by"],
+    level = plot_args[i, "level"]
+  )
+}) |>
+  wrap_plots(nrow = 2) +
+  plot_layout(
+    guides = "collect",
+    axes = "collect_y",
+    axis_titles = "collect"
+  ) &
+  theme(plot.title = element_text(size = 10))
 ```
 
 ![](dapR_files/figure-html/plot_medians-1.png)
@@ -251,7 +267,7 @@ above blank are set to missing.
 
 .c(drop_table, blanks) %=% get_blank_drop_table(raw_data, re_blank = "PB", fc_threshold = 3)
 ## ℹ Identifying blank samples
-## ✔ Identified blank samples [5ms]
+## ✔ Identified blank samples [8ms]
 ## 
 ## ℹ Identified 24 peptides across 746 samples and 2 batches
 bf_data <- drop_blank_filtered(raw_data, drop_table, blanks, batched)
@@ -344,7 +360,8 @@ plot_abundance_heatmap(
 ![](dapR_files/figure-html/heatmap-1.png)
 
 [`get_diff_abundance()`](https://vari-bbc.github.io/dapR/reference/get_diff_abundance.md)
-gets
+gets the differential abundance which would usually be annotated with a
+package like `org.Hs.eg.db`. Here we don’t since its dummy data.
 
 ``` r
 
@@ -364,10 +381,26 @@ dap <- get_diff_abundance(
 # dap_annot <- annotate_results(elist_imputed)
 ```
 
+When the data has not been annotated with a “gene” column, the volcano
+plotter will fallback to the genes column that was in the input data or
+to the protein accessions columns.
+
 ``` r
 
 plot_volcano(dap, contrasts, sig_det = "fdr") |>
   wrap_plots()
+## ✖ "gene" column not found in the data.
+## ℹ Using "PG.Genes" instead
+## ✖ "gene" column not found in the data.
+## ℹ Using "PG.Genes" instead
+## ✖ "gene" column not found in the data.
+## ℹ Using "PG.Genes" instead
+## ✖ "gene" column not found in the data.
+## ℹ Using "PG.Genes" instead
+## ✖ "gene" column not found in the data.
+## ℹ Using "PG.Genes" instead
+## ✖ "gene" column not found in the data.
+## ℹ Using "PG.Genes" instead
 ```
 
 ![](dapR_files/figure-html/volcanoes-1.png)
