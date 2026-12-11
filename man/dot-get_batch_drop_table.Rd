@@ -11,7 +11,8 @@
 
 \item{blanks}{Vector of blank samples}
 
-\item{fc_threshold}{Fold change threshold comparted to blanks below which data are filtered out}
+\item{fc_threshold}{Fold change threshold comparted to blanks below which
+data are filtered out}
 }
 \description{
 Blank filter one batch

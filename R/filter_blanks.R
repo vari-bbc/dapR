@@ -1,19 +1,23 @@
-#' Blank filter data by batch
+#' Identify and filter intensities below blank levels
 #'
-#' @details
 #' For each peptide, a sample value must exceed the loudest process blank in
 #' its own batch by at least `fc_threshold` fold; values that don't are set to
-#' NA. The blanks are only used to decide what to drop -- surviving values keep
+#' NA. The blanks are only used to decide what to drop - surviving values keep
 #' their original intensities, they are not blank-subtracted. Expects
 #' `input_data` peptide intensities to be log2 transformed, which makes the
-#' fold change a simple subtraction.
+#' fold change a simple subtraction. `filter_blanks()` identifies the data to
+#' remove using `get_batch_drop_table()`. `drop_blank_filtered()` drops that
+#' data by joining `input_data` on `drop_table`, setting the value column of
+#' the match to NA and returning only non-blank samples.
 #'
-#' @param input_data `data.table` from `read_data()` (or helpers `read_proteome_discover()`/`read_spectronaut()`)
+#' @param input_data `data.table` from `read_data()` (or helpers
+#' `read_proteome_discover()`/`read_spectronaut()`)
 #' @param re_blank Regular expression used to extract blank identifier
-#' @param fc_threshold Fold change threshold comparted to blanks below which data are filtered out
+#' @param fc_threshold Fold change threshold comparted to blanks below which
+#' data are filtered out
 #'
-#' @returns inputData without the peptides that don't meet the threshold and
-#' without the blanks used for filtering
+#' @returns `filter_blanks()`: inputData without the peptides that don't meet
+#' the threshold and without the blanks used for filtering
 #'
 #' @importFrom collapse %=% .c fselect fnunique
 #'
@@ -58,19 +62,19 @@ filter_blanks <- function(input_data, re_blank, fc_threshold = 3) {
   cli::cli_alert_info(msg)
 }
 
-#' Identify data that falls under the provided threshold by batch across batches
-#'
-#' @inherit filter_blanks details
+#' @rdname filter_blanks
 #'
 #' @inheritParams filter_blanks
 #' @param is_batched Whether the data contains batches
 #' @param .solo Whether `get_blank_drop_table()` was called directly (`TRUE`)
-#' or through `filter_blanks()` (`FALSE`). Used for formatting alerts.
+#' or through `filter_blanks()` (`FALSE`). Internally used for formatting alerts.
 #'
-#' @returns named list where `drop_table` is a data.table containing peptides
-#' below the set threshold and `blanks` are the Sample names corresponding to
-#' blank samples. This table does not contain any of the blanks or other
-#' control sequences.
+#' @returns `get_blank_drop_table()`: named list where `drop_table` is a
+#' data.table containing peptides below the set threshold and `blanks` are the
+#' Sample names corresponding to blank samples. The `blanks` are provided
+#' because `drop_table` does not contain any of the blanks or other control
+#' sequences that need to be dropped so it can be used to examine the non-blank
+#' data that gets removed.
 #'
 #' @importFrom collapse dapply fsubset fselect fnunique funique
 #' @importFrom data.table %like% %ilike% .SD
@@ -128,18 +132,16 @@ get_blank_drop_table <- function(input_data, re_blank, fc_threshold = 5, is_batc
     fsubset(diff < fc_threshold)
 }
 
-#' Drop data that fails to meet the blank fold change threshold as found by `get_blank_drop_table()`
-#'
-#' Performs a join on the table of value to be dropped and sets the value
-#' column of the match to NA, returning only non-blank data
+#' @rdname filter_blanks
 #'
 #' @inheritParams filter_blanks input_data
 #' @inheritParams get_blank_drop_table is_batched
 #' @param blanks Vector of blank samples
-#' @param drop_table `data.table` of data points that don't meet the blank fold threshold from `get_blank_drop_table()`
+#' @param drop_table `data.table` of data points that don't meet the blank fold
+#' threshold from `get_blank_drop_table()`
 #'
-#' @returns filtered `input_data` where values in `drop_table` are set to NA and
-#' blank samples removed
+#' @returns `drop_blank_filtered()`: filtered `input_data` where values in
+#' `drop_table` are set to NA and blank samples removed
 #'
 #' @importFrom collapse fsubset
 #' @importFrom data.table copy :=

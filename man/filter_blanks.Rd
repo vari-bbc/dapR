@@ -2,30 +2,64 @@
 % Please edit documentation in R/filter_blanks.R
 \name{filter_blanks}
 \alias{filter_blanks}
-\title{Blank filter data by batch}
+\alias{get_blank_drop_table}
+\alias{drop_blank_filtered}
+\title{Identify and filter intensities below blank levels}
 \usage{
 filter_blanks(input_data, re_blank, fc_threshold = 3)
+
+get_blank_drop_table(
+  input_data,
+  re_blank,
+  fc_threshold = 5,
+  is_batched = NULL,
+  .solo = TRUE
+)
+
+drop_blank_filtered(input_data, drop_table, blanks, is_batched)
 }
 \arguments{
-\item{input_data}{\code{data.table} from \code{read_data()} (or helpers \code{read_proteome_discover()}/\code{read_spectronaut()})}
+\item{input_data}{\code{data.table} from \code{read_data()} (or helpers
+\code{read_proteome_discover()}/\code{read_spectronaut()})}
 
 \item{re_blank}{Regular expression used to extract blank identifier}
 
-\item{fc_threshold}{Fold change threshold comparted to blanks below which data are filtered out}
+\item{fc_threshold}{Fold change threshold comparted to blanks below which
+data are filtered out}
+
+\item{is_batched}{Whether the data contains batches}
+
+\item{.solo}{Whether \code{get_blank_drop_table()} was called directly (\code{TRUE})
+or through \code{filter_blanks()} (\code{FALSE}). Internally used for formatting alerts.}
+
+\item{drop_table}{\code{data.table} of data points that don't meet the blank fold
+threshold from \code{get_blank_drop_table()}}
+
+\item{blanks}{Vector of blank samples}
 }
 \value{
-inputData without the peptides that don't meet the threshold and
-without the blanks used for filtering
+\code{filter_blanks()}: inputData without the peptides that don't meet
+the threshold and without the blanks used for filtering
+
+\code{get_blank_drop_table()}: named list where \code{drop_table} is a
+data.table containing peptides below the set threshold and \code{blanks} are the
+Sample names corresponding to blank samples. The \code{blanks} are provided
+because \code{drop_table} does not contain any of the blanks or other control
+sequences that need to be dropped so it can be used to examine the non-blank
+data that gets removed.
+
+\code{drop_blank_filtered()}: filtered \code{input_data} where values in
+\code{drop_table} are set to NA and blank samples removed
 }
 \description{
-Blank filter data by batch
-}
-\details{
 For each peptide, a sample value must exceed the loudest process blank in
 its own batch by at least \code{fc_threshold} fold; values that don't are set to
-NA. The blanks are only used to decide what to drop -- surviving values keep
+NA. The blanks are only used to decide what to drop - surviving values keep
 their original intensities, they are not blank-subtracted. Expects
 \code{input_data} peptide intensities to be log2 transformed, which makes the
-fold change a simple subtraction.
+fold change a simple subtraction. \code{filter_blanks()} identifies the data to
+remove using \code{get_batch_drop_table()}. \code{drop_blank_filtered()} drops that
+data by joining \code{input_data} on \code{drop_table}, setting the value column of
+the match to NA and returning only non-blank samples.
 }
 \concept{qc}

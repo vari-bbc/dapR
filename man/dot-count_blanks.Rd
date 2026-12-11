@@ -12,7 +12,7 @@
 \item{is_batched}{Whether the data contains batches}
 
 \item{.solo}{Whether \code{get_blank_drop_table()} was called directly (\code{TRUE})
-or through \code{filter_blanks()} (\code{FALSE}). Used for formatting alerts.}
+or through \code{filter_blanks()} (\code{FALSE}). Internally used for formatting alerts.}
 }
 \value{
 NONE, prints an alert with counts of peptides, samples and batches
