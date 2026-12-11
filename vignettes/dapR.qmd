@@ -186,8 +186,7 @@ plot_grouped_annotations <- function(counts, facet_batch = FALSE) {
     theme(legend.position = "bottom", plot.margin = margin(t = 10, r = 75, b = 10, l = 10))
 }
 
-plot_grouped_annotations(counts_raw, facet_batch = TRUE)
-plot_grouped_annotations(counts_raw)
+plot_grouped_annotations(counts_raw, facet_batch = batched)
 ```
 
 ### Model the missingness profile
