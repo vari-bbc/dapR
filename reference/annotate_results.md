@@ -8,9 +8,9 @@ the `gene` column value is `NA` to avoid inaccurate annotations.
 ``` r
 annotate_results(
   top_table,
+  annotate_genes = TRUE,
   db = NULL,
   treat_fc_threshold = 1.25,
-  annotate_genes = TRUE,
   column = "SYMBOL",
   keytype = "UNIPROT",
   multiVals = "first"
@@ -24,6 +24,10 @@ annotate_results(
   Output of
   [`limma::topTable`](https://rdrr.io/pkg/limma/man/toptable.html)
 
+- annotate_genes:
+
+  Whether to query the `db` to add gene annotations
+
 - db:
 
   The annotation database to use such as org.Hs.eg.db. This package must
@@ -33,10 +37,6 @@ annotate_results(
 - treat_fc_threshold:
 
   The fold-change threshold used to define second-generation p-values
-
-- annotate_genes:
-
-  Whether to query the `db` to add gene annotations
 
 - column:
 
