@@ -1,11 +1,12 @@
 #' Plot differential abundance volcanoes
 #'
 #' This set of functions are used to produce volcano plot data and make the
-#' visualizations. The top user-level function is `plot_volcano()` which
-#' supports plotting multiple contrasts. It calls `get_volcano_data()` for each
-#' contrast to get and format the data and `volcano_plotter()` to make the
-#' plot. Plots can use significance cutoffs based on FDR or second-generation
-#' P-values, computed with `annotate_sig()`.
+#' visualizations. Volcano plots show unadjusted P-value by log fold change,
+#' colored by whether a data point is significant or not. The top user-level
+#' function is `plot_volcano()` which supports plotting multiple contrasts. It
+#' calls `get_volcano_data()` for each contrast to get and format the data and
+#' `volcano_plotter()` to make the plot. Plots can use significance cutoffs
+#' based on FDR or second-generation P-values, computed with `annotate_sig()`.
 #'
 #' @details
 #' `plot_volcano()` uses the annotated gene columns produced by
@@ -131,7 +132,7 @@ volcano_plotter <- function(
     pd,
     aes(
       x = .data$logFC,
-      y = -log10(.data$adj.P.Val),
+      y = -log10(.data$P.Value),
       color = .data$Direction,
       label = .data[[label_col]]
     )
@@ -147,7 +148,7 @@ volcano_plotter <- function(
     scale_color_manual(values = point_colors) +
     labs(
       x = expression(log[2] ~ FC),
-      y = expression(-log[10] ~ "(FDR)"),
+      y = expression(-log[10] ~ "unadjusted P-value"),
       subtitle = pd$Contrast[1],
       title = paste("Volcano colored by", toupper(sig_det)),
       caption = paste("Significance was determined using", toupper(sig_det)),

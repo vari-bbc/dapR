@@ -74,11 +74,12 @@ annotate_sig(logFC, p_val, fdr_threshold, sig_det = c("fdr", "sgpv"))
 }
 \description{
 This set of functions are used to produce volcano plot data and make the
-visualizations. The top user-level function is \code{plot_volcano()} which
-supports plotting multiple contrasts. It calls \code{get_volcano_data()} for each
-contrast to get and format the data and \code{volcano_plotter()} to make the
-plot. Plots can use significance cutoffs based on FDR or second-generation
-P-values, computed with \code{annotate_sig()}.
+visualizations. Volcano plots show unadjusted P-value by log fold change,
+colored by whether a data point is significant or not. The top user-level
+function is \code{plot_volcano()} which supports plotting multiple contrasts. It
+calls \code{get_volcano_data()} for each contrast to get and format the data and
+\code{volcano_plotter()} to make the plot. Plots can use significance cutoffs
+based on FDR or second-generation P-values, computed with \code{annotate_sig()}.
 }
 \details{
 \code{plot_volcano()} uses the annotated gene columns produced by
