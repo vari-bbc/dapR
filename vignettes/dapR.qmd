@@ -13,6 +13,9 @@ vignette: >
   %\VignetteEncoding{UTF-8}
 ---
 
+<!-- For datatable to render -->
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+
 ```{r}
 #| label: setup
 library("dapR")
@@ -138,9 +141,7 @@ counts by group`.
 #| label: counts
 counts_raw <- count_annotations(raw_data)
 annot_table <- get_annotation_table(counts_raw)
-library(DT)
-datatable(annot_table)
-
+DT::datatable(annot_table)
 plot_annotations(counts_raw, kind = "peptide", color_by = "is_unique")
 ```
 
