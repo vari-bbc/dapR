@@ -147,12 +147,12 @@ verify_contrasts <- function(contrasts, data_groups) {
 #' `gene` column value is `NA` to avoid inaccurate annotations.
 #'
 #' @param top_table Output of `limma::topTable`
+#' @param annotate_genes Whether to query the `db` to add gene annotations
 #' @param db The annotation database to use such as org.Hs.eg.db. This package
 #' must be installed or the function will prompt for its installation when run
 #' interactively.
 #' @param treat_fc_threshold The fold-change threshold used to define
 #' second-generation p-values
-#' @param annotate_genes Whether to query the `db` to add gene annotations
 #' @inheritParams AnnotationDbi::mapIds keytype column multiVals
 #'
 #' @return The `top_table` with a gene column corresponding to the protein
@@ -164,9 +164,9 @@ verify_contrasts <- function(contrasts, data_groups) {
 #' @export
 annotate_results <- function(
   top_table,
+  annotate_genes = TRUE,
   db = NULL,
   treat_fc_threshold = 1.25,
-  annotate_genes = TRUE,
   column = "SYMBOL",
   keytype = "UNIPROT",
   multiVals = "first"

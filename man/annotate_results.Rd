@@ -6,9 +6,9 @@
 \usage{
 annotate_results(
   top_table,
+  annotate_genes = TRUE,
   db = NULL,
   treat_fc_threshold = 1.25,
-  annotate_genes = TRUE,
   column = "SYMBOL",
   keytype = "UNIPROT",
   multiVals = "first"
@@ -17,14 +17,14 @@ annotate_results(
 \arguments{
 \item{top_table}{Output of \code{limma::topTable}}
 
+\item{annotate_genes}{Whether to query the \code{db} to add gene annotations}
+
 \item{db}{The annotation database to use such as org.Hs.eg.db. This package
 must be installed or the function will prompt for its installation when run
 interactively.}
 
 \item{treat_fc_threshold}{The fold-change threshold used to define
 second-generation p-values}
-
-\item{annotate_genes}{Whether to query the \code{db} to add gene annotations}
 
 \item{column}{the column to search on (for \code{mapIds}).  Different from 
     \code{columns} in that it can only have a single element for the value}
