@@ -74,7 +74,7 @@ cfg <- read_config(tmp_config_file)
 ## • B - D
 ## • C - D
 ## • (A - C) - (B - D) Δ-Δ
-## ℹ Using Batch as blocking variable
+## ℹ Not using any blocking variables
 ## 
 ## ── Annotation
 ## 
