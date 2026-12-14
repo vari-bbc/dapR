@@ -6,16 +6,18 @@
     }
   };
 </script><script src="../lightswitch.js"></script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Plot differential abundance volcanoes — plot_volcano"><meta name="description" content="This set of functions are used to produce volcano plot data and make the
-visualizations. The top user-level function is plot_volcano() which
-supports plotting multiple contrasts. It calls get_volcano_data() for each
-contrast to get and format the data and volcano_plotter() to make the
-plot. Plots can use significance cutoffs based on FDR or second-generation
-P-values, computed with annotate_sig()."><meta property="og:description" content="This set of functions are used to produce volcano plot data and make the
-visualizations. The top user-level function is plot_volcano() which
-supports plotting multiple contrasts. It calls get_volcano_data() for each
-contrast to get and format the data and volcano_plotter() to make the
-plot. Plots can use significance cutoffs based on FDR or second-generation
-P-values, computed with annotate_sig()."></head><body>
+visualizations. Volcano plots show unadjusted P-value by log fold change,
+colored by whether a data point is significant or not. The top user-level
+function is plot_volcano() which supports plotting multiple contrasts. It
+calls get_volcano_data() for each contrast to get and format the data and
+volcano_plotter() to make the plot. Plots can use significance cutoffs
+based on FDR or second-generation P-values, computed with annotate_sig()."><meta property="og:description" content="This set of functions are used to produce volcano plot data and make the
+visualizations. Volcano plots show unadjusted P-value by log fold change,
+colored by whether a data point is significant or not. The top user-level
+function is plot_volcano() which supports plotting multiple contrasts. It
+calls get_volcano_data() for each contrast to get and format the data and
+volcano_plotter() to make the plot. Plots can use significance cutoffs
+based on FDR or second-generation P-values, computed with annotate_sig()."></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -57,11 +59,12 @@ P-values, computed with annotate_sig()."></head><body>
 
     <div class="ref-description section level2">
     <p>This set of functions are used to produce volcano plot data and make the
-visualizations. The top user-level function is <code>plot_volcano()</code> which
-supports plotting multiple contrasts. It calls <code>get_volcano_data()</code> for each
-contrast to get and format the data and <code>volcano_plotter()</code> to make the
-plot. Plots can use significance cutoffs based on FDR or second-generation
-P-values, computed with <code>annotate_sig()</code>.</p>
+visualizations. Volcano plots show unadjusted P-value by log fold change,
+colored by whether a data point is significant or not. The top user-level
+function is <code>plot_volcano()</code> which supports plotting multiple contrasts. It
+calls <code>get_volcano_data()</code> for each contrast to get and format the data and
+<code>volcano_plotter()</code> to make the plot. Plots can use significance cutoffs
+based on FDR or second-generation P-values, computed with <code>annotate_sig()</code>.</p>
     </div>
 
     <div class="section level2">

@@ -3,7 +3,6 @@
 ``` r
 
 library("dapR")
-library("collapse")
 library("patchwork")
 library("ggplot2")
 theme_set(theme_bw(base_size = 10))
@@ -133,20 +132,20 @@ QC involves examining the abundances and annotations in the data.
 
 ``` r
 
-plot_args <- expand.grid(
-  group_by = c("Group", "Batch"),
+plot_args <- expand.grid( # produce a matrix of the combinations needed
+  group_by = c("Group", if(batched) "Batch" else NULL),
   level = c("peptide", "protein"),
   stringsAsFactors = FALSE
-) |> roworderv("group_by", decreasing = TRUE)
+) |> collapse::roworderv("group_by", decreasing = TRUE) # so we plot Group before batch
 
-lapply(seq_row(plot_args), function(i) {
+lapply(collapse::seq_row(plot_args), function(i) {
   plot_median_by_condition(
     raw_data,
     group_by = plot_args[i, "group_by"],
     level = plot_args[i, "level"]
   )
 }) |>
-  wrap_plots(nrow = 2) +
+  wrap_plots(ncol = 2) +
   plot_layout(
     guides = "collect",
     axes = "collect_y",
@@ -254,9 +253,11 @@ above blank are set to missing.
 
 ``` r
 
+use("collapse", c("%=%", ".c"))
+## collapse 2.1.9, see ?`collapse-package` or ?`collapse-documentation`
 .c(drop_table, blanks) %=% get_blank_drop_table(raw_data, re_blank = "PB", fc_threshold = 3)
 ## ℹ Identifying blank samples
-## ✔ Identified blank samples [5ms]
+## ✔ Identified blank samples [6ms]
 ## 
 ## ℹ Identified 24 peptides across 746 samples and 2 batches
 bf_data <- drop_blank_filtered(raw_data, drop_table, blanks, batched)
@@ -283,13 +284,15 @@ PCA colored by group
 
 ``` r
 
-if (batched) {
-  plot_pca(pca_raw, color_by = "Batch") + labs(title = "Before blank filtering")
-  plot_pca(pca_bf, color_by = "Batch", label_by = "Batch") + labs(title = "After blank filtering")
-}
+plot_pca(pca_raw, color_by = "Batch") + labs(title = "Before blank filtering")
+plot_pca(pca_bf, color_by = "Batch", label_by = "Batch") + labs(title = "After blank filtering")
 ```
 
 ![](dapR_files/figure-html/pca-batch-1.png)
+
+PCA colored by batch
+
+![](dapR_files/figure-html/pca-batch-2.png)
 
 PCA colored by batch
 
@@ -368,8 +371,56 @@ dap <- get_diff_abundance(
 
 ``` r
 
-dap_annot <- annotate_results(dap, annotate_genes = FALSE)
+head(dap)
 ```
+
+       Contrast PG.ProteinAccessions PG.Genes NPrec   PropObs     logFC      CI.L
+         <char>               <char>   <char> <num>     <num>     <num>     <num>
+    1:    A - B           Protein228  Gene228     4 0.9479167  3.584590  3.265840
+    2:    A - B           Protein250  Gene250     4 0.8645833 -3.665754 -4.002094
+    3:    A - B           Protein181  Gene181     4 0.7291667  3.517270  3.178234
+    4:    A - B           Protein247  Gene247     4 0.8645833  3.654735  3.296975
+    5:    A - B           Protein168  Gene168     4 0.8750000  3.348812  3.016906
+    6:    A - B           Protein211  Gene211     4 0.8750000  3.472663  3.115741
+            CI.R   AveExpr         t      P.Value    adj.P.Val        B
+           <num>     <num>     <num>        <num>        <num>    <num>
+    1:  3.903339  9.199781  22.87457 6.746296e-22 1.679828e-19 39.95177
+    2: -3.329414 10.025360 -22.16909 1.793671e-21 2.233120e-19 38.94909
+    3:  3.856306  7.798742  21.10200 8.301258e-21 6.890044e-19 37.39352
+    4:  4.012494  9.832364  20.77916 1.337239e-20 8.324315e-19 36.98056
+    5:  3.680718  7.353510  20.52291 1.961326e-20 9.767403e-19 36.58404
+    6:  3.829584  8.767160  19.79034 5.999299e-20 2.489709e-18 35.50059
+
+``` r
+
+dap_annot <- annotate_results(dap, annotate_genes = FALSE)
+head(dap_annot)
+```
+
+       Contrast PG.ProteinAccessions PG.Genes NPrec   PropObs     logFC      CI.L
+         <char>               <char>   <char> <num>     <num>     <num>     <num>
+    1:    A - B           Protein228  Gene228     4 0.9479167  3.584590  3.265840
+    2:    A - B           Protein250  Gene250     4 0.8645833 -3.665754 -4.002094
+    3:    A - B           Protein181  Gene181     4 0.7291667  3.517270  3.178234
+    4:    A - B           Protein247  Gene247     4 0.8645833  3.654735  3.296975
+    5:    A - B           Protein168  Gene168     4 0.8750000  3.348812  3.016906
+    6:    A - B           Protein211  Gene211     4 0.8750000  3.472663  3.115741
+            CI.R   AveExpr         t      P.Value    adj.P.Val        B       absFC
+           <num>     <num>     <num>        <num>        <num>    <num>       <num>
+    1:  3.903339  9.199781  22.87457 6.746296e-22 1.679828e-19 39.95177 11.99689824
+    2: -3.329414 10.025360 -22.16909 1.793671e-21 2.233120e-19 38.94909  0.07879489
+    3:  3.856306  7.798742  21.10200 8.301258e-21 6.890044e-19 37.39352 11.44995637
+    4:  4.012494  9.832364  20.77916 1.337239e-20 8.324315e-19 36.98056 12.59461239
+    5:  3.680718  7.353510  20.52291 1.961326e-20 9.767403e-19 36.58404 10.18809037
+    6:  3.829584  8.767160  19.79034 5.999299e-20 2.489709e-18 35.50059 11.10134587
+       sg.P.Val    uniprot
+          <num>     <char>
+    1:        0 Protein228
+    2:        0 Protein250
+    3:        0 Protein181
+    4:        0 Protein247
+    5:        0 Protein168
+    6:        0 Protein211
 
 When the data has not been annotated with a “gene” column, the volcano
 plotter will fallback to the genes column that was in the input data or
@@ -396,3 +447,74 @@ plot_volcano(dap_annot, contrasts, sig_det = "sgpv") |>
 ```
 
 ![](dapR_files/figure-html/volcanoes-1.png)
+
+## References
+
+Limpa on Bioconductor:
+<https://bioconductor.org/packages/release/bioc/html/limp.html>
+
+Li M, Cobbold SA, Smyth GK (2025). “Quantification and differential
+analysis of mass spectrometry proteomics data with probabilistic
+recovery of information from missing values.” *bioRxiv*, **April 29**,
+651125.
+[doi:10.1101/2025.04.28.651125](https://doi.org/10.1101/2025.04.28.651125).
+
+Li M, Smyth GK (2023). “Neither random nor censored: estimating
+intensity-dependent probabilities for missing values in label-free
+proteomics.” *Bioinformatics*, **39**(5), btad200.
+[doi:10.1093/bioinformatics/btad200](https://doi.org/10.1093/bioinformatics/btad200).
+
+## Session info
+
+    R version 4.6.2 (2026-10-29)
+    Platform: x86_64-pc-linux-gnu
+    Running under: Ubuntu 26.04.1 LTS
+
+    Matrix products: default
+    BLAS:   /usr/lib/x86_64-linux-gnu/openblas-pthread/libblas.so.3
+    LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.32.so;  LAPACK version 3.12.0
+
+    locale:
+     [1] LC_CTYPE=C.UTF-8       LC_NUMERIC=C           LC_TIME=C.UTF-8
+     [4] LC_COLLATE=C.UTF-8     LC_MONETARY=C.UTF-8    LC_MESSAGES=C.UTF-8
+     [7] LC_PAPER=C.UTF-8       LC_NAME=C              LC_ADDRESS=C
+    [10] LC_TELEPHONE=C         LC_MEASUREMENT=C.UTF-8 LC_IDENTIFICATION=C
+
+    time zone: UTC
+    tzcode source: system (glibc)
+
+    attached base packages:
+    [1] stats     graphics  grDevices utils     datasets  methods   base
+
+    other attached packages:
+    [1] collapse_2.1.9  DT_0.34.0       ggplot2_4.0.5   patchwork_1.3.2
+    [5] dapR_0.0.0.9000
+
+    loaded via a namespace (and not attached):
+     [1] KEGGREST_1.52.2      gtable_0.3.6         bslib_0.12.0
+     [4] xfun_0.63            htmlwidgets_1.6.4    processx_3.10.0
+     [7] ggrepel_0.9.8        Biobase_2.72.0       limpa_1.4.2
+    [10] callr_3.8.0          ps_1.9.3             crosstalk_1.2.2
+    [13] vctrs_0.7.4          tools_4.6.2          generics_0.1.4
+    [16] stats4_4.6.2         parallel_4.6.2       AnnotationDbi_1.74.0
+    [19] RSQLite_3.54.1       blob_1.3.0           pheatmap_1.0.13
+    [22] data.table_1.18.6.1  RColorBrewer_1.1-3   S7_1.0.1
+    [25] S4Vectors_0.50.3     pals_1.10            lifecycle_1.0.5
+    [28] compiler_4.6.2       farver_2.1.2         Biostrings_2.80.2
+    [31] statmod_1.5.2        ggforce_0.6.0        mapproj_1.2.12
+    [34] Seqinfo_1.2.0        sass_0.5.0           htmltools_0.5.9
+    [37] maps_3.4.4           yaml_2.3.12          jquerylib_0.1.4
+    [40] pillar_1.11.1        crayon_1.5.3         MASS_7.3-66
+    [43] cachem_1.1.0         limma_3.68.5         org.Hs.eg.db_3.23.1
+    [46] tidyselect_1.2.1     digest_0.6.39        stringi_1.8.9
+    [49] labeling_0.4.3       polyclip_1.10-7      fastmap_1.2.0
+    [52] grid_4.6.2           colorspace_2.1-4     cli_3.6.6
+    [55] magrittr_2.0.5       dichromat_2.0-1      withr_3.0.3
+    [58] scales_1.4.0         bit64_4.8.6          rmarkdown_2.32
+    [61] XVector_0.52.0       httr_1.4.9           matrixStats_1.5.0
+    [64] bit_4.6.0            otel_0.3.0           png_0.1-9
+    [67] memoise_2.0.1        evaluate_1.0.5       knitr_1.52
+    [70] IRanges_2.46.0       rlang_1.3.0          Rcpp_1.1.2
+    [73] glue_1.8.1           DBI_1.4.0            tweenr_2.0.3
+    [76] BiocGenerics_0.58.1  jsonlite_2.0.0       sgpv_1.1.0
+    [79] R6_2.6.1            
