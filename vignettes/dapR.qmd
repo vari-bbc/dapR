@@ -312,3 +312,21 @@ plot_volcano(dap_annot, contrasts, sig_det = "sgpv") |>
   plot_layout(guides = "collect") &
   theme(legend.position = "top")
 ```
+
+## References
+
+Limpa on Bioconductor:
+<https://bioconductor.org/packages/release/bioc/html/limp.html>
+
+```{r}
+#| echo: false
+#| output: asis
+print(citation("limpa"), style = "html")
+```
+
+## Session info
+```{r}
+#| label: sessionInfo
+#| echo: false
+sessionInfo()
+```
