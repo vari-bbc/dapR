@@ -99,14 +99,14 @@ raw_data <- read_data(
 
 QC involves examining the abundances and annotations in the data.
 
-### Median abundance by group and batch
+### Median abundance by group `r ifelse(batched, "and batch", "")`
 
 ```{r}
 #| label: plot_medians
-#| fig-width: 8
-#| fig-height: 6
-plot_args <- expand.grid(
-  group_by = c("Group", "Batch"),
+#| fig-height: !expr ifelse(batched, 6, 4)
+#| fig-width: 7
+plot_args <- expand.grid( # produce a matrix of the combinations needed
+  group_by = c("Group", if(batched) "Batch" else NULL),
   level = c("peptide", "protein"),
   stringsAsFactors = FALSE
 ) |> collapse::roworderv("group_by", decreasing = TRUE) # so we plot Group before batch
@@ -118,7 +118,7 @@ lapply(collapse::seq_row(plot_args), function(i) {
     level = plot_args[i, "level"]
   )
 }) |>
-  wrap_plots(nrow = 2) +
+  wrap_plots(ncol = 2) +
   plot_layout(
     guides = "collect",
     axes = "collect_y",
@@ -228,13 +228,13 @@ plot_pca(pca_bf, regex_label = ".*") + labs(title = "After blank filtering")
 
 ```{r}
 #| label: pca-batch
+#| eval: !expr batched
+#| echo: !expr batched
 #| layout-ncol: 2
 #| fig-cap: "PCA colored by batch"
 #| fig-height: 7
-if (batched) {
-  plot_pca(pca_raw, color_by = "Batch") + labs(title = "Before blank filtering")
-  plot_pca(pca_bf, color_by = "Batch", label_by = "Batch") + labs(title = "After blank filtering")
-}
+plot_pca(pca_raw, color_by = "Batch") + labs(title = "Before blank filtering")
+plot_pca(pca_bf, color_by = "Batch", label_by = "Batch") + labs(title = "After blank filtering")
 ```
 
 
