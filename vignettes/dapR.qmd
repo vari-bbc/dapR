@@ -99,6 +99,7 @@ raw_data <- read_data(
   type = processor,
   is_batched = batched,
   re_condition = condition_regex,
+  re_sample_id = sample_id_regex,
   re_batch = batch_regex,
   group_order = ordering
 )
