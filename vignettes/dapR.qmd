@@ -318,8 +318,10 @@ dap <- get_diff_abundance(
   is_batched = batched,
   is_paired = paired
 )
+head(dap)
 
 dap_annot <- annotate_results(dap, annotate_genes = FALSE)
+head(dap_annot)
 ```
 
 When the data has not been annotated with a "gene" column, the volcano plotter
