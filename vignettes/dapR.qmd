@@ -215,9 +215,20 @@ Values less than the configured fold threshold above blank are set to missing.
 #| label: blank filtering
 #| message: true
 #| collapse: true
-use("collapse", c("%=%", ".c"))
+use("collapse", c("%=%", ".c", "fselect", "fmutate"))
 
 .c(drop_table, blanks) %=% get_blank_drop_table(raw_data, re_blank = "PB", fc_threshold = 3)
+display <- fselect(drop_table, -Batch, -Group, -SampleID, -(PG.ProteinAccessions:PG.Genes)) |>
+  fmutate(across(is.numeric, round, 2))
+
+DT::datatable(display)
+```
+
+Since these blanks have been identified, use `drop_blank_filtered()` to drop
+them. If you don't need to identify and examine blanks before dropping them,
+`filter_blanks()` is more direct.
+
+```{r}
 bf_data <- drop_blank_filtered(raw_data, drop_table, blanks, batched)
 elist_bf <- make_elist(bf_data)
 ```
@@ -229,6 +240,7 @@ intensities.
 
 ```{r}
 #| label: zero variance
+#| collapse: true
 dim(elist_bf)
 zv <- get_zero_var_rows(elist_bf)
 DT::datatable(data.table::data.table(`Zero-variance peptides` = names(which(zv))))
