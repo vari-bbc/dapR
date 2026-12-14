@@ -213,6 +213,21 @@ bf_data <- drop_blank_filtered(raw_data, drop_table, blanks, batched)
 elist_bf <- make_elist(bf_data)
 ```
 
+### Zero-variance filtering
+
+This step drops intensities with zero variance as well as completely missing
+intensities.
+
+```{r}
+#| label: zero variance
+dim(elist_bf)
+zv <- get_zero_var_rows(elist_bf)
+DT::datatable(data.table::data.table(`Zero-variance peptides` = names(which(zv))))
+elist_zv <- filter_zero_var(elist_bf, zv)
+dim(elist_zv)
+```
+
+
 ### PCA
 
 ```{r}
@@ -221,9 +236,9 @@ elist_bf <- make_elist(bf_data)
 #| fig-cap: "PCA colored by group"
 #| fig-height: 7
 pca_raw <- get_pca(elist_raw) 
-pca_bf <- get_pca(elist_bf)
+pca_zv <- get_pca(elist_zv)
 plot_pca(pca_raw) + labs(title = "Before blank filtering")
-plot_pca(pca_bf, regex_label = ".*") + labs(title = "After blank filtering")
+plot_pca(pca_zv, regex_label = ".*") + labs(title = "After blank filtering")
 ```
 
 ```{r}
@@ -234,23 +249,9 @@ plot_pca(pca_bf, regex_label = ".*") + labs(title = "After blank filtering")
 #| fig-cap: "PCA colored by batch"
 #| fig-height: 7
 plot_pca(pca_raw, color_by = "Batch") + labs(title = "Before blank filtering")
-plot_pca(pca_bf, color_by = "Batch", label_by = "Batch") + labs(title = "After blank filtering")
+plot_pca(pca_zv, color_by = "Batch", label_by = "Batch") + labs(title = "After blank filtering")
 ```
 
-
-### Zero-variance filtering
-
-This step drops intensities with zero variance as well as completely missing
-intensities.
-
-```{r}
-#| label: zero variance
-dim(elist_bf)
-zv <- get_zero_var_rows(elist_bf)
-DT::datatable(data.table::data.table(`Zero-variance peptides` = names(zv)))
-elist_zv <- filter_zero_var(elist_bf, zv)
-dim(elist_zv)
-```
 
 ## Imputation
 
