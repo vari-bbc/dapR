@@ -59,7 +59,6 @@ analysis:
     - "B - D"
     - "C - D"
     - "(A - C) - (B - D)"       # for delta-delta contrasts
-  blocking_variable: "Batch"
   blank_fold_change_threshold: 3
   treat_fold_change_threshold: 1.25
   organism_annotation_package: "org.Hs.eg.db"
