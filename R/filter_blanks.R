@@ -58,7 +58,7 @@ filter_blanks <- function(input_data, re_blank, fc_threshold = 3) {
     glue::glue("and {counts['Batch']} batches"),
     "and the full dataset as no batches were found"
   )
-  msg <- "{verb} {counts['Sample']} peptide{?s} across {counts['EG.PrecursorId']} samples {batch_msg}"
+  msg <- "{verb} {counts['EG.PrecursorId']} peptide{?s} across {counts['Sample']} samples {batch_msg}"
   cli::cli_alert_info(msg)
 }
 
