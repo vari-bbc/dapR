@@ -20,3 +20,64 @@ yaml list object if validated, error if not
 \description{
 Read and validate the config file
 }
+\details{
+Supported config fields described below. They must appear in the config YAML
+with the same nested structure as seen in this guide.
+\itemize{
+\item \code{project}: \strong{REQUIRED}, project name and ID number
+\itemize{
+\item \code{name}: \strong{REQUIRED}, project name and ID number
+\item \code{processor}: \strong{REQUIRED}, the tool used to produce the raw data ("Spectronaut" or "Proteome Discoverer")
+\item \code{seed}: optional, store a seed to set across the project
+}
+\item \code{paths}: File paths that must exist if specified
+\itemize{
+\item \code{data}: Parent that may contain paths to any data files
+\item \code{data.raw_file}: \strong{REQUIRED}, path to the raw data file used in analysis
+\item \code{metadata}: optional, parent field that may contain additional metadata
+file fields like \code{project.metadata.sample_form}
+\item \code{results}: optional, parent field that may contain paths to store intermediate results
+}
+\item \code{experiment}: Experiment configuration
+\itemize{
+\item \code{batched}: \strong{REQUIRED}, whether the experiment contained batches
+\item \code{paired}: \strong{REQUIRED}, whether the experiment was paired
+}
+\item \code{sample_parsing}: each is \strong{REQUIRED} unless specified as optional. Regular
+expressions to extract identifiers from sample names. Given \code{S1_A_B1}
+\itemize{
+\item \code{re_sample_id}: optional, Sample ID to get \code{S1} (\code{stringi::stri_extract_first_regex()})
+\item \code{re_condition}: condition/Group to get \code{A}. \strong{REQUIRED IF} Proteome
+Discoverer. Optional for Spectronaut data as this should come from the
+\code{R.Condition} column. Any regex specified here will be applied on top of
+the identifier in this column. Uses \code{stringi::stri_extract_first_regex()}).
+\item \code{re_blank}: \strong{REQUIRED}, if this pattern is present in a sample name,
+it is considered a blank for blank filtering and setting blank colors in
+plots. If blank samples have the string "PB" identifying them, set to
+\code{"PB"} to correctly call a sample like \code{S1_PB_B1}.
+\item \code{re_batch}: \strong{REQUIRED IF} data have batches to get \code{B1}
+\item \code{re_pair}: pair identifier, \strong{REQUIRED IF} data are paired
+\item \code{excluded_samples}: Full sample names of samples to exclude. \strong{Not} a regular expression.
+}
+\item \code{analysis}: Analysis configuration
+\itemize{
+\item \code{protein_level}: \strong{REQUIRED}, whethre this analysis is at the protein level instead of the peptide level
+\item \code{custom_plotting_order}: An array containing all the Groups or condition
+labels in the order they should be factored for plotting.
+\item \code{contrasts}: \strong{REQUIRED}, Specify the contrasts of interest here in
+the form \code{"A - B"} where a dash specifies the comparison. Group
+identifiers may not have dashes in them like \code{"A-1 - B-1"}. Dashes in
+Group identifiers in the data are converted to \verb{_} when imported so
+substitute dashes with \verb{_} here even if the raw data contain \code{-}. Multiple dashes are accepted only for delta-delta contrasts: \code{"(A - C) - (B - D)"}.
+\item \code{blank_fold_change_threshold}: \strong{REQUIRED}, absolute fold-change
+threshold between an experimental sample's intensity and a blank's
+intensity below which that data point is dropped.
+\item \code{treat_fold_change_threshold}: \strong{REQUIRED}, the absolute fold-change
+threshold used to define second-generation p-values
+\item \code{organism_annotation_package}: Genome-wide annotation for the species
+e.g. "org.Hs.eg.db" for Human.
+\item \code{organism_keytype}, \code{organism_column}: The keytypes used to query the
+annotation package. See \code{?annotate_results()}
+}
+}
+}
