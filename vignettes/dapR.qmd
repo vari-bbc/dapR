@@ -16,7 +16,6 @@ vignette: >
 ```{r}
 #| label: setup
 library("dapR")
-library("collapse")
 library("patchwork")
 library("ggplot2")
 theme_set(theme_bw(base_size = 10))
@@ -110,9 +109,9 @@ plot_args <- expand.grid(
   group_by = c("Group", "Batch"),
   level = c("peptide", "protein"),
   stringsAsFactors = FALSE
-) |> roworderv("group_by", decreasing = TRUE)
+) |> collapse::roworderv("group_by", decreasing = TRUE) # so we plot Group before batch
 
-lapply(seq_row(plot_args), function(i) {
+lapply(collapse::seq_row(plot_args), function(i) {
   plot_median_by_condition(
     raw_data,
     group_by = plot_args[i, "group_by"],
@@ -208,6 +207,7 @@ Values less than the configured fold threshold above blank are set to missing.
 #| label: blank filtering
 #| message: true
 #| collapse: true
+use("collapse", c("%=%", ".c"))
 .c(drop_table, blanks) %=% get_blank_drop_table(raw_data, re_blank = "PB", fc_threshold = 3)
 bf_data <- drop_blank_filtered(raw_data, drop_table, blanks, batched)
 elist_bf <- make_elist(bf_data)
