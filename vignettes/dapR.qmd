@@ -80,8 +80,8 @@ batched <- cfg$experiment$batched
 paired <- cfg$experiment$paired
 
 sample_parsing <- cfg$sample_parsing
-condition_regex <- sample_parsing$condition_regex
-sample_id_regex <- sample_parsing$sample_id_regex
+condition_regex <- sample_parsing$re_condition
+sample_id_regex <- sample_parsing$re_sample_id
 batch_regex <- sample_parsing$re_batch
 blank_regex <- sample_parsing$re_blank
 ordering <- cfg$analysis$custom_plotting_order
