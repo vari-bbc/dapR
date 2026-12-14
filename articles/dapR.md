@@ -168,8 +168,7 @@ by group\`.
 
 counts_raw <- count_annotations(raw_data)
 annot_table <- get_annotation_table(counts_raw)
-library(DT)
-datatable(annot_table)
+DT::datatable(annot_table)
 ```
 
 ``` r
@@ -254,7 +253,7 @@ above blank are set to missing.
 ``` r
 
 use("collapse", c("%=%", ".c"))
-## collapse 2.1.9, see ?`collapse-package` or ?`collapse-documentation`
+
 .c(drop_table, blanks) %=% get_blank_drop_table(raw_data, re_blank = "PB", fc_threshold = 3)
 ## ℹ Identifying blank samples
 ## ✔ Identified blank samples [6ms]
@@ -263,38 +262,6 @@ use("collapse", c("%=%", ".c"))
 bf_data <- drop_blank_filtered(raw_data, drop_table, blanks, batched)
 elist_bf <- make_elist(bf_data)
 ```
-
-### PCA
-
-``` r
-
-pca_raw <- get_pca(elist_raw) 
-pca_bf <- get_pca(elist_bf)
-plot_pca(pca_raw) + labs(title = "Before blank filtering")
-plot_pca(pca_bf, regex_label = ".*") + labs(title = "After blank filtering")
-```
-
-![](dapR_files/figure-html/pca-1.png)
-
-PCA colored by group
-
-![](dapR_files/figure-html/pca-2.png)
-
-PCA colored by group
-
-``` r
-
-plot_pca(pca_raw, color_by = "Batch") + labs(title = "Before blank filtering")
-plot_pca(pca_bf, color_by = "Batch", label_by = "Batch") + labs(title = "After blank filtering")
-```
-
-![](dapR_files/figure-html/pca-batch-1.png)
-
-PCA colored by batch
-
-![](dapR_files/figure-html/pca-batch-2.png)
-
-PCA colored by batch
 
 ### Zero-variance filtering
 
@@ -311,7 +278,7 @@ dim(elist_bf)
 ``` r
 
 zv <- get_zero_var_rows(elist_bf)
-DT::datatable(data.table::data.table(`Zero-variance peptides` = names(zv)))
+DT::datatable(data.table::data.table(`Zero-variance peptides` = names(which(zv))))
 ```
 
 ``` r
@@ -321,6 +288,38 @@ dim(elist_zv)
 ```
 
     [1] 913  24
+
+### PCA
+
+``` r
+
+pca_raw <- get_pca(elist_raw) 
+pca_zv <- get_pca(elist_zv)
+plot_pca(pca_raw) + labs(title = "Before blank filtering")
+plot_pca(pca_zv, regex_label = ".*") + labs(title = "After blank filtering")
+```
+
+![](dapR_files/figure-html/pca-1.png)
+
+PCA colored by group
+
+![](dapR_files/figure-html/pca-2.png)
+
+PCA colored by group
+
+``` r
+
+plot_pca(pca_raw, color_by = "Batch") + labs(title = "Before blank filtering")
+plot_pca(pca_zv, color_by = "Batch", label_by = "Batch") + labs(title = "After blank filtering")
+```
+
+![](dapR_files/figure-html/pca-batch-1.png)
+
+PCA colored by batch
+
+![](dapR_files/figure-html/pca-batch-2.png)
+
+PCA colored by batch
 
 ## Imputation
 
@@ -487,8 +486,7 @@ proteomics.” *Bioinformatics*, **39**(5), btad200.
     [1] stats     graphics  grDevices utils     datasets  methods   base
 
     other attached packages:
-    [1] collapse_2.1.9  DT_0.34.0       ggplot2_4.0.5   patchwork_1.3.2
-    [5] dapR_0.0.0.9000
+    [1] collapse_2.1.9  ggplot2_4.0.5   patchwork_1.3.2 dapR_0.0.0.9000
 
     loaded via a namespace (and not attached):
      [1] KEGGREST_1.52.2      gtable_0.3.6         bslib_0.12.0
@@ -505,16 +503,16 @@ proteomics.” *Bioinformatics*, **39**(5), btad200.
     [34] Seqinfo_1.2.0        sass_0.5.0           htmltools_0.5.9
     [37] maps_3.4.4           yaml_2.3.12          jquerylib_0.1.4
     [40] pillar_1.11.1        crayon_1.5.3         MASS_7.3-66
-    [43] cachem_1.1.0         limma_3.68.5         org.Hs.eg.db_3.23.1
-    [46] tidyselect_1.2.1     digest_0.6.39        stringi_1.8.9
-    [49] labeling_0.4.3       polyclip_1.10-7      fastmap_1.2.0
-    [52] grid_4.6.2           colorspace_2.1-4     cli_3.6.6
-    [55] magrittr_2.0.5       dichromat_2.0-1      withr_3.0.3
-    [58] scales_1.4.0         bit64_4.8.6          rmarkdown_2.32
-    [61] XVector_0.52.0       httr_1.4.9           matrixStats_1.5.0
-    [64] bit_4.6.0            otel_0.3.0           png_0.1-9
-    [67] memoise_2.0.1        evaluate_1.0.5       knitr_1.52
-    [70] IRanges_2.46.0       rlang_1.3.0          Rcpp_1.1.2
-    [73] glue_1.8.1           DBI_1.4.0            tweenr_2.0.3
-    [76] BiocGenerics_0.58.1  jsonlite_2.0.0       sgpv_1.1.0
-    [79] R6_2.6.1            
+    [43] DT_0.34.0            cachem_1.1.0         limma_3.68.5
+    [46] org.Hs.eg.db_3.23.1  tidyselect_1.2.1     digest_0.6.39
+    [49] stringi_1.8.9        labeling_0.4.3       polyclip_1.10-7
+    [52] fastmap_1.2.0        grid_4.6.2           colorspace_2.1-4
+    [55] cli_3.6.6            magrittr_2.0.5       dichromat_2.0-1
+    [58] withr_3.0.3          scales_1.4.0         bit64_4.8.6
+    [61] rmarkdown_2.32       XVector_0.52.0       httr_1.4.9
+    [64] matrixStats_1.5.0    bit_4.6.0            otel_0.3.0
+    [67] png_0.1-9            memoise_2.0.1        evaluate_1.0.5
+    [70] knitr_1.52           IRanges_2.46.0       rlang_1.3.0
+    [73] Rcpp_1.1.2           glue_1.8.1           DBI_1.4.0
+    [76] tweenr_2.0.3         BiocGenerics_0.58.1  jsonlite_2.0.0
+    [79] sgpv_1.1.0           R6_2.6.1            
