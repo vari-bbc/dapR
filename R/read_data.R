@@ -106,6 +106,9 @@ read_data <- function(
   # PROCESS SAMPLE ID
   if (!is.null(re_sample_id)) {
     res$SampleID <- stringi::stri_extract_first_regex(res$Sample, re_sample_id)
+    if (all(is.na(res$SampleID))) {
+      cli::cli_warn("The {.val SampleID} column is all NA: the {.field re_sample_id} regex may have failed")
+    }
   }
   res
 }
