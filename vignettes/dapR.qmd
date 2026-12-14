@@ -55,16 +55,6 @@ yaml::write_yaml(yml, tmp_config_file)
 cfg <- read_config(tmp_config_file)
 ```
 
-```{r}
-#| label: cli-hooks2
-#| echo: false
-#| output: asis
-#| eval: false
-do.call(knitr::knit_hooks$set, old_hooks)
-```
-
-
-
 `read_config()` provides information about the config as shown above. It
 validates that the input file exists and checks the contrast formatting.
 Contrasts must not use the dash character for any purpose but delineating groups
@@ -215,30 +205,12 @@ batch, the process blank value is subtracted from matched experimental samples.
 Values less than the configured fold threshold above blank are set to missing.
 
 ```{r}
-#| label: restore-hooks2
-#| echo: false
-#| output: asis
-#| eval: false
-old_hooks <- cli_set_knit_hooks(knitr::knit_hooks, which = c("output", "message", "error"))
-```
-
-
-
-```{r}
 #| label: blank filtering
 #| message: true
 #| collapse: true
 .c(drop_table, blanks) %=% get_blank_drop_table(raw_data, re_blank = "PB", fc_threshold = 3)
 bf_data <- drop_blank_filtered(raw_data, drop_table, blanks, batched)
 elist_bf <- make_elist(bf_data)
-```
-
-```{r}
-#| label: restore hooks2
-#| echo: false
-#| eval: false
-
-do.call(knitr::knit_hooks$set, old_hooks)
 ```
 
 ### PCA
