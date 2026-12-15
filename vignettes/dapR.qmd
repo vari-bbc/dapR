@@ -112,6 +112,45 @@ raw_data <- read_data(
 )
 ```
 
+## Analysis workflow
+
+```{mermaid}
+%%| echo: false
+%%| fig-height: 8
+flowchart TB
+    A([Raw data]):::data --> B[EDA]:::process
+    B --> C("Examine intensities `get_median_by_condition()` `plot_median_by_condition()`"):::funTidy
+    B --> D("Examine annotations `count_annotations()` `plot_annotations()`"):::funTidy
+
+    A --> E[QC]:::process
+    E --> F("Blank Filter `filter_blanks()`"):::funTidy
+    E --> G("Zero Variance Filtering `filter_zero_var()`"):::funTidy
+
+    G --> |"`make_elist()`"| H([Cleaned data]):::data
+
+    H --> I("PCA<br>`get_pca()`<br>`plot_pca()`"):::funElist
+    A --> I
+
+    A --> J[Modelling]:::process
+    J --> |"`make_elist()`"| K("Model Missingness DPC `get_dpc()`"):::funElist
+
+    H --> L("Imputation `limpa::dpcQuant()"):::funElist
+    K --> |DPC coefficients| L
+
+    L --> M([Imputed data]):::data
+
+    M --> N("Intensity Heatmap `plot_abundance_heatmap()`"):::funElist
+
+    M --> O("Differential Abundance `get_diff_abundance()`"):::funElist
+    O --> P("Annotated Results `annotate_results()`"):::funTidy
+    P --> Q("Volcano plots `plot_volcano()`"):::funTidy
+
+    classDef data fill:#458588,color:#000000
+    classDef process fill:#fe8019,color:#000000
+    classDef funTidy fill:#b8bb26,color:#000000
+    classDef funElist fill:#8ec07c,color:#000000
+```
+
 ## QC
 
 QC involves examining the abundances and annotations in the data.
