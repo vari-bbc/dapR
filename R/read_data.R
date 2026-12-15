@@ -84,8 +84,8 @@ read_data <- function(
   # BATCHES
   if (is_batched) {
     res$Batch <- stringi::stri_extract_first_regex(res$Sample, re_batch)
-    if (all(is.na(res$Batch))) {
-      cli::cli_warn("The {.val Batch} column is all NA: the batch regex may have failed")
+    if (anyNA(res$Batch)) {
+      cli::cli_warn("The {.val Batch} column contains NAs: the batch regex may have failed")
     }
     setcolorder(res, "Batch", after = "Group")
   } else {
@@ -106,8 +106,8 @@ read_data <- function(
   # PROCESS SAMPLE ID
   if (!is.null(re_sample_id)) {
     res$SampleID <- stringi::stri_extract_first_regex(res$Sample, re_sample_id)
-    if (all(is.na(res$SampleID))) {
-      cli::cli_warn("The {.val SampleID} column is all NA: the {.field re_sample_id} regex may have failed")
+    if (anyNA(res$SampleID)) {
+      cli::cli_warn("The {.val SampleID} column contains NAs: the {.field re_sample_id} regex may have failed")
     }
   }
   res
