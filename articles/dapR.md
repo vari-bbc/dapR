@@ -3,9 +3,16 @@
 ``` r
 
 library("dapR")
-library("patchwork")
 library("ggplot2")
 theme_set(theme_bw(base_size = 10))
+
+rlang::check_installed(c(
+  "DT",
+  "knitr",
+  "patchwork",
+  "RColorBrewer"
+))
+library("patchwork")
 ```
 
 ## Get example dataset
@@ -257,7 +264,7 @@ use("collapse", c("%=%", ".c", "fselect", "fmutate"))
 
 .c(drop_table, blanks) %=% get_blank_drop_table(raw_data, re_blank = "PB", fc_threshold = 3)
 ## ℹ Identifying blank samples
-## ✔ Identified blank samples [5ms]
+## ✔ Identified blank samples [6ms]
 ## 
 ## ℹ Identified 746 peptides across 24 samples and 2 batches
 display <- fselect(drop_table, -Batch, -Group, -SampleID, -(PG.ProteinAccessions:PG.Genes)) |>
@@ -496,7 +503,7 @@ proteomics.” *Bioinformatics*, **39**(5), btad200.
     [1] stats     graphics  grDevices utils     datasets  methods   base
 
     other attached packages:
-    [1] collapse_2.1.9  ggplot2_4.0.5   patchwork_1.3.2 dapR_0.0.0.9000
+    [1] collapse_2.1.9  patchwork_1.3.2 ggplot2_4.0.5   dapR_0.0.0.9000
 
     loaded via a namespace (and not attached):
      [1] KEGGREST_1.52.2      gtable_0.3.6         bslib_0.12.0
