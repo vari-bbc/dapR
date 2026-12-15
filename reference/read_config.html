@@ -103,13 +103,16 @@ plots. If blank samples have the string "PB" identifying them, set to
 <li><p><code>excluded_samples</code>: Full sample names of samples to exclude. <strong>Not</strong> a regular expression.</p></li>
 </ul></li>
 <li><p><code>analysis</code>: Analysis configuration</p><ul><li><p><code>protein_level</code>: <strong>REQUIRED</strong>, whethre this analysis is at the protein level instead of the peptide level</p></li>
-<li><p><code>custom_plotting_order</code>: An array containing all the Groups or condition
-labels in the order they should be factored for plotting.</p></li>
-<li><p><code>contrasts</code>: <strong>REQUIRED</strong>, Specify the contrasts of interest here in
-the form <code>"A - B"</code> where a dash specifies the comparison. Group
-identifiers may not have dashes in them like <code>"A-1 - B-1"</code>. Dashes in
-Group identifiers in the data are converted to <code>_</code> when imported so
-substitute dashes with <code>_</code> here even if the raw data contain <code>-</code>. Multiple dashes are accepted only for delta-delta contrasts: <code>"(A - C) - (B - D)"</code>.</p></li>
+<li><p><code>custom_plotting_order</code>: An array containing all the Groups or
+condition labels in the order they should be factored for plotting. Use
+"R.Condition" to identify group labels over "R.FileName" with Spectronaut
+data.</p></li>
+<li><p><code>contrasts</code>: <strong>REQUIRED</strong>, specify the contrasts of interest here in
+the form <code>"A - B"</code> where a dash specifies the comparison. For Spectronaut
+data use the "R.Condition" column instead of the "R.FileName" to identify
+group labels. Group identifiers may not have dashes in them like <code>"A-1 - B-1"</code>. Dashes in Group identifiers in the data are converted to <code>_</code> when
+imported so substitute dashes with <code>_</code> here even if the raw data contain
+<code>-</code>. Multiple dashes are accepted only for delta-delta contrasts: <code>"(A - C) - (B - D)"</code>.</p></li>
 <li><p><code>blank_fold_change_threshold</code>: <strong>REQUIRED</strong>, absolute fold-change
 threshold between an experimental sample's intensity and a blank's
 intensity below which that data point is dropped.</p></li>

@@ -527,7 +527,7 @@ proteomics.” *Bioinformatics*, **39**(5), btad200.
     [55] cli_3.6.6            magrittr_2.0.5       dichromat_2.0-1
     [58] withr_3.0.3          scales_1.4.0         bit64_4.8.6
     [61] rmarkdown_2.32       XVector_0.52.0       httr_1.4.9
-    [64] matrixStats_1.5.0    bit_4.6.0            otel_0.3.0
+    [64] matrixStats_1.6.0    bit_4.6.0            otel_0.3.0
     [67] png_0.1-9            memoise_2.0.1        evaluate_1.0.5
     [70] knitr_1.52           IRanges_2.46.0       rlang_1.3.0
     [73] Rcpp_1.1.2           glue_1.8.1           DBI_1.4.0

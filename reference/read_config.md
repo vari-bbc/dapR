@@ -90,14 +90,17 @@ YAML with the same nested structure as seen in this guide.
 
   - `custom_plotting_order`: An array containing all the Groups or
     condition labels in the order they should be factored for plotting.
+    Use "R.Condition" to identify group labels over "R.FileName" with
+    Spectronaut data.
 
-  - `contrasts`: **REQUIRED**, Specify the contrasts of interest here in
-    the form `"A - B"` where a dash specifies the comparison. Group
-    identifiers may not have dashes in them like `"A-1 - B-1"`. Dashes
-    in Group identifiers in the data are converted to `_` when imported
-    so substitute dashes with `_` here even if the raw data contain `-`.
-    Multiple dashes are accepted only for delta-delta contrasts:
-    `"(A - C) - (B - D)"`.
+  - `contrasts`: **REQUIRED**, specify the contrasts of interest here in
+    the form `"A - B"` where a dash specifies the comparison. For
+    Spectronaut data use the "R.Condition" column instead of the
+    "R.FileName" to identify group labels. Group identifiers may not
+    have dashes in them like `"A-1 - B-1"`. Dashes in Group identifiers
+    in the data are converted to `_` when imported so substitute dashes
+    with `_` here even if the raw data contain `-`. Multiple dashes are
+    accepted only for delta-delta contrasts: `"(A - C) - (B - D)"`.
 
   - `blank_fold_change_threshold`: **REQUIRED**, absolute fold-change
     threshold between an experimental sample's intensity and a blank's
