@@ -40,8 +40,6 @@ columns:
   imputed: "EG.IsImputed"
 
 analysis:
-  # if this is false the workflow will not filter non unique protein annotations
-  remove_multiply_identified: false
   # if this is false the workflow will not make protein level comparisons
   protein_level: true
   custom_plotting_order:
@@ -50,8 +48,6 @@ analysis:
    - C
    - D
    - PB
-  groups:
-    # reference: "N2-Eluent"
   contrasts:
     - "A - B"                   # must have a space surrounding the '-'
     - "A - C"
