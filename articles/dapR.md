@@ -142,7 +142,7 @@ flowchart TB
 
     A --> E[QC]:::process
     E --> F("Blank Filter `filter_blanks()`"):::funTidy
-    E --> G("Zero Variance Filtering `filter_zero_var()`"):::funTidy
+    F --> G("Zero Variance Filtering `filter_zero_var()`"):::funTidy
 
     G --> |"`make_elist()`"| H([Cleaned data]):::data
 
