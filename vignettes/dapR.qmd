@@ -28,7 +28,12 @@ library("dapR")
 library("ggplot2")
 theme_set(theme_bw(base_size = 10))
 
-rlang::check_installed(c("patchwork", "DT"))
+rlang::check_installed(c(
+  "DT",
+  "knitr",
+  "patchwork",
+  "RColorBrewer"
+))
 library("patchwork")
 ```
 
