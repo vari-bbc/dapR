@@ -245,7 +245,7 @@ elist_bf <- make_elist(bf_data)
 
 ### Zero-variance filtering
 
-This step drops intensities with zero variance as well as completely missing
+This step drops peptides with zero variance as well as completely missing
 intensities.
 
 ```{r}
