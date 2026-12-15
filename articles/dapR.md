@@ -100,8 +100,8 @@ batched <- cfg$experiment$batched
 paired <- cfg$experiment$paired
 
 sample_parsing <- cfg$sample_parsing
-condition_regex <- sample_parsing$condition_regex
-sample_id_regex <- sample_parsing$sample_id_regex
+condition_regex <- sample_parsing$re_condition
+sample_id_regex <- sample_parsing$re_sample_id
 batch_regex <- sample_parsing$re_batch
 blank_regex <- sample_parsing$re_blank
 ordering <- cfg$analysis$custom_plotting_order
@@ -119,6 +119,7 @@ raw_data <- read_data(
   type = processor,
   is_batched = batched,
   re_condition = condition_regex,
+  re_sample_id = sample_id_regex,
   re_batch = batch_regex,
   group_order = ordering
 )
@@ -252,13 +253,28 @@ above blank are set to missing.
 
 ``` r
 
-use("collapse", c("%=%", ".c"))
+use("collapse", c("%=%", ".c", "fselect", "fmutate"))
 
 .c(drop_table, blanks) %=% get_blank_drop_table(raw_data, re_blank = "PB", fc_threshold = 3)
 ## ℹ Identifying blank samples
 ## ✔ Identified blank samples [5ms]
 ## 
-## ℹ Identified 24 peptides across 746 samples and 2 batches
+## ℹ Identified 746 peptides across 24 samples and 2 batches
+display <- fselect(drop_table, -Batch, -Group, -SampleID, -(PG.ProteinAccessions:PG.Genes)) |>
+  fmutate(across(is.numeric, round, 2))
+
+DT::datatable(display)
+```
+
+Since these blanks have been identified, use
+[`drop_blank_filtered()`](https://vari-bbc.github.io/dapR/reference/filter_blanks.md)
+to drop them. If you don’t need to identify and examine blanks before
+dropping them,
+[`filter_blanks()`](https://vari-bbc.github.io/dapR/reference/filter_blanks.md)
+is more direct.
+
+``` r
+
 bf_data <- drop_blank_filtered(raw_data, drop_table, blanks, batched)
 elist_bf <- make_elist(bf_data)
 ```
@@ -271,12 +287,7 @@ missing intensities.
 ``` r
 
 dim(elist_bf)
-```
-
-    [1] 1000   24
-
-``` r
-
+## [1] 1000   24
 zv <- get_zero_var_rows(elist_bf)
 DT::datatable(data.table::data.table(`Zero-variance peptides` = names(which(zv))))
 ```
@@ -285,9 +296,8 @@ DT::datatable(data.table::data.table(`Zero-variance peptides` = names(which(zv))
 
 elist_zv <- filter_zero_var(elist_bf, zv)
 dim(elist_zv)
+## [1] 913  24
 ```
-
-    [1] 913  24
 
 ### PCA
 
