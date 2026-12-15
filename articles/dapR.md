@@ -264,7 +264,7 @@ use("collapse", c("%=%", ".c", "fselect", "fmutate"))
 
 .c(drop_table, blanks) %=% get_blank_drop_table(raw_data, re_blank = "PB", fc_threshold = 3)
 ## ℹ Identifying blank samples
-## ✔ Identified blank samples [6ms]
+## ✔ Identified blank samples [7ms]
 ## 
 ## ℹ Identified 746 peptides across 24 samples and 2 batches
 display <- fselect(drop_table, -Batch, -Group, -SampleID, -(PG.ProteinAccessions:PG.Genes)) |>
