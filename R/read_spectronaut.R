@@ -34,6 +34,13 @@ read_spectronaut <- function(filename, re_condition = NULL) {
 
   if (!is.null(re_condition)) {
     res$Group <- stringi::stri_extract_first_regex(res$Group, re_condition)
+    if (anyNA(res$Group)) {
+      cli::cli_abort(c(
+        "Found NAs when extracting {.val {re_condition}} from the {.val R.Condition} column.",
+        "i" = "{.field re_condition} may not be correctly specifiying all available groups.",
+        "i" = "{.field re_condition} is not necessary unless you want additional string extraction on the {.val R.condition} column."
+      ))
+    }
   }
 
   setcolorder(
