@@ -132,6 +132,43 @@ raw_data <- read_data(
 )
 ```
 
+## Analysis workflow
+
+``` mermaid
+flowchart TB
+    A([Raw data]):::data --> B[EDA]:::process
+    B --> C("Examine intensities `get_median_by_condition()` `plot_median_by_condition()`"):::funTidy
+    B --> D("Examine annotations `count_annotations()` `plot_annotations()`"):::funTidy
+
+    A --> E[QC]:::process
+    E --> F("Blank Filter `filter_blanks()`"):::funTidy
+    E --> G("Zero Variance Filtering `filter_zero_var()`"):::funTidy
+
+    G --> |"`make_elist()`"| H([Cleaned data]):::data
+
+    H --> I("PCA<br>`get_pca()`<br>`plot_pca()`"):::funElist
+    A --> I
+
+    A --> J[Modelling]:::process
+    J --> |"`make_elist()`"| K("Model Missingness DPC `get_dpc()`"):::funElist
+
+    H --> L("Imputation `limpa::dpcQuant()"):::funElist
+    K --> |DPC coefficients| L
+
+    L --> M([Imputed data]):::data
+
+    M --> N("Intensity Heatmap `plot_abundance_heatmap()`"):::funElist
+
+    M --> O("Differential Abundance `get_diff_abundance()`"):::funElist
+    O --> P("Annotated Results `annotate_results()`"):::funTidy
+    P --> Q("Volcano plots `plot_volcano()`"):::funTidy
+
+    classDef data fill:#458588,color:#000000
+    classDef process fill:#fe8019,color:#000000
+    classDef funTidy fill:#b8bb26,color:#000000
+    classDef funElist fill:#8ec07c,color:#000000
+```
+
 ## QC
 
 QC involves examining the abundances and annotations in the data.
@@ -260,23 +297,26 @@ above blank are set to missing.
 
 ``` r
 
-use("collapse", c("%=%", ".c", "fselect", "fmutate"))
+use("collapse", c("%=%", ".c", "get_vars", "fmutate"))
 
 .c(drop_table, blanks) %=% get_blank_drop_table(raw_data, re_blank = "PB", fc_threshold = 3)
 ## ℹ Identifying blank samples
-## ✔ Identified blank samples [7ms]
+## ✔ Identified blank samples [6ms]
 ## 
 ## ℹ Identified 746 peptides across 24 samples and 2 batches
-display <- fselect(drop_table, -Batch, -Group, -SampleID, -(PG.ProteinAccessions:PG.Genes)) |>
+display <- get_vars(drop_table, c("Sample", "EG.PrecursorId", "EG.TotalQuantity", "max_blank", "diff")) |>
   fmutate(across(is.numeric, round, 2))
 
 DT::datatable(display)
 ```
 
-Since these blanks have been identified, use
+Each `max_blank` value represents the maximum intensity for the blank
+sample in the same Batch. `diff` is the difference between an
+experimental sample’s peptide intensity and that maximum blank value.
+Since these blanks have just been identified, we can use
 [`drop_blank_filtered()`](https://vari-bbc.github.io/dapR/reference/filter_blanks.md)
-to drop them. If you don’t need to identify and examine blanks before
-dropping them,
+to drop them without re-identifying the peptides to drop. If you don’t
+need to identify and examine blanks before dropping them,
 [`filter_blanks()`](https://vari-bbc.github.io/dapR/reference/filter_blanks.md)
 is more direct.
 
@@ -288,7 +328,7 @@ elist_bf <- make_elist(bf_data)
 
 ### Zero-variance filtering
 
-This step drops intensities with zero variance as well as completely
+This step drops peptides with zero variance as well as completely
 missing intensities.
 
 ``` r
@@ -392,20 +432,20 @@ head(dap)
 
        Contrast PG.ProteinAccessions PG.Genes NPrec   PropObs     logFC      CI.L
          <char>               <char>   <char> <num>     <num>     <num>     <num>
-    1:    A - B           Protein228  Gene228     4 0.9479167  3.584589  3.265840
+    1:    A - B           Protein228  Gene228     4 0.9479167  3.584590  3.265840
     2:    A - B           Protein250  Gene250     4 0.8645833 -3.665754 -4.002094
-    3:    A - B           Protein181  Gene181     4 0.7291667  3.517271  3.178235
-    4:    A - B           Protein247  Gene247     4 0.8645833  3.654735  3.296976
+    3:    A - B           Protein181  Gene181     4 0.7291667  3.517270  3.178234
+    4:    A - B           Protein247  Gene247     4 0.8645833  3.654735  3.296975
     5:    A - B           Protein168  Gene168     4 0.8750000  3.348812  3.016906
     6:    A - B           Protein211  Gene211     4 0.8750000  3.472663  3.115741
             CI.R   AveExpr         t      P.Value    adj.P.Val        B
            <num>     <num>     <num>        <num>        <num>    <num>
-    1:  3.903339  9.199781  22.87458 6.746319e-22 1.679834e-19 39.95177
-    2: -3.329414 10.025360 -22.16911 1.793646e-21 2.233089e-19 38.94911
-    3:  3.856306  7.798742  21.10201 8.301279e-21 6.890061e-19 37.39352
-    4:  4.012495  9.832364  20.77918 1.337234e-20 8.324282e-19 36.98056
-    5:  3.680718  7.353510  20.52292 1.961327e-20 9.767410e-19 36.58404
-    6:  3.829584  8.767160  19.79034 5.999327e-20 2.489721e-18 35.50059
+    1:  3.903339  9.199781  22.87457 6.746296e-22 1.679828e-19 39.95177
+    2: -3.329414 10.025360 -22.16909 1.793671e-21 2.233120e-19 38.94909
+    3:  3.856306  7.798742  21.10200 8.301258e-21 6.890044e-19 37.39352
+    4:  4.012494  9.832364  20.77916 1.337239e-20 8.324315e-19 36.98056
+    5:  3.680718  7.353510  20.52291 1.961326e-20 9.767403e-19 36.58404
+    6:  3.829584  8.767160  19.79034 5.999299e-20 2.489709e-18 35.50059
 
 ``` r
 
@@ -415,20 +455,20 @@ head(dap_annot)
 
        Contrast PG.ProteinAccessions PG.Genes NPrec   PropObs     logFC      CI.L
          <char>               <char>   <char> <num>     <num>     <num>     <num>
-    1:    A - B           Protein228  Gene228     4 0.9479167  3.584589  3.265840
+    1:    A - B           Protein228  Gene228     4 0.9479167  3.584590  3.265840
     2:    A - B           Protein250  Gene250     4 0.8645833 -3.665754 -4.002094
-    3:    A - B           Protein181  Gene181     4 0.7291667  3.517271  3.178235
-    4:    A - B           Protein247  Gene247     4 0.8645833  3.654735  3.296976
+    3:    A - B           Protein181  Gene181     4 0.7291667  3.517270  3.178234
+    4:    A - B           Protein247  Gene247     4 0.8645833  3.654735  3.296975
     5:    A - B           Protein168  Gene168     4 0.8750000  3.348812  3.016906
     6:    A - B           Protein211  Gene211     4 0.8750000  3.472663  3.115741
             CI.R   AveExpr         t      P.Value    adj.P.Val        B       absFC
            <num>     <num>     <num>        <num>        <num>    <num>       <num>
-    1:  3.903339  9.199781  22.87458 6.746319e-22 1.679834e-19 39.95177 11.99689489
-    2: -3.329414 10.025360 -22.16911 1.793646e-21 2.233089e-19 38.94911  0.07879489
-    3:  3.856306  7.798742  21.10201 8.301279e-21 6.890061e-19 37.39352 11.44996033
-    4:  4.012495  9.832364  20.77918 1.337234e-20 8.324282e-19 36.98056 12.59461608
-    5:  3.680718  7.353510  20.52292 1.961327e-20 9.767410e-19 36.58404 10.18809095
-    6:  3.829584  8.767160  19.79034 5.999327e-20 2.489721e-18 35.50059 11.10134479
+    1:  3.903339  9.199781  22.87457 6.746296e-22 1.679828e-19 39.95177 11.99689824
+    2: -3.329414 10.025360 -22.16909 1.793671e-21 2.233120e-19 38.94909  0.07879489
+    3:  3.856306  7.798742  21.10200 8.301258e-21 6.890044e-19 37.39352 11.44995637
+    4:  4.012494  9.832364  20.77916 1.337239e-20 8.324315e-19 36.98056 12.59461239
+    5:  3.680718  7.353510  20.52291 1.961326e-20 9.767403e-19 36.58404 10.18809037
+    6:  3.829584  8.767160  19.79034 5.999299e-20 2.489709e-18 35.50059 11.10134587
        sg.P.Val    uniprot
           <num>     <char>
     1:        0 Protein228
