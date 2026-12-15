@@ -6,9 +6,10 @@ R/[limpa](https://bioconductor.org/packages/release/bioc/html/limpa.html).
 ## Installation
 
 You can install the development version of dapR from
-[GitHub](https://github.com/vari-bbc/dapR) with:
+[GitHub](https://github.com/vari-bbc/dapR) along with basic dependencies
+required for the vignette and general analysis with:
 
 ``` r
-with devtools::install_github("vari-bbc/dapR") # or
-pak::pak("vari-bbc/dapR")
+
+pak::pkg_install("vari-bbc/dapR", dependencies = TRUE)
 ```
