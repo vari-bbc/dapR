@@ -231,9 +231,12 @@ display <- get_vars(drop_table, c("Sample", "EG.PrecursorId", "EG.TotalQuantity"
 DT::datatable(display)
 ```
 
-Since these blanks have been identified, use `drop_blank_filtered()` to drop
-them. If you don't need to identify and examine blanks before dropping them,
-`filter_blanks()` is more direct.
+Each `max_blank` value represents the maximum intensity for the blank sample in
+the same Batch. `diff` is the difference between an experimental sample's
+peptide intensity and that maximum blank value. Since these blanks have just
+been identified, we can use `drop_blank_filtered()` to drop them without
+re-identifying the peptides to drop. If you don't need to identify and examine
+blanks before dropping them, `filter_blanks()` is more direct.
 
 ```{r}
 bf_data <- drop_blank_filtered(raw_data, drop_table, blanks, batched)
