@@ -25,9 +25,11 @@ use <- \(pkg, ...) suppressPackageStartupMessages(base::use(pkg, ...))
 ```{r}
 #| label: setup
 library("dapR")
-library("patchwork")
 library("ggplot2")
 theme_set(theme_bw(base_size = 10))
+
+rlang::check_installed(c("patchwork", "DT"))
+library("patchwork")
 ```
 
 ## Get example dataset
