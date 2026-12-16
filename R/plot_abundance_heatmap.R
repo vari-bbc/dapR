@@ -18,14 +18,17 @@ plot_abundance_heatmap <- function(
   elist,
   group_pal = pals::tol(),
   batch_pal = pals::glasbey(),
-  blank_color = "#66666",
+  blank_color = "#666666",
   re_blank = "PB|Process_Blank|Process Blank",
   ...
 ) {
   annotation_colors <- list(
-    Group = get_annotation_colors(elist$targets, "Group", group_pal, blank_color, re_blank),
-    Batch = get_annotation_colors(elist$targets, "Batch", batch_pal, blank_color, re_blank)
+    Group = get_annotation_colors(elist$targets, "Group", group_pal, blank_color, re_blank)
   )
+  # Batch is optional: only build its annotation colors when present
+  if ("Batch" %in% colnames(elist$targets)) {
+    annotation_colors$Batch <- get_annotation_colors(elist$targets, "Batch", batch_pal, blank_color, re_blank)
+  }
 
   if ("SampleID" %in% colnames(elist$targets)) {
     colnames(elist$E) <- elist$targets[colnames(elist$E), "SampleID"]

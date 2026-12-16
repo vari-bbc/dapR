@@ -8,7 +8,7 @@ knitr:
   opts_chunk:
     message: false
 vignette: >
-  %\VignetteIndexEntry{Vignette's Title}
+  %\VignetteIndexEntry{Getting started with dapR}
   %\VignetteEngine{quarto::html}
   %\VignetteEncoding{UTF-8}
 ---
@@ -91,6 +91,7 @@ condition_regex <- sample_parsing$re_condition
 sample_id_regex <- sample_parsing$re_sample_id
 batch_regex <- sample_parsing$re_batch
 blank_regex <- sample_parsing$re_blank
+excluded_samples <- sample_parsing$excluded_samples
 ordering <- cfg$analysis$custom_plotting_order
 
 contrasts <- cfg$analysis$contrasts
@@ -108,7 +109,8 @@ raw_data <- read_data(
   re_condition = condition_regex,
   re_sample_id = sample_id_regex,
   re_batch = batch_regex,
-  group_order = ordering
+  group_order = ordering,
+  exclude = excluded_samples
 )
 ```
 
@@ -188,7 +190,7 @@ lapply(collapse::seq_row(plot_args), function(i) {
 `count_annotations()` counts unique and non-unique peptide and protein
 annotations as well as total counts of both features. `$n_by_unique` contains
 counts by uniqueness and `$n_by_group` summarizes those within group to get
-counts by group`.
+counts by group.
 
 ```{r}
 #| label: counts
@@ -254,8 +256,10 @@ knitr::kable(dpc_fit$dpc, caption = "DPC coefficients")
 ### Blank filtering
 
 Peptides are filtered using the configured process blank threshold. For each
-batch, the process blank value is subtracted from matched experimental samples.
-Values less than the configured fold threshold above blank are set to missing.
+batch, every experimental intensity is compared to the loudest process blank for
+that peptide in the same batch. Values that are not at least the configured fold
+threshold above that blank are set to missing; surviving values keep their
+original intensities and are not blank-subtracted.
 
 ```{r}
 #| label: blank filtering
@@ -356,7 +360,7 @@ annotated with genes using a package like `org.Hs.eg.db` and
 #| label: diff_abundance
 dap <- get_diff_abundance(
   elist_imputed,
-  contrasts <- contrasts,
+  contrasts = contrasts,
   is_protein_level = is_protein_level,
   is_batched = batched,
   is_paired = paired
@@ -387,7 +391,7 @@ plot_volcano(dap_annot, contrasts, sig_det = "sgpv") |>
 ## References
 
 Limpa on Bioconductor:
-<https://bioconductor.org/packages/release/bioc/html/limp.html>
+<https://bioconductor.org/packages/release/bioc/html/limpa.html>
 
 ```{r}
 #| echo: false

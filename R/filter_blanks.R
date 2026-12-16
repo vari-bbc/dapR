@@ -80,7 +80,7 @@ filter_blanks <- function(input_data, re_blank, fc_threshold = 3) {
 #' @importFrom data.table %like% %ilike% .SD
 #'
 #' @export
-get_blank_drop_table <- function(input_data, re_blank, fc_threshold = 5, is_batched = NULL, .solo = TRUE) {
+get_blank_drop_table <- function(input_data, re_blank, fc_threshold = 3, is_batched = NULL, .solo = TRUE) {
   Sample <- NULL
   is_batched <- is_batched %||% "Batch" %in% colnames(input_data)
 

@@ -12,7 +12,10 @@
 get_dpc <- function(elist) {
   bg <- callr::r_bg(limpa::dpc, list(y = elist), package = "limpa")
   cli::cli_progress_step("Fitting DPC", msg_done = "Fitted DPC", spinner = TRUE)
+  # poll the background process without spinning a CPU core: wait() blocks
+  # for up to `timeout` ms and returns early once the process finishes
   while (bg$is_alive()) {
+    bg$wait(timeout = 200)
     cli::cli_progress_update()
   }
   res <- bg$get_result()
@@ -79,7 +82,14 @@ get_diff_abundance <- function(
   )
 
   if (is_paired) {
-    de_args[["block"]] <- stringi::stri_extract_first_regex(colnames(elist$E), re_pair)
+    pairs <- stringi::stri_extract_first_regex(colnames(elist$E), re_pair)
+    if (anyNA(pairs)) {
+      cli::cli_abort(c(
+        "{.field re_pair} did not match every sample name:",
+        "x" = "{.val {colnames(elist$E)[is.na(pairs)]}}"
+      ))
+    }
+    de_args[["block"]] <- pairs
     cli::cli_alert_info("Using pairs as blocking variable")
   } else if (is_batched) {
     de_args[["block"]] <- elist$targets$Batch
