@@ -108,7 +108,7 @@ validate_config <- function(config) {
   }
 
   h2("Samples")
-  exclude <- config$sample_parsing$excluded_conditions
+  exclude <- config$sample_parsing$excluded_samples
   if (is.null(exclude)) {
     info("Not excluding any samples")
   } else {

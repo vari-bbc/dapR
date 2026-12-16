@@ -82,6 +82,7 @@ get_volcano_data <- function(
 #' @return `annotate_sig()`: Vector of "Up-" and "Down-regulated", or "NS"
 #' @export
 annotate_sig <- function(logFC, p_val, fdr_threshold, sig_det = c("fdr", "sgpv")) {
+  sig_det <- match.arg(sig_det)
   is_sig <- switch(sig_det, "fdr" = p_val < fdr_threshold, "sgpv" = p_val == 0)
   fcase(
     logFC > 0 & is_sig , "Up regulated"   ,
@@ -139,7 +140,7 @@ volcano_plotter <- function(
   ) +
     geom_point(size = point_size) +
     geom_text_repel(
-      data = pd[!is.na(label_col) & Direction != "NS"],
+      data = pd[!is.na(pd[[label_col]]) & Direction != "NS"],
       aes(label = .data[[label_col]]),
       show.legend = FALSE,
       max.overlaps = 10,
@@ -159,17 +160,22 @@ volcano_plotter <- function(
 
 # Get the column to use for labels depending on whats available: annotated
 # genes, genes from input data, protein protein accessions from input data
-identify_label_col <- function(pd, avail) {
+identify_label_col <- function(pd) {
   avail_cols <- colnames(pd)
-  label_col <- "gene"
-  if ("gene" %notin% avail_cols) {
-    cli::cli_alert_danger("{.val gene} column not found in the data.")
-    fallback_cols <- c("PG.Genes", "PG.ProteinAccessions")
-    label_col <- fallback_cols[fallback_cols %in% avail_cols][1]
-    if (is.na(label_col)) {
-      cli::cli_abort("Data does not contain {.or {.val {fallback_cols}}} columns to fall back on", call = NULL)
-    }
+  if ("gene" %in% avail_cols) {
+    return("gene")
   }
-  cli::cli_alert_info("Using {.val {label_col}} instead")
+  fallback_cols <- c("PG.Genes", "PG.ProteinAccessions")
+  label_col <- fallback_cols[fallback_cols %in% avail_cols][1]
+  if (is.na(label_col)) {
+    cli::cli_abort(
+      c(
+        "{.val gene} column not found in the data.",
+        "x" = "Data does not contain {.or {.val {fallback_cols}}} columns to fall back on"
+      ),
+      call = NULL
+    )
+  }
+  cli::cli_alert_warning("{.val gene} column not found: using {.val {label_col}} for point labels instead")
   label_col
 }
