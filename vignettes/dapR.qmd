@@ -8,7 +8,7 @@ knitr:
   opts_chunk:
     message: false
 vignette: >
-  %\VignetteIndexEntry{Vignette's Title}
+  %\VignetteIndexEntry{Getting started with dapR}
   %\VignetteEngine{quarto::html}
   %\VignetteEncoding{UTF-8}
 ---
@@ -188,7 +188,7 @@ lapply(collapse::seq_row(plot_args), function(i) {
 `count_annotations()` counts unique and non-unique peptide and protein
 annotations as well as total counts of both features. `$n_by_unique` contains
 counts by uniqueness and `$n_by_group` summarizes those within group to get
-counts by group`.
+counts by group.
 
 ```{r}
 #| label: counts
