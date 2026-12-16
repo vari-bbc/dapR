@@ -61,7 +61,8 @@ plot_annotations(
 
 - pal:
 
-  Vector of colors to use
+  Vector of colors to use. Must be at least as many as the number of
+  non-blank groups in the data.
 
 - blank_color:
 
