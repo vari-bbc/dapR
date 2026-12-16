@@ -139,7 +139,7 @@ volcano_plotter <- function(
   ) +
     geom_point(size = point_size) +
     geom_text_repel(
-      data = pd[!is.na(label_col) & Direction != "NS"],
+      data = pd[!is.na(label_col) & Direction != "NS", env = list(label_col = label_col)],
       aes(label = .data[[label_col]]),
       show.legend = FALSE,
       max.overlaps = 10,
