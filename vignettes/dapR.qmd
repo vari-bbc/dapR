@@ -91,6 +91,7 @@ condition_regex <- sample_parsing$re_condition
 sample_id_regex <- sample_parsing$re_sample_id
 batch_regex <- sample_parsing$re_batch
 blank_regex <- sample_parsing$re_blank
+excluded_samples <- sample_parsing$excluded_samples
 ordering <- cfg$analysis$custom_plotting_order
 
 contrasts <- cfg$analysis$contrasts
@@ -108,7 +109,8 @@ raw_data <- read_data(
   re_condition = condition_regex,
   re_sample_id = sample_id_regex,
   re_batch = batch_regex,
-  group_order = ordering
+  group_order = ordering,
+  exclude = excluded_samples
 )
 ```
 
