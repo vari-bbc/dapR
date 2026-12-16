@@ -356,7 +356,7 @@ annotated with genes using a package like `org.Hs.eg.db` and
 #| label: diff_abundance
 dap <- get_diff_abundance(
   elist_imputed,
-  contrasts <- contrasts,
+  contrasts = contrasts,
   is_protein_level = is_protein_level,
   is_batched = batched,
   is_paired = paired
