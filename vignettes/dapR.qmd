@@ -387,7 +387,7 @@ plot_volcano(dap_annot, contrasts, sig_det = "sgpv") |>
 ## References
 
 Limpa on Bioconductor:
-<https://bioconductor.org/packages/release/bioc/html/limp.html>
+<https://bioconductor.org/packages/release/bioc/html/limpa.html>
 
 ```{r}
 #| echo: false
