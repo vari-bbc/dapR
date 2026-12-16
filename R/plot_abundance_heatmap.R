@@ -18,7 +18,7 @@ plot_abundance_heatmap <- function(
   elist,
   group_pal = pals::tol(),
   batch_pal = pals::glasbey(),
-  blank_color = "#66666",
+  blank_color = "#666666",
   re_blank = "PB|Process_Blank|Process Blank",
   ...
 ) {
