@@ -86,7 +86,8 @@ importFrom(ggplot2,
   scale_y_continuous,
   stat_ellipse,
   theme,
-  theme_classic
+  theme_classic,
+  vars
 )
 importFrom(ggrepel,geom_text_repel)
 importFrom(methods,new)

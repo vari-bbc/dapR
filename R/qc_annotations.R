@@ -92,7 +92,7 @@ get_annotation_table <- function(counts) {
 #' @return `plot_annotations()`: `ggplot` bar plot of protein and peptide
 #' counts colored by uniqueness
 #'
-#' @importFrom ggplot2 ggplot aes coord_flip element_blank facet_wrap geom_bar geom_label geom_text labs margin position_dodge scale_color_manual scale_fill_manual scale_x_discrete scale_y_continuous theme theme_classic
+#' @importFrom ggplot2 ggplot aes coord_flip element_blank facet_wrap geom_bar geom_label geom_text labs margin position_dodge scale_color_manual scale_fill_manual scale_x_discrete scale_y_continuous theme theme_classic vars
 #'
 #' @importFrom rlang .data
 #'
@@ -164,7 +164,7 @@ plot_annotations <- function(
   if (facet_batch) {
     p <- p +
       facet_wrap(
-        ~ .data$Batch,
+        vars(Batch),
         scales = "free_y",
         ncol = 1,
         strip.position = "left"
