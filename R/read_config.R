@@ -130,11 +130,6 @@ validate_config <- function(config) {
 
   h3("Contrasts")
   check_contrasts(analysis$contrasts)
-  if (is.null(analysis$blocking_variable)) {
-    info("Not using any blocking variables")
-  } else {
-    info("Using {.emph {analysis$blocking_variable}} as blocking variable")
-  }
 
   h3("Annotation")
   annot_pkg <- analysis$organism_annotation_package
