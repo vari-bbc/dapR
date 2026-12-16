@@ -17,7 +17,8 @@ get_annotation_colors(
 
 \item{column}{Column to color by}
 
-\item{pal}{Vector of colors to use}
+\item{pal}{Vector of colors to use. Must be at least as many as the number
+of non-blank groups in the data.}
 
 \item{blank_color}{Color to use for blanks}
 

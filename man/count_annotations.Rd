@@ -38,7 +38,8 @@ based on whether the annotation \code{"is_unique"} at the Sample level}
 
 \item{re_blank}{Regular expression to identify blanks}
 
-\item{pal}{Vector of colors to use}
+\item{pal}{Vector of colors to use. Must be at least as many as the number
+of non-blank groups in the data.}
 
 \item{blank_color}{Color to use for blanks}
 }
