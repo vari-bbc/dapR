@@ -32,7 +32,6 @@ get_dpc <- function(elist) {
 #' @param is_batched Whether the data contains batches
 #' @param is_paired Whether the data is paired
 #' @param re_pair Regular expression to identify pairs from the `Sample` name
-#' @inheritParams limma::eBayes trend robust
 #' @inheritParams limpa::dpcDE plot
 #'
 #' @importFrom data.table rbindlist
@@ -47,9 +46,7 @@ get_diff_abundance <- function(
   is_batched,
   is_paired,
   re_pair = NULL,
-  plot = TRUE,
-  trend = TRUE,
-  robust = TRUE
+  plot = TRUE
 ) {
   if (is_batched && is.null(elist$targets$Batch)) {
     cli::cli_abort("`is_batched` set to TRUE but `elist$targets` does not contain a `Batch` column")
@@ -100,7 +97,7 @@ get_diff_abundance <- function(
   contrasts_to_fit <- limma::makeContrasts(contrasts = contrasts, levels = design)
   fit_contrasts <- limma::contrasts.fit(fit, contrasts_to_fit)
 
-  ebayes_fit <- limma::eBayes(fit_contrasts, trend = trend, robust = robust)
+  ebayes_fit <- limma::eBayes(fit_contrasts)
   tt_list <- lapply(contrasts, \(i) {
     as.data.table(
       limma::topTable(ebayes_fit, coef = i, n = Inf, confint = TRUE),
