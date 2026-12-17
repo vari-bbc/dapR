@@ -37,8 +37,8 @@ filter_zero_var <- function(elist, zero_var_rows = NULL) {
 #' @export
 get_zero_var_rows <- function(elist) {
   zv_idx <- matrixStats::rowVars(elist$E, na.rm = TRUE) <= .Machine$double.eps
-  cli::cli_alert_info("Identified {sum(zv_idx)} peptides with zero variance")
   # NA indices must be TRUE or their matrix rownames and $targets peptides/proteins become NA
   zv_idx[is.na(zv_idx)] <- TRUE
+  cli::cli_alert_info("Identified {sum(zv_idx)} peptides with zero variance")
   zv_idx
 }
