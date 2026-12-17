@@ -14,9 +14,7 @@ get_diff_abundance(
   is_batched,
   is_paired,
   re_pair = NULL,
-  plot = TRUE,
-  trend = TRUE,
-  robust = TRUE
+  plot = TRUE
 )
 ```
 
@@ -51,18 +49,6 @@ get_diff_abundance(
 - plot:
 
   should the variance trend be plotted?
-
-- trend:
-
-  logical, should an intensity-dependent trend be allowed for the prior
-  variance? If `FALSE` then the prior variance is constant.
-  Alternatively, `trend` can be a row-wise numeric vector, which will be
-  used as the covariate for the prior variance.
-
-- robust:
-
-  logical, should the estimation of `df.prior` and `var.prior` be
-  robustified against outlier sample variances?
 
 ## Value
 
