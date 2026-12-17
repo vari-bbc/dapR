@@ -11,7 +11,7 @@ filter_blanks(input_data, re_blank, fc_threshold = 3)
 get_blank_drop_table(
   input_data,
   re_blank,
-  fc_threshold = 5,
+  fc_threshold = 3,
   is_batched = NULL,
   .solo = TRUE
 )
