@@ -120,7 +120,7 @@ plot_annotations <- function(
 
   kind_col <- paste0("n_", kind, "s")
   if (facet_batch && is.null(pd$Batch)) {
-    stop('`facet_batches` set to TRUE, but the data does not contain a `Batch` column')
+    cli::cli_abort("{.field facet_batch} set to TRUE, but the data does not contain a {.val Batch} column")
   }
 
   # set up color labels for unique vs non unique
