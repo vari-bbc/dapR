@@ -51,5 +51,7 @@ A named list where \code{pca} is the PCA data and \code{varex} which contains
 the percent variance explained for each PC.
 }
 \description{
-Get and plot PCA of the dataset
+For visualization purposes only. Replaces all the NA's with 0, which on the
+log_{2} scale is a intensity of 1, and may cause some data distortions with
+the artificially low value of 0.
 }
