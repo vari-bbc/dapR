@@ -1,6 +1,8 @@
 # Get and plot PCA of the dataset
 
-Get and plot PCA of the dataset
+For visualization purposes only. Replaces all the NA's with 0, which on
+the log_2 scale is a intensity of 1, and may cause some data distortions
+with the artificially low value of 0.
 
 ## Usage
 
