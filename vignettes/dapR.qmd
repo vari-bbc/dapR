@@ -25,6 +25,7 @@ use <- \(pkg, ...) suppressPackageStartupMessages(base::use(pkg, ...))
 ```{r}
 #| label: setup
 library("dapR")
+library("data.table")
 library("ggplot2")
 theme_set(theme_bw(base_size = 10))
 
@@ -294,8 +295,19 @@ intensities.
 #| collapse: true
 dim(elist_bf)
 zv <- get_zero_var_rows(elist_bf)
-DT::datatable(data.table::data.table(`Zero-variance peptides` = names(which(zv))))
-elist_zv <- filter_zero_var(elist_bf, zv)
+sp <- get_sparse_rows(elist_bf)
+
+display <- merge(
+  as.data.table(zv, keep.rownames = "Peptide"),
+  as.data.table(sp, keep.rownames = "Peptide")
+)[zv | sp]
+display[(zv & sp), Reason := "Zero-variance and sparsity"]
+display[(zv & !sp), Reason := "Zero-variance"]
+display[(!zv & sp), Reason := "Sparsity"]
+display[, `:=`(zv = NULL, sp = NULL)]
+
+DT::datatable(display)
+elist_zv <- filter_zv_sparse(elist_bf, zero_var_rows = zv, sparse_rows = sp)
 dim(elist_zv)
 ```
 
