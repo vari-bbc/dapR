@@ -66,7 +66,7 @@ filter_zero_var <- function(elist, zero_var_rows = NULL) {
 #' @export
 get_sparse_rows <- function(elist) {
   targets <- as.data.table(elist$targets, keep.rownames = "Sample")
-  min_samples_per_group <- fmin(fndistinct(targets$Sample, targets$Group))
+  min_samples_per_group <- fmin(fndistinct(targets$Sample, as.character(targets$Group)))
   sp_idx <- ncol(elist) - matrixStats::rowCounts(elist$E, value = NA) < min_samples_per_group
   cli::cli_alert_info(
     "Identified {sum(sp_idx)} sparse peptides with fewer than {.val {min_samples_per_group}} non-missing intensities"
