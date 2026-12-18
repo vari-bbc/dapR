@@ -1,26 +1,52 @@
-#' Identify and filter `EList` object for zero variance peptides
+#' Identify and filter `EList` object for zero variance and sparse peptides
 #'
 #' Zero variance peptides include peptides with missing values across all
 #' samples as well as those with zero variance in their intensities. Use
 #' `get_zero_var_rows()` to identify such rows before filtering. NAs are
 #' removed during row variance calculations and any NAs among the zero variance
-#' row indices are treated as zero variance and dropped.
+#' row indices are treated as zero variance and dropped. Sparse peptides have
+#' fewer non-missing intensities than the smallest number of samples in any
+#' Group: with 10 total samples split into 4 and 6 samples across two groups, a
+#' peptide must have at least 4 intensities to be preserved. Sparse rows
+#' usually include the zero variance rows unless non-sparse peptides have
+#' identical intensities.
 #'
-#' @param elist EList object, usually post imputation with `limpa::dpcQuant()`
-#' @param zero_var_rows Rows with zero variance. Can be specified if
-#' `get_zero_var_rows()` was already run.
+#' @details
+#' See \url{https://support.bioconductor.org/p/9164089/} for discussion on
+#' inclusion of peptides/proteins with missing values during DPC fitting.
 #'
-#' @return EList with zero variance peptides removed
+#' @param elist EList object
+#' @param sparse_rows,zero_var_rows Rows with sparse or zero variance peptide
+#' intensities. Can be specified if `get_sparse_rows()` or
+#' `get_zero_var_rows()` were already run.
+#'
+#' @return `filter_zv_sparse_rows`: EList object without the sparse and zero variance peptides
+#' @export
+filter_zv_sparse_rows <- function(elist, sparse_rows = NULL, zero_var_rows = NULL) {
+  check_if_imputed(elist)
+  sp_idx <- sparse_rows %||% get_zero_var_rows(elist)
+  zv_idx <- zero_var_rows %||% get_sparse_rows(elist)
+  elist[!(union(sp_idx, zv_idx))]
+}
+
+#' @rdname filter_zv_sparse_rows
+#'
+#' @return `get_zero_var_rows`: Boolean vector with `TRUE` indicating zero variance rows
+#' @export
+get_zero_var_rows <- function(elist) {
+  zv_idx <- matrixStats::rowVars(elist$E, na.rm = TRUE) <= .Machine$double.eps
+  # NA indices must be TRUE or their matrix rownames and $targets peptides/proteins become NA
+  zv_idx[is.na(zv_idx)] <- TRUE
+  cli::cli_alert_info("Identified {sum(zv_idx)} peptides with zero variance")
+  zv_idx
+}
+
+#' @rdname filter_zv_sparse_rows
+#'
+#' @return `filter_zero_var`: EList with zero variance peptides removed
 #' @export
 filter_zero_var <- function(elist, zero_var_rows = NULL) {
-  is_imputed <- all(c("dpc", "prior.mean", "prior.sd", "prior.logFC") %in% names(elist))
-  if (is_imputed) {
-    cli::cli_alert_info(c(
-      "EList appears to be imputed with {.fun limpa::dpcQuant} so zero variance filtering may have no effect",
-      "Zero variance filtering should be run after blank filtering"
-    ))
-  }
-
+  check_if_imputed(elist)
   zero_var_rows <- zero_var_rows %||% get_zero_var_rows(elist)
   if (anyNA(zero_var_rows)) {
     cli::cli_abort(c(
@@ -31,14 +57,34 @@ filter_zero_var <- function(elist, zero_var_rows = NULL) {
   elist[!zero_var_rows, ]
 }
 
-#' @rdname filter_zero_var
-#'
-#' @return Vector of row numbers with zero variance
+#' @rdname filter_zv_sparse_rows
+#' @returns `get_sparse_rows`: Boolean vector with `TRUE` indicating sparse rows
 #' @export
-get_zero_var_rows <- function(elist) {
-  zv_idx <- matrixStats::rowVars(elist$E, na.rm = TRUE) <= .Machine$double.eps
-  # NA indices must be TRUE or their matrix rownames and $targets peptides/proteins become NA
-  zv_idx[is.na(zv_idx)] <- TRUE
-  cli::cli_alert_info("Identified {sum(zv_idx)} peptides with zero variance")
-  zv_idx
+get_sparse_rows <- function(elist) {
+  targets <- as.data.table(elist$targets, keep.rownames = "Sample")
+  min_samples_per_group <- fmin(fndistinct(targets$Sample, targets$Group))
+  sp_idx <- ncol(elist) - matrixStats::rowCounts(elist$E, value = NA) < min_samples_per_group
+  cli::cli_alert_info(
+    "Identified {sum(sp_idx)} sparse peptides with fewer than {.val {min_samples_per_group}} non-missing intensities"
+  )
+  sp_idx
+}
+
+#' @rdname filter_zv_sparse_rows
+#' @returns `filter_sparse`: Elist with sparse peptides removed
+#' @export
+filter_sparse <- function(elist, sparse_rows = NULL) {
+  check_if_imputed(elist)
+  sparse_rows <- sparse_rows %||% get_sparse_rows(elist)
+  elist[!sparse_rows]
+}
+
+check_if_imputed <- function(elist) {
+  is_imputed <- all(c("dpc", "prior.mean", "prior.sd", "prior.logFC") %in% names(elist))
+  if (is_imputed) {
+    cli::cli_alert_info(c(
+      "EList appears to be imputed with {.fun limpa::dpcQuant} so zero variance and sparsity filtering may have no effect",
+      "These filters should be run after blank filtering"
+    ))
+  }
 }
