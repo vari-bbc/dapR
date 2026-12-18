@@ -22,14 +22,14 @@
 #'
 #' @return `filter_zv_sparse_rows`: EList object without the sparse and zero variance peptides
 #' @export
-filter_zv_sparse_rows <- function(elist, sparse_rows = NULL, zero_var_rows = NULL) {
+filter_zv_sparse <- function(elist, zero_var_rows = NULL, sparse_rows = NULL) {
   check_if_imputed(elist)
   sp_idx <- sparse_rows %||% get_zero_var_rows(elist)
   zv_idx <- zero_var_rows %||% get_sparse_rows(elist)
   elist[!(union(sp_idx, zv_idx))]
 }
 
-#' @rdname filter_zv_sparse_rows
+#' @rdname filter_zv_sparse
 #'
 #' @return `get_zero_var_rows`: Boolean vector with `TRUE` indicating zero variance rows
 #' @export
@@ -41,7 +41,7 @@ get_zero_var_rows <- function(elist) {
   zv_idx
 }
 
-#' @rdname filter_zv_sparse_rows
+#' @rdname filter_zv_sparse
 #'
 #' @return `filter_zero_var`: EList with zero variance peptides removed
 #' @export
@@ -57,7 +57,7 @@ filter_zero_var <- function(elist, zero_var_rows = NULL) {
   elist[!zero_var_rows, ]
 }
 
-#' @rdname filter_zv_sparse_rows
+#' @rdname filter_zv_sparse
 #' @returns `get_sparse_rows`: Boolean vector with `TRUE` indicating sparse rows
 #'
 #' @importFrom collapse fmin fndistinct
@@ -74,7 +74,7 @@ get_sparse_rows <- function(elist) {
   sp_idx
 }
 
-#' @rdname filter_zv_sparse_rows
+#' @rdname filter_zv_sparse
 #' @returns `filter_sparse`: Elist with sparse peptides removed
 #' @export
 filter_sparse <- function(elist, sparse_rows = NULL) {
