@@ -59,6 +59,10 @@ filter_zero_var <- function(elist, zero_var_rows = NULL) {
 
 #' @rdname filter_zv_sparse_rows
 #' @returns `get_sparse_rows`: Boolean vector with `TRUE` indicating sparse rows
+#'
+#' @importFrom collapse fmin fndistinct
+#' @importFrom data.table as.data.table
+#'
 #' @export
 get_sparse_rows <- function(elist) {
   targets <- as.data.table(elist$targets, keep.rownames = "Sample")
