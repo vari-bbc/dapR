@@ -113,9 +113,47 @@ test_that("get_sparse_rows threshold on a different set of dimensions", {
   expect_equal(get_sparse_rows(elist), c(q1 = FALSE, q2 = TRUE))
 })
 
-test_that("filter_zero_var with na idx", {
+test_that("filter_* with na idx", {
   expect_error(
-    filter_zero_var(sp_elist, c(FALSE, TRUE, TRUE)),
+    filter_zero_var(sp_elist, c(TRUE, TRUE, TRUE, TRUE, TRUE, NA)),
+    "row indices contain NAs"
+  )
+  expect_error(
+    filter_sparse(sp_elist, sparse_rows = c(TRUE, TRUE, TRUE, TRUE, TRUE, NA)),
+    "row indices contain NAs"
+  )
+})
+
+test_that("row indices with wrong length error", {
+  expect_error(
+    filter_sparse(sp_elist, sparse_rows = c(TRUE, FALSE)),
+    "have length 2 but the EList has 6 rows"
+  )
+  expect_error(
+    filter_sparse(sp_elist, sparse_rows = rep(FALSE, 7)),
+    "have length 7 but the EList has 6 rows"
+  )
+  expect_error(
+    filter_zero_var(sp_elist, zero_var_rows = rep(FALSE, 5)),
+    "have length 5 but the EList has 6 rows"
+  )
+  expect_error(
+    filter_zv_sparse(sp_elist, sparse_rows = rep(FALSE, 5)),
+    "have length 5 but the EList has 6 rows"
+  )
+  expect_error(
+    filter_zv_sparse(sp_elist, zero_var_rows = rep(FALSE, 7)),
+    "have length 7 but the EList has 6 rows"
+  )
+})
+
+test_that("filter_zv_sparse with na idx in either index set", {
+  expect_error(
+    filter_zv_sparse(sp_elist, sparse_rows = c(TRUE, TRUE, TRUE, TRUE, TRUE, NA)),
+    "row indices contain NAs"
+  )
+  expect_error(
+    filter_zv_sparse(sp_elist, zero_var_rows = c(TRUE, TRUE, TRUE, TRUE, TRUE, NA)),
     "row indices contain NAs"
   )
 })
