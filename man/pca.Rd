@@ -52,6 +52,6 @@ the percent variance explained for each PC.
 }
 \description{
 For visualization purposes only. Replaces all the NA's with 0, which on the
-log_{2} scale is a intensity of 1, and may cause some data distortions with
+log₂ scale is a intensity of 1, and may cause some data distortions with
 the artificially low value of 0.
 }
