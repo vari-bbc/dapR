@@ -80,7 +80,7 @@ get_sparse_rows <- function(elist) {
 filter_sparse <- function(elist, sparse_rows = NULL) {
   check_if_imputed(elist)
   sparse_rows <- sparse_rows %||% get_sparse_rows(elist)
-  elist[!sparse_rows]
+  elist[!sparse_rows, ]
 }
 
 check_if_imputed <- function(elist) {
