@@ -9,18 +9,20 @@
 #' Group: with 10 total samples split into 4 and 6 samples across two groups, a
 #' peptide must have at least 4 intensities to be preserved. Sparse rows
 #' usually include the zero variance rows unless non-sparse peptides have
-#' identical intensities.
+#' identical intensities. Identify these with` get_sparse_rows()`. Both
+#' `get_sparse_rows()` and `get_zero_var_rows()` return a named boolean vector
+#' where `TRUE` indicates sparsity or zero-variance.
 #'
 #' @details
 #' See \url{https://support.bioconductor.org/p/9164089/} for discussion on
 #' inclusion of peptides/proteins with missing values during DPC fitting.
 #'
 #' @param elist EList object
-#' @param sparse_rows,zero_var_rows Rows with sparse or zero variance peptide
-#' intensities. Can be specified if `get_sparse_rows()` or
-#' `get_zero_var_rows()` were already run.
+#' @param zero_var_rows,sparse_rows Rows with zero variance or sparse peptide
+#' intensities. Can be specified if `get_zero_var_rows()` or
+#' `get_sparse_rows()` were already run.
 #'
-#' @return `filter_zv_sparse_rows`: EList object without the sparse and zero variance peptides
+#' @return `filter_zv_sparse`: EList object without the sparse and zero variance peptides
 #' @export
 filter_zv_sparse <- function(elist, zero_var_rows = NULL, sparse_rows = NULL) {
   check_if_imputed(elist)

@@ -21,12 +21,12 @@ filter_sparse(elist, sparse_rows = NULL)
 \arguments{
 \item{elist}{EList object}
 
-\item{sparse_rows, zero_var_rows}{Rows with sparse or zero variance peptide
-intensities. Can be specified if \code{get_sparse_rows()} or
-\code{get_zero_var_rows()} were already run.}
+\item{zero_var_rows, sparse_rows}{Rows with zero variance or sparse peptide
+intensities. Can be specified if \code{get_zero_var_rows()} or
+\code{get_sparse_rows()} were already run.}
 }
 \value{
-\code{filter_zv_sparse_rows}: EList object without the sparse and zero variance peptides
+\code{filter_zv_sparse}: EList object without the sparse and zero variance peptides
 
 \code{get_zero_var_rows}: Boolean vector with \code{TRUE} indicating zero variance rows
 
@@ -46,7 +46,9 @@ fewer non-missing intensities than the smallest number of samples in any
 Group: with 10 total samples split into 4 and 6 samples across two groups, a
 peptide must have at least 4 intensities to be preserved. Sparse rows
 usually include the zero variance rows unless non-sparse peptides have
-identical intensities.
+identical intensities. Identify these with\code{ get_sparse_rows()}. Both
+\code{get_sparse_rows()} and \code{get_zero_var_rows()} return a named boolean vector
+where \code{TRUE} indicates sparsity or zero-variance.
 }
 \details{
 See \url{https://support.bioconductor.org/p/9164089/} for discussion on
