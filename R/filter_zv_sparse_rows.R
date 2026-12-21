@@ -26,6 +26,8 @@ filter_zv_sparse <- function(elist, zero_var_rows = NULL, sparse_rows = NULL) {
   check_if_imputed(elist)
   sp_idx <- sparse_rows %||% get_sparse_rows(elist)
   zv_idx <- zero_var_rows %||% get_zero_var_rows(elist)
+  validate_row_indices(elist, sp_idx, "sparse")
+  validate_row_indices(elist, zv_idx, "zero variance")
   elist[!(sp_idx | zv_idx), ]
 }
 
@@ -48,12 +50,7 @@ get_zero_var_rows <- function(elist) {
 filter_zero_var <- function(elist, zero_var_rows = NULL) {
   check_if_imputed(elist)
   zero_var_rows <- zero_var_rows %||% get_zero_var_rows(elist)
-  if (anyNA(zero_var_rows)) {
-    cli::cli_abort(c(
-      "The provided zero variance row indices contain NAs and won't correctly filter the EList.",
-      "i" = "Use `get_zero_var_rows()` to get the right zero variance indices."
-    ))
-  }
+  validate_row_indices(elist, zero_var_rows, "zero variance")
   elist[!zero_var_rows, ]
 }
 
@@ -80,15 +77,41 @@ get_sparse_rows <- function(elist) {
 filter_sparse <- function(elist, sparse_rows = NULL) {
   check_if_imputed(elist)
   sparse_rows <- sparse_rows %||% get_sparse_rows(elist)
+  validate_row_indices(elist, sparse_rows, "sparse")
   elist[!sparse_rows, ]
 }
 
+# Warns (does not error) if the EList looks like it has already been imputed
+# with limpa::dpcQuant(), in which case these filters may have no effect.
 check_if_imputed <- function(elist) {
   is_imputed <- all(c("dpc", "prior.mean", "prior.sd", "prior.logFC") %in% names(elist))
   if (is_imputed) {
     cli::cli_alert_info(c(
       "EList appears to be imputed with {.fun limpa::dpcQuant} so zero variance and sparsity filtering may have no effect",
       "These filters should be run after blank filtering"
+    ))
+  }
+}
+
+# Validates user-supplied row-index vectors before filtering: the length must
+# match nrow(elist$E) and the vector must contain no NAs, since either would
+# silently produce a wrongly filtered EList. `kind` selects the error hint.
+validate_row_indices <- function(elist, row_idx, kind = c("sparse", "zero variance")) {
+  kind <- match.arg(kind)
+  getter <- c(sparse = "get_sparse_rows", "zero variance" = "get_zero_var_rows")[[kind]]
+  n <- nrow(elist$E)
+  suggest <- "Use {.fun {getter}} to get the right {kind} indices."
+
+  if (length(row_idx) != n) {
+    cli::cli_abort(c(
+      "The provided {kind} row indices have length {.val {length(row_idx)}} but the EList has {.val {n}} rows.",
+      "i" = suggest
+    ))
+  }
+  if (anyNA(row_idx)) {
+    cli::cli_abort(c(
+      "The provided {kind} row indices contain NAs and will not correctly filter the EList.",
+      "i" = suggest
     ))
   }
 }
