@@ -54,11 +54,15 @@ pak::pkg_install("vari-bbc/dapR", dependencies = TRUE)
   [`drop_blank_filtered()`](https://vari-bbc.github.io/dapR/reference/filter_blanks.md)
   : Identify and filter intensities below blank levels
 
-- [`filter_zero_var()`](https://vari-bbc.github.io/dapR/reference/filter_zero_var.md)
-  [`get_zero_var_rows()`](https://vari-bbc.github.io/dapR/reference/filter_zero_var.md)
+- [`filter_zv_sparse()`](https://vari-bbc.github.io/dapR/reference/filter_zv_sparse.md)
+  [`get_zero_var_rows()`](https://vari-bbc.github.io/dapR/reference/filter_zv_sparse.md)
+  [`filter_zero_var()`](https://vari-bbc.github.io/dapR/reference/filter_zv_sparse.md)
+  [`get_sparse_rows()`](https://vari-bbc.github.io/dapR/reference/filter_zv_sparse.md)
+  [`filter_sparse()`](https://vari-bbc.github.io/dapR/reference/filter_zv_sparse.md)
   :
 
-  Identify and filter `EList` object for zero variance peptides
+  Identify and filter `EList` object for zero variance and sparse
+  peptides
 
 ## Modelling
 

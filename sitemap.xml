@@ -16,7 +16,7 @@
 <url><loc>https://vari-bbc.github.io/dapR/reference/dot-pivot_pd_longer.html</loc></url>
 <url><loc>https://vari-bbc.github.io/dapR/reference/dot-plot_heatmap.html</loc></url>
 <url><loc>https://vari-bbc.github.io/dapR/reference/filter_blanks.html</loc></url>
-<url><loc>https://vari-bbc.github.io/dapR/reference/filter_zero_var.html</loc></url>
+<url><loc>https://vari-bbc.github.io/dapR/reference/filter_zv_sparse.html</loc></url>
 <url><loc>https://vari-bbc.github.io/dapR/reference/get_annotation_colors.html</loc></url>
 <url><loc>https://vari-bbc.github.io/dapR/reference/get_diff_abundance.html</loc></url>
 <url><loc>https://vari-bbc.github.io/dapR/reference/get_dpc.html</loc></url>

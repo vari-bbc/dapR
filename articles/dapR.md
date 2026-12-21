@@ -3,6 +3,7 @@
 ``` r
 
 library("dapR")
+library("data.table")
 library("ggplot2")
 theme_set(theme_bw(base_size = 10))
 
@@ -337,14 +338,25 @@ missing intensities.
 dim(elist_bf)
 ## [1] 1000   24
 zv <- get_zero_var_rows(elist_bf)
-DT::datatable(data.table::data.table(`Zero-variance peptides` = names(which(zv))))
+sp <- get_sparse_rows(elist_bf)
+
+display <- merge(
+  as.data.table(zv, keep.rownames = "Peptide"),
+  as.data.table(sp, keep.rownames = "Peptide")
+)[zv | sp]
+display[(zv & sp), Reason := "Zero-variance and sparsity"]
+display[(zv & !sp), Reason := "Zero-variance"]
+display[(!zv & sp), Reason := "Sparsity"]
+display[, `:=`(zv = NULL, sp = NULL)]
+
+DT::datatable(display)
 ```
 
 ``` r
 
-elist_zv <- filter_zero_var(elist_bf, zv)
+elist_zv <- filter_zv_sparse(elist_bf, zero_var_rows = zv, sparse_rows = sp)
 dim(elist_zv)
-## [1] 913  24
+## [1] 753  24
 ```
 
 ### PCA
@@ -433,20 +445,20 @@ head(dap)
 
        Contrast PG.ProteinAccessions PG.Genes NPrec   PropObs     logFC      CI.L
          <char>               <char>   <char> <num>     <num>     <num>     <num>
-    1:    A - B           Protein228  Gene228     4 0.9479167  3.584590  3.249482
-    2:    A - B           Protein250  Gene250     4 0.8645833 -3.665754 -4.022969
-    3:    A - B           Protein181  Gene181     4 0.7291667  3.517270  3.174346
-    4:    A - B           Protein168  Gene168     4 0.8750000  3.348812  3.015205
-    5:    A - B           Protein144  Gene144     4 0.6770833  3.720343  3.340986
-    6:    A - B           Protein247  Gene247     4 0.8645833  3.654735  3.275146
+    1:    A - B           Protein228  Gene228     4 0.9479167  3.591506  3.249665
+    2:    A - B           Protein149  Gene149     4 0.6250000  4.260722  3.847772
+    3:    A - B           Protein144  Gene144     4 0.6770833  3.777534  3.410293
+    4:    A - B           Protein181  Gene181     4 0.7291667  3.522712  3.175498
+    5:    A - B           Protein250  Gene250     4 0.8645833 -3.686049 -4.055832
+    6:    A - B           Protein168  Gene168     4 0.8750000  3.363375  3.020744
             CI.R   AveExpr         t      P.Value    adj.P.Val        B
            <num>     <num>     <num>        <num>        <num>    <num>
-    1:  3.919697  9.199781  21.86943 1.129177e-19 2.811650e-17 34.96176
-    2: -3.308539 10.025360 -20.98049 3.542282e-19 2.982431e-17 33.80494
-    3:  3.860194  7.798742  20.96958 3.593291e-19 2.982431e-17 33.73920
-    4:  3.682419  7.353510  20.52285 6.488891e-19 4.039335e-17 33.19616
-    5:  4.099700  6.689496  20.05011 1.227919e-18 6.115038e-17 32.46541
-    6:  4.034324  9.832364  19.68448 2.029212e-18 8.421232e-17 32.08990
+    1:  3.933347  9.199023  21.50532 3.794968e-19 5.270034e-17 33.77677
+    2:  4.673671  6.534363  21.11927 6.171624e-19 5.270034e-17 33.10491
+    3:  4.144775  6.695020  21.05477 6.699196e-19 5.270034e-17 33.09712
+    4:  3.869926  7.799637  20.76695 9.686059e-19 5.714775e-17 32.78273
+    5: -3.316267 10.024268 -20.40366 1.552646e-18 7.328488e-17 32.35760
+    6:  3.706005  7.353741  20.09287 2.338480e-18 9.198022e-17 31.94345
 
 ``` r
 
@@ -456,28 +468,28 @@ head(dap_annot)
 
        Contrast PG.ProteinAccessions PG.Genes NPrec   PropObs     logFC      CI.L
          <char>               <char>   <char> <num>     <num>     <num>     <num>
-    1:    A - B           Protein228  Gene228     4 0.9479167  3.584590  3.249482
-    2:    A - B           Protein250  Gene250     4 0.8645833 -3.665754 -4.022969
-    3:    A - B           Protein181  Gene181     4 0.7291667  3.517270  3.174346
-    4:    A - B           Protein168  Gene168     4 0.8750000  3.348812  3.015205
-    5:    A - B           Protein144  Gene144     4 0.6770833  3.720343  3.340986
-    6:    A - B           Protein247  Gene247     4 0.8645833  3.654735  3.275146
+    1:    A - B           Protein228  Gene228     4 0.9479167  3.591506  3.249665
+    2:    A - B           Protein149  Gene149     4 0.6250000  4.260722  3.847772
+    3:    A - B           Protein144  Gene144     4 0.6770833  3.777534  3.410293
+    4:    A - B           Protein181  Gene181     4 0.7291667  3.522712  3.175498
+    5:    A - B           Protein250  Gene250     4 0.8645833 -3.686049 -4.055832
+    6:    A - B           Protein168  Gene168     4 0.8750000  3.363375  3.020744
             CI.R   AveExpr         t      P.Value    adj.P.Val        B       absFC
            <num>     <num>     <num>        <num>        <num>    <num>       <num>
-    1:  3.919697  9.199781  21.86943 1.129177e-19 2.811650e-17 34.96176 11.99689824
-    2: -3.308539 10.025360 -20.98049 3.542282e-19 2.982431e-17 33.80494  0.07879489
-    3:  3.860194  7.798742  20.96958 3.593291e-19 2.982431e-17 33.73920 11.44995637
-    4:  3.682419  7.353510  20.52285 6.488891e-19 4.039335e-17 33.19616 10.18809037
-    5:  4.099700  6.689496  20.05011 1.227919e-18 6.115038e-17 32.46541 13.18059105
-    6:  4.034324  9.832364  19.68448 2.029212e-18 8.421232e-17 32.08990 12.59461239
+    1:  3.933347  9.199023  21.50532 3.794968e-19 5.270034e-17 33.77677 12.05454858
+    2:  4.673671  6.534363  21.11927 6.171624e-19 5.270034e-17 33.10491 19.16924447
+    3:  4.144775  6.695020  21.05477 6.699196e-19 5.270034e-17 33.09712 13.71358486
+    4:  3.869926  7.799637  20.76695 9.686059e-19 5.714775e-17 32.78273 11.49322729
+    5: -3.316267 10.024268 -20.40366 1.552646e-18 7.328488e-17 32.35760  0.07769421
+    6:  3.706005  7.353741  20.09287 2.338480e-18 9.198022e-17 31.94345 10.29145142
        sg.P.Val    uniprot
           <num>     <char>
     1:        0 Protein228
-    2:        0 Protein250
-    3:        0 Protein181
-    4:        0 Protein168
-    5:        0 Protein144
-    6:        0 Protein247
+    2:        0 Protein149
+    3:        0 Protein144
+    4:        0 Protein181
+    5:        0 Protein250
+    6:        0 Protein168
 
 When the data has not been annotated with a “gene” column, the volcano
 plotter will fallback to the genes column that was in the input data or
@@ -544,33 +556,34 @@ proteomics.” *Bioinformatics*, **39**(5), btad200.
     [1] stats     graphics  grDevices utils     datasets  methods   base
 
     other attached packages:
-    [1] collapse_2.1.9  patchwork_1.3.2 ggplot2_4.0.5   dapR_0.0.0.9000
+    [1] collapse_2.1.9      patchwork_1.3.2     ggplot2_4.0.5
+    [4] data.table_1.18.6.1 dapR_0.0.0.9000
 
     loaded via a namespace (and not attached):
      [1] KEGGREST_1.52.2      gtable_0.3.6         bslib_0.12.0
-     [4] xfun_0.63            htmlwidgets_1.6.4    processx_3.10.0
+     [4] xfun_0.64            htmlwidgets_1.6.4    processx_3.10.0
      [7] ggrepel_0.9.8        Biobase_2.72.0       limpa_1.4.2
     [10] callr_3.8.0          ps_1.9.3             crosstalk_1.2.2
     [13] vctrs_0.7.4          tools_4.6.2          generics_0.1.4
     [16] stats4_4.6.2         parallel_4.6.2       AnnotationDbi_1.74.0
     [19] RSQLite_3.54.1       blob_1.3.0           pheatmap_1.0.13
-    [22] data.table_1.18.6.1  RColorBrewer_1.1-3   S7_1.0.1
-    [25] S4Vectors_0.50.3     pals_1.10            lifecycle_1.0.5
-    [28] compiler_4.6.2       farver_2.1.2         Biostrings_2.80.2
-    [31] statmod_1.5.3        ggforce_0.6.0        mapproj_1.2.12
-    [34] Seqinfo_1.2.0        sass_0.5.0           htmltools_0.5.9
-    [37] maps_3.4.4           yaml_2.3.12          jquerylib_0.1.4
-    [40] pillar_1.11.1        crayon_1.5.3         MASS_7.3-66
-    [43] DT_0.34.0            cachem_1.1.0         limma_3.68.5
-    [46] org.Hs.eg.db_3.23.1  tidyselect_1.2.1     digest_0.6.39
-    [49] stringi_1.8.9        labeling_0.4.3       polyclip_1.10-7
-    [52] fastmap_1.2.0        grid_4.6.2           colorspace_2.1-4
-    [55] cli_3.6.6            magrittr_2.0.5       dichromat_2.0-1
-    [58] withr_3.0.3          scales_1.4.0         bit64_4.8.6
-    [61] rmarkdown_2.32       XVector_0.52.0       httr_1.4.9
-    [64] matrixStats_1.6.0    bit_4.6.0            otel_0.3.0
-    [67] png_0.1-9            memoise_2.0.1        evaluate_1.0.5
-    [70] knitr_1.52           IRanges_2.46.0       rlang_1.3.0
-    [73] Rcpp_1.1.2           glue_1.8.1           DBI_1.4.0
-    [76] tweenr_2.0.3         BiocGenerics_0.58.1  jsonlite_2.0.0
-    [79] sgpv_1.1.0           R6_2.6.1            
+    [22] RColorBrewer_1.1-3   S7_1.0.1             S4Vectors_0.50.3
+    [25] pals_1.10            lifecycle_1.0.5      compiler_4.6.2
+    [28] farver_2.1.2         Biostrings_2.80.2    statmod_1.5.3
+    [31] ggforce_0.6.0        mapproj_1.2.12       Seqinfo_1.2.0
+    [34] sass_0.5.0           htmltools_0.5.9      maps_3.4.4
+    [37] yaml_2.3.12          jquerylib_0.1.4      pillar_1.11.1
+    [40] crayon_1.5.3         MASS_7.3-66          DT_0.34.0
+    [43] cachem_1.1.0         limma_3.68.5         org.Hs.eg.db_3.23.1
+    [46] tidyselect_1.2.1     digest_0.6.39        stringi_1.8.9
+    [49] labeling_0.4.3       polyclip_1.10-7      fastmap_1.2.0
+    [52] grid_4.6.2           colorspace_2.1-4     cli_3.6.6
+    [55] magrittr_2.0.5       dichromat_2.0-1      withr_3.0.3
+    [58] scales_1.4.0         bit64_4.8.6          rmarkdown_2.32
+    [61] XVector_0.52.0       httr_1.4.9           matrixStats_1.6.0
+    [64] bit_4.6.0            otel_0.3.0           png_0.1-9
+    [67] memoise_2.0.1        evaluate_1.0.5       knitr_1.52
+    [70] IRanges_2.46.0       rlang_1.3.0          Rcpp_1.1.2
+    [73] glue_1.8.1           DBI_1.4.0            tweenr_2.0.3
+    [76] BiocGenerics_0.58.1  jsonlite_2.0.0       sgpv_1.1.0
+    [79] R6_2.6.1            
