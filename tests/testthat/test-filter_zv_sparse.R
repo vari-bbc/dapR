@@ -80,10 +80,8 @@ test_that("filter_zv_sparse computes the missing index set when only one is supp
     zero_var_rows = expected_zero_var
   )
   expect_equal(rownames(filtered$E), c("p1", "p2"))
-})
 
-test_that("filter_zv_sparse computes the missing index set when only one is supplied", {
-  # Only zero-variance indices supplied: sparse rows must still be computed.
+  # Only sparse indices supplied: zero-variance rows must still be computed.
   filtered <- filter_zv_sparse(
     sp_elist,
     sparse_rows = expected_sparse
