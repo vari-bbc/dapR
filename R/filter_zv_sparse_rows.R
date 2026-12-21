@@ -25,8 +25,8 @@
 filter_zv_sparse <- function(elist, zero_var_rows = NULL, sparse_rows = NULL) {
   check_if_imputed(elist)
   sp_idx <- sparse_rows %||% get_sparse_rows(elist)
-  zv_idx <- zero_var_rows %||% get_zero_var_rows(elist)
   validate_row_indices(elist, sp_idx, "sparse")
+  zv_idx <- zero_var_rows %||% get_zero_var_rows(elist)
   validate_row_indices(elist, zv_idx, "zero variance")
   elist[!(sp_idx | zv_idx), ]
 }
