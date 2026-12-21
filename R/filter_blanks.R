@@ -64,7 +64,6 @@ filter_blanks <- function(input_data, re_blank, fc_threshold = 3) {
 
 #' @rdname filter_blanks
 #'
-#' @inheritParams filter_blanks
 #' @param is_batched Whether the data contains batches
 #' @param .solo Whether `get_blank_drop_table()` was called directly (`TRUE`)
 #' or through `filter_blanks()` (`FALSE`). Internally used for formatting alerts.
@@ -134,8 +133,6 @@ get_blank_drop_table <- function(input_data, re_blank, fc_threshold = 3, is_batc
 
 #' @rdname filter_blanks
 #'
-#' @inheritParams filter_blanks input_data
-#' @inheritParams get_blank_drop_table is_batched
 #' @param blanks Vector of blank samples
 #' @param drop_table `data.table` of data points that don't meet the blank fold
 #' threshold from `get_blank_drop_table()`
