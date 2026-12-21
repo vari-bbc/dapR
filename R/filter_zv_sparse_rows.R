@@ -24,9 +24,9 @@
 #' @export
 filter_zv_sparse <- function(elist, zero_var_rows = NULL, sparse_rows = NULL) {
   check_if_imputed(elist)
-  sp_idx <- sparse_rows %||% get_zero_var_rows(elist)
-  zv_idx <- zero_var_rows %||% get_sparse_rows(elist)
-  elist[!(union(sp_idx, zv_idx)), ]
+  sp_idx <- sparse_rows %||% get_sparse_rows(elist)
+  zv_idx <- zero_var_rows %||% get_zero_var_rows(elist)
+  elist[!(sp_idx | zv_idx), ]
 }
 
 #' @rdname filter_zv_sparse
