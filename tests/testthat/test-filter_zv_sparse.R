@@ -124,6 +124,17 @@ test_that("filter_* with na idx", {
   )
 })
 
+test_that("row indices must be logical", {
+  expect_error(
+    filter_sparse(sp_elist, sparse_rows = rep(1L, 6)),
+    "must be a logical vector"
+  )
+  expect_error(
+    filter_zero_var(sp_elist, zero_var_rows = rep("TRUE", 6)),
+    "must be a logical vector"
+  )
+})
+
 test_that("row indices with wrong length error", {
   expect_error(
     filter_sparse(sp_elist, sparse_rows = c(TRUE, FALSE)),

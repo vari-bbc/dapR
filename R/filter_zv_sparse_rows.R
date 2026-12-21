@@ -93,14 +93,22 @@ check_if_imputed <- function(elist) {
   }
 }
 
-# Validates user-supplied row-index vectors before filtering: the length must
-# match nrow(elist$E) and the vector must contain no NAs, since either would
-# silently produce a wrongly filtered EList. `kind` selects the error hint.
+# Validates user-supplied row-index vectors before filtering: the vector must
+# be logical, its length must match nrow(elist$E), and it must contain no NAs,
+# since any of these would silently produce a wrongly filtered EList. `kind`
+# selects the error hint.
 validate_row_indices <- function(elist, row_idx, kind = c("sparse", "zero variance")) {
   kind <- match.arg(kind)
   getter <- c(sparse = "get_sparse_rows", "zero variance" = "get_zero_var_rows")[[kind]]
   n <- nrow(elist$E)
   suggest <- "Use {.fun {getter}} to get the right {kind} indices."
+
+  if (!is.logical(row_idx)) {
+    cli::cli_abort(c(
+      "The provided {kind} row indices must be a logical vector, not {.type {row_idx}}.",
+      "i" = suggest
+    ))
+  }
 
   if (length(row_idx) != n) {
     cli::cli_abort(c(
