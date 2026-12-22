@@ -4,3 +4,9 @@ air.toml
 jarl.toml
 flake.*
 pkgdown
+^docs$
+^pres$
+^\.envrc$
+^\.direnv$
+^\.github$
+^\.R$
