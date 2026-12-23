@@ -24,7 +24,7 @@ Read and validate the config file
 Supported config fields described below. They must appear in the config YAML
 with the same nested structure as seen in this guide.
 \itemize{
-\item \code{project}: \strong{REQUIRED}, project name and ID number
+\item \code{project}:
 \itemize{
 \item \code{name}: \strong{REQUIRED}, project name and ID number
 \item \code{processor}: \strong{REQUIRED}, the tool used to produce the raw data ("Spectronaut" or "Proteome Discoverer")
@@ -61,7 +61,7 @@ plots. If blank samples have the string "PB" identifying them, set to
 }
 \item \code{analysis}: Analysis configuration
 \itemize{
-\item \code{protein_level}: \strong{REQUIRED}, whethre this analysis is at the protein level instead of the peptide level
+\item \code{protein_level}: \strong{REQUIRED}, whether this analysis is at the protein level instead of the peptide level
 \item \code{custom_plotting_order}: An array containing all the Groups or
 condition labels in the order they should be factored for plotting. Use
 "R.Condition" to identify group labels over "R.FileName" with Spectronaut

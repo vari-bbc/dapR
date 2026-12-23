@@ -4,7 +4,7 @@
 #' Supported config fields described below. They must appear in the config YAML
 #' with the same nested structure as seen in this guide.
 #'
-#'  - `project`: **REQUIRED**, project name and ID number
+#'  - `project`:
 #'    - `name`: **REQUIRED**, project name and ID number
 #'    - `processor`: **REQUIRED**, the tool used to produce the raw data ("Spectronaut" or "Proteome Discoverer")
 #'    - `seed`: optional, store a seed to set across the project
@@ -36,7 +36,7 @@
 #'    - `excluded_samples`: Full sample names of samples to exclude. **Not** a regular expression.
 #'
 #'  - `analysis`: Analysis configuration
-#'    - `protein_level`: **REQUIRED**, whethre this analysis is at the protein level instead of the peptide level
+#'    - `protein_level`: **REQUIRED**, whether this analysis is at the protein level instead of the peptide level
 #'    - `custom_plotting_order`: An array containing all the Groups or
 #'    condition labels in the order they should be factored for plotting. Use
 #'    "R.Condition" to identify group labels over "R.FileName" with Spectronaut
