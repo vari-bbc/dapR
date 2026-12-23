@@ -188,12 +188,26 @@ check_data_paths <- function(data_path) {
 #' @return None, provides errors and messages
 #' @keywords internal
 check_contrasts <- function(contrasts, print = TRUE) {
-  bad_names <- grepl("[[:alnum:]]-|-[[:alnum:]]|,", contrasts)
-  if (any(bad_names)) {
+  end_dash <- vapply(contrasts, \(x) endsWith(trimws(x), "-"), FUN.VALUE = logical(1), USE.NAMES = FALSE)
+  parts <- strsplit(contrasts, " - ", fixed = TRUE)
+  empty_or_dashed <- vapply(parts, \(p) length(p) <= 1 || any(!nzchar(trimws(p))), FUN.VALUE = logical(1))
+  # Each group name may contain only letters, digits and underscores,
+  # with optional parentheses for delta-delta contrasts. Matches for just
+  # alphanumerics from start to end of the string once split by " - "
+  bad_parts <- vapply(
+    parts,
+    \(p) any(!grepl("^\\(?[A-Za-z0-9_]+\\)?$", trimws(p))),
+    FUN.VALUE = logical(1),
+    USE.NAMES = FALSE
+  )
+
+  bad_contrasts <- empty_or_dashed | end_dash | bad_parts
+  if (any(bad_contrasts)) {
     cli::cli_abort(c(
-      "Got badly formatted contrasts with dashes or commas in group names:",
-      "x" = "{.val {contrasts[bad_names]}}",
+      "Got badly formatted contrasts with a single group, an empty group, or invalid characters in group names:",
+      "x" = "{.val {contrasts[bad_contrasts]}}",
       "x" = "Dashes may be present only between groups to compare and must be flanked by one space",
+      "i" = "Contrasts must be in the form 'A - B'",
       "i" = "Replace all dashes in contrast group names to underscore '_', leaving dashes only to represent a contrast",
       "i" = "{.fun read_data} will replace these dashes and commas with underscores, depending on the {.field sample_parsing} regular expressions provided"
     ))
