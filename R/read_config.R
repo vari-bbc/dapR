@@ -54,8 +54,10 @@
 #'    intensity below which that data point is dropped.
 #'    - `treat_fold_change_threshold`: **REQUIRED**, the absolute fold-change
 #'    threshold used to define second-generation p-values
-#'    - `organism_annotation_package`: Genome-wide annotation for the species
-#'    e.g. "org.Hs.eg.db" for Human.
+#'    - `annotate_genes`: **REQUIRED**, Whether to add gene annotation using the `organism_annotation_package` database
+#'    - `organism_annotation_package`: **REQUIRED IF** `annotate_genes` is
+#'    `TRUE`, genome-wide annotation for the species e.g. "org.Hs.eg.db" for
+#'    Human.
 #'    - `organism_keytype`, `organism_column`: The keytypes used to query the
 #'    annotation package. See `?annotate_results()`
 #'

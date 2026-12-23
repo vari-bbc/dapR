@@ -77,8 +77,10 @@ threshold between an experimental sample's intensity and a blank's
 intensity below which that data point is dropped.
 \item \code{treat_fold_change_threshold}: \strong{REQUIRED}, the absolute fold-change
 threshold used to define second-generation p-values
-\item \code{organism_annotation_package}: Genome-wide annotation for the species
-e.g. "org.Hs.eg.db" for Human.
+\item \code{annotate_genes}: \strong{REQUIRED}, Whether to add gene annotation using the \code{organism_annotation_package} database
+\item \code{organism_annotation_package}: \strong{REQUIRED IF} \code{annotate_genes} is
+\code{TRUE}, genome-wide annotation for the species e.g. "org.Hs.eg.db" for
+Human.
 \item \code{organism_keytype}, \code{organism_column}: The keytypes used to query the
 annotation package. See \code{?annotate_results()}
 }

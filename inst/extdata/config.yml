@@ -57,6 +57,7 @@ analysis:
     - "(A - C) - (B - D)"       # for delta-delta contrasts
   blank_fold_change_threshold: 3
   treat_fold_change_threshold: 1.25
+  annotate_genes: TRUE
   organism_annotation_package: "org.Hs.eg.db"
   organism_keytype: "UNIPROT"
   organism_column: "SYMBOL"
