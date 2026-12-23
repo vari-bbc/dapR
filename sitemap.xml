@@ -6,9 +6,11 @@
 <url><loc>https://vari-bbc.github.io/dapR/articles/index.html</loc></url>
 <url><loc>https://vari-bbc.github.io/dapR/authors.html</loc></url>
 <url><loc>https://vari-bbc.github.io/dapR/index.html</loc></url>
+<url><loc>https://vari-bbc.github.io/dapR/reference/CONFIG_SCHEMA.html</loc></url>
 <url><loc>https://vari-bbc.github.io/dapR/reference/annotate_results.html</loc></url>
 <url><loc>https://vari-bbc.github.io/dapR/reference/check_contrasts.html</loc></url>
 <url><loc>https://vari-bbc.github.io/dapR/reference/check_data_paths.html</loc></url>
+<url><loc>https://vari-bbc.github.io/dapR/reference/check_required_fields.html</loc></url>
 <url><loc>https://vari-bbc.github.io/dapR/reference/check_values.html</loc></url>
 <url><loc>https://vari-bbc.github.io/dapR/reference/count_annotations.html</loc></url>
 <url><loc>https://vari-bbc.github.io/dapR/reference/dot-count_blanks.html</loc></url>
@@ -20,8 +22,10 @@
 <url><loc>https://vari-bbc.github.io/dapR/reference/get_annotation_colors.html</loc></url>
 <url><loc>https://vari-bbc.github.io/dapR/reference/get_diff_abundance.html</loc></url>
 <url><loc>https://vari-bbc.github.io/dapR/reference/get_dpc.html</loc></url>
+<url><loc>https://vari-bbc.github.io/dapR/reference/get_field.html</loc></url>
 <url><loc>https://vari-bbc.github.io/dapR/reference/get_median_by_condition.html</loc></url>
 <url><loc>https://vari-bbc.github.io/dapR/reference/index.html</loc></url>
+<url><loc>https://vari-bbc.github.io/dapR/reference/is_field_missing.html</loc></url>
 <url><loc>https://vari-bbc.github.io/dapR/reference/make_elist.html</loc></url>
 <url><loc>https://vari-bbc.github.io/dapR/reference/pca.html</loc></url>
 <url><loc>https://vari-bbc.github.io/dapR/reference/plot_abundance_heatmap.html</loc></url>
