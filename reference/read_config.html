@@ -75,7 +75,7 @@
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>Supported config fields described below. They must appear in the config YAML
-with the same nested structure as seen in this guide.</p><ul><li><p><code>project</code>: <strong>REQUIRED</strong>, project name and ID number</p><ul><li><p><code>name</code>: <strong>REQUIRED</strong>, project name and ID number</p></li>
+with the same nested structure as seen in this guide.</p><ul><li><p><code>project</code>:</p><ul><li><p><code>name</code>: <strong>REQUIRED</strong>, project name and ID number</p></li>
 <li><p><code>processor</code>: <strong>REQUIRED</strong>, the tool used to produce the raw data ("Spectronaut" or "Proteome Discoverer")</p></li>
 <li><p><code>seed</code>: optional, store a seed to set across the project</p></li>
 </ul></li>
@@ -102,7 +102,7 @@ plots. If blank samples have the string "PB" identifying them, set to
 <li><p><code>re_pair</code>: pair identifier, <strong>REQUIRED IF</strong> data are paired</p></li>
 <li><p><code>excluded_samples</code>: Full sample names of samples to exclude. <strong>Not</strong> a regular expression.</p></li>
 </ul></li>
-<li><p><code>analysis</code>: Analysis configuration</p><ul><li><p><code>protein_level</code>: <strong>REQUIRED</strong>, whethre this analysis is at the protein level instead of the peptide level</p></li>
+<li><p><code>analysis</code>: Analysis configuration</p><ul><li><p><code>protein_level</code>: <strong>REQUIRED</strong>, whether this analysis is at the protein level instead of the peptide level</p></li>
 <li><p><code>custom_plotting_order</code>: An array containing all the Groups or
 condition labels in the order they should be factored for plotting. Use
 "R.Condition" to identify group labels over "R.FileName" with Spectronaut
@@ -118,8 +118,10 @@ threshold between an experimental sample's intensity and a blank's
 intensity below which that data point is dropped.</p></li>
 <li><p><code>treat_fold_change_threshold</code>: <strong>REQUIRED</strong>, the absolute fold-change
 threshold used to define second-generation p-values</p></li>
-<li><p><code>organism_annotation_package</code>: Genome-wide annotation for the species
-e.g. "org.Hs.eg.db" for Human.</p></li>
+<li><p><code>annotate_genes</code>: <strong>REQUIRED</strong>, Whether to add gene annotation using the <code>organism_annotation_package</code> database</p></li>
+<li><p><code>organism_annotation_package</code>: <strong>REQUIRED IF</strong> <code>annotate_genes</code> is
+<code>TRUE</code>, genome-wide annotation for the species e.g. "org.Hs.eg.db" for
+Human.</p></li>
 <li><p><code>organism_keytype</code>, <code>organism_column</code>: The keytypes used to query the
 annotation package. See <code>?annotate_results()</code></p></li>
 </ul></li>

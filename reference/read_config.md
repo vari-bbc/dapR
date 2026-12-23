@@ -30,7 +30,7 @@ yaml list object if validated, error if not
 Supported config fields described below. They must appear in the config
 YAML with the same nested structure as seen in this guide.
 
-- `project`: **REQUIRED**, project name and ID number
+- `project`:
 
   - `name`: **REQUIRED**, project name and ID number
 
@@ -85,7 +85,7 @@ YAML with the same nested structure as seen in this guide.
 
 - `analysis`: Analysis configuration
 
-  - `protein_level`: **REQUIRED**, whethre this analysis is at the
+  - `protein_level`: **REQUIRED**, whether this analysis is at the
     protein level instead of the peptide level
 
   - `custom_plotting_order`: An array containing all the Groups or
@@ -109,8 +109,12 @@ YAML with the same nested structure as seen in this guide.
   - `treat_fold_change_threshold`: **REQUIRED**, the absolute
     fold-change threshold used to define second-generation p-values
 
-  - `organism_annotation_package`: Genome-wide annotation for the
-    species e.g. "org.Hs.eg.db" for Human.
+  - `annotate_genes`: **REQUIRED**, Whether to add gene annotation using
+    the `organism_annotation_package` database
+
+  - `organism_annotation_package`: **REQUIRED IF** `annotate_genes` is
+    `TRUE`, genome-wide annotation for the species e.g. "org.Hs.eg.db"
+    for Human.
 
   - `organism_keytype`, `organism_column`: The keytypes used to query
     the annotation package. See `?annotate_results()`
