@@ -207,6 +207,7 @@ check_required_fields <- function(config, schema) {
   )
   cli::cli_abort(c("Required fields found missing:", missing_fields))
 }
+
 #' @rdname read_config
 #'
 #' @param config Named list config from `yaml::read_yaml()`
@@ -223,9 +224,7 @@ validate_config <- function(config) {
   supported_processors <- c("Spectronaut", "Proteome Discoverer")
   supported_error <- "Should be {.or {supported_processors}}"
   processor <- config$project$processor
-  if (is.null(processor)) {
-    cli::cli_abort(c("Data processor not specified.", supported_error))
-  } else if (processor %notin% supported_processors) {
+  if (processor %notin% supported_processors) {
     cli::cli_abort(c("{.str {processor}} is not supported", supported_error))
   }
 
