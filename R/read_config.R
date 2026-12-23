@@ -70,6 +70,142 @@ read_config <- function(yaml_file) {
   validate_config(config)
 }
 
+#' Check whether a schema field is missing or of the wrong type
+#'
+#' @details
+#' Evaluates a single record from a config schema (see `CONFIG_SCHEMA`) against
+#' a loaded yaml config. The value is looked up with `get_field()`, so a dotted
+#' `field` such as `paths.data.raw_file` traverses the nested config list.
+#'
+#' A value counts as empty if it is `NULL`, has length zero, or is a character
+#' vector containing an empty string (`""`); `FALSE` and `0` are valid
+#' values, not indications of empty ones.
+#'
+#' The field is flagged as missing with `TRUE` when:
+#' - it's present but its class does not match the record's `type`, checked
+#'   with `is()`, regardless of whether the field is required.
+#' - it is empty and unconditionally required (`required = TRUE` with no
+#'   `dep`); or
+#' - it is empty, `required = TRUE`, and its `dep` condition is met, i.e.
+#'   `get_field(dep$key, config)` is `identical()` to `dep$value`.
+#'
+#' The field is marked as not missing with `FALSE` for optional fields,
+#' non-missing fields, and empty fields whose dependency condition is not met.
+#'
+#' @param x One config schema list element containing:
+#'   * `field`: full field name with levels delineated by dots, e.g. `project.name`
+#'   * `required`: `TRUE` or `FALSE`
+#'   * `type`: expected class, one of `"character"`, `"integer"`, `"numeric"`,
+#'     or `"logical"` (checked with `is()`)
+#'   * `dep` (optional): a list with `key` (dotted field name) and `value`
+#'     (the value that field must have for this field to be required)
+#'   * `err`: message used in the return value's name when the field is flagged
+#' @param config The loaded config as a nested list, e.g. from `yaml::yaml.load_file()`
+#'
+#' @return A named logical of length one. `TRUE` if the field should be
+#'   flagged, `FALSE` otherwise. The name is the field name when not flagged,
+#'   or a `cli` message of the form `"{.val <field>}: <err>"` (or
+#'   `"<field>: expected <type>, got <class>"` for a type mismatch) when
+#'   flagged, so callers such as `check_required_fields()` can report all
+#'   problems together.
+#'
+#' @keywords internal
+is_field_missing <- function(x, config) {
+  val <- get_field(x$field, config)
+  # `""` (and empty vectors) count as missing, not present
+  is_empty <- is.null(val) || length(val) == 0L || (is.character(val) && any(!nzchar(val)))
+  if (!is_empty && !is(val, x$type)) {
+    msg <- sprintf("{.val %s}: expected %s, got %s", x$field, x$type, class(val)[1])
+    return(setNames(TRUE, msg))
+  }
+
+  # not required or not missing -> NOT missing
+  if (!isTRUE(x$required) || !is_empty) {
+    return(setNames(FALSE, x$field))
+  }
+
+  # missing with no dependency clause -> IS missing
+  if (is.null(x$dep)) {
+    return(setNames(TRUE, sprintf("{.val %s}: %s", x$field, x$err)))
+  }
+
+  # missing with unmet dependency clause -> IS missing
+  condition_met <- identical(get_field(x$dep[["key"]], config), x$dep[["value"]])
+  if (!condition_met) {
+    return(setNames(FALSE, x$field))
+  }
+  setNames(TRUE, sprintf("{.val %s}: %s", x$field, x$err))
+}
+
+#' Check that a config field including child fields are present
+#'
+#' @details
+#' Given a config field, it starts at the full config checking that each of the
+#' fields levels are present. For example, with
+#' `get_field('paths.data.raw_file', cfg)`, where `cfg` is the loaded user
+#' config, it checks that `paths` is present in config, `data` is present under
+#' `paths` and that `raw_file` is present under `data`, ensuring that each
+#' field level is present. This nested call is done with `Reduce()` and is
+#' equivalent to
+#' `field_checker(cfg, 'paths') |> field_checker('data') |> field_checker('raw_file')`.
+#'
+#' @param field a full config field such as `project.name` or
+#' `paths.data.raw_file`. All child fields are checked.
+#' @param config The user config as loaded yaml list
+#' @return The value of the lowest level field
+#'
+#' @keywords internal
+#' @examples
+#' cfg_file <- list.files(file.path(system.file(package = "dapR"), "extdata"), pattern = "config.yml", full.names = TRUE)
+#' cfg <- yaml::yaml.load_file(cfg_file)
+#' dapR:::get_field('project.name', cfg)
+#' dapR:::get_field('paths.data', cfg) # gets the `data` list
+#' dapR:::get_field('paths.data.raw_file', cfg)
+get_field <- function(field, config) {
+  field_elements <- strsplit(field, ".", fixed = TRUE)[[1]]
+  Reduce(field_checker, field_elements, init = config)
+}
+
+#' @rdname get_field
+#' @param current_subfield a field element from the config. With `paths.data.raw_file`
+#' it can be the full config object, the `paths` list, or the `data` list.
+#' @param key The key of the `current_subfield` to check and return
+field_checker <- function(current_subfield, key) {
+  if (is.list(current_subfield) && key %in% names(current_subfield)) {
+    current_subfield[[key]]
+  } else {
+    NULL
+  }
+}
+
+
+#' Check that provided config meets presence and type requirements
+#'
+#' @details
+#' Runs `is_field_missing()` on every required field from `CONFIG_SCHEMA` and
+#' collects the missing or wrong type fields. The boolean vector of missing
+#' status is named with the field name and the error message for that field
+#' from the config.
+#'
+#' @param config The loaded config as a nested list, e.g. from `yaml::read_yaml()`
+#' @param schema A config schema list (`CONFIG_SCHEMA`), each with
+#' `field`, `required`, `type`, and optionally `dep` and `err`
+#'
+#' @return Invisibly `NULL` if no fields are flagged. Otherwise aborts listing
+#' every flagged field and its associated error.
+#'
+#' @keywords internal
+check_required_fields <- function(config, schema) {
+  is_missing <- sapply(schema, is_field_missing, config = config)
+  if (!any(is_missing)) {
+    return(invisible(NULL))
+  }
+  missing_fields <- setNames(
+    names(is_missing)[which(is_missing)],
+    rep("x", sum(is_missing))
+  )
+  cli::cli_abort(c("Required fields found missing:", missing_fields))
+}
 #' @rdname read_config
 #'
 #' @param config Named list config from `yaml::read_yaml()`
