@@ -67,6 +67,7 @@
 #' @export
 read_config <- function(yaml_file) {
   config <- yaml::read_yaml(yaml_file)
+  check_required_fields(config, CONFIG_SCHEMA)
   validate_config(config)
 }
 
