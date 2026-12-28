@@ -16,13 +16,7 @@ only non-blank samples.
 ``` r
 filter_blanks(input_data, re_blank, fc_threshold = 3)
 
-get_blank_drop_table(
-  input_data,
-  re_blank,
-  fc_threshold = 3,
-  is_batched = NULL,
-  .solo = TRUE
-)
+get_blank_drop_table(input_data, re_blank, fc_threshold = 3, .solo = TRUE)
 
 drop_blank_filtered(input_data, drop_table, blanks, is_batched)
 ```
@@ -45,10 +39,6 @@ drop_blank_filtered(input_data, drop_table, blanks, is_batched)
   Fold change threshold comparted to blanks below which data are
   filtered out
 
-- is_batched:
-
-  Whether the data contains batches
-
 - .solo:
 
   Whether `get_blank_drop_table()` was called directly (`TRUE`) or
@@ -63,6 +53,10 @@ drop_blank_filtered(input_data, drop_table, blanks, is_batched)
 - blanks:
 
   Vector of blank samples
+
+- is_batched:
+
+  Whether the data contains batches
 
 ## Value
 
