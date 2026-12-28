@@ -95,7 +95,6 @@ get_blank_drop_table <- function(input_data, re_blank, fc_threshold = 3, .solo =
     .count_blanks(drop_table, is_batched, .solo = TRUE)
   }
   list(
-    # split by Batch and blank filter on each batch data.table, referenced by .SD
     drop_table = drop_table,
     blanks = blanks
   )
