@@ -38,20 +38,9 @@ filter_blanks <- function(input_data, re_blank, fc_threshold = 3) {
   res
 }
 
-#' @rdname filter_blanks
-#'
-#' @details
-#' Informs user about the number of peptides, samples and batches that contain
-#' data below the blank fold-change threshold
-#'
-#' @param drop_table a `data.table` containing data falling below the fold-change threshold
-#' @param is_batched Whether the data contains batches
-#'
-#' @returns NONE, prints an alert with counts of peptides, samples and batches
-#'
+# Informs user about the number of peptides, samples and batches that contain
+# data below the blank fold-change threshold
 #' @importFrom collapse dapply fselect fnunique
-#'
-#' @keywords internal
 .count_blanks <- function(drop_table, is_batched, .solo) {
   count_cols <- c("Sample", "EG.PrecursorId", if (is_batched) "Batch" else NULL)
   counts <- dapply(fselect(drop_table, count_cols), fnunique)

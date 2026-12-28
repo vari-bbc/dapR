@@ -2,14 +2,11 @@
 % Please edit documentation in R/filter_blanks.R
 \name{filter_blanks}
 \alias{filter_blanks}
-\alias{.count_blanks}
 \alias{get_blank_drop_table}
 \alias{drop_blank_filtered}
 \title{Identify and filter intensities below blank levels}
 \usage{
 filter_blanks(input_data, re_blank, fc_threshold = 3)
-
-.count_blanks(drop_table, is_batched, .solo)
 
 get_blank_drop_table(input_data, re_blank, fc_threshold = 3, .solo = TRUE)
 
@@ -24,13 +21,11 @@ drop_blank_filtered(input_data, drop_table, blanks, is_batched)
 \item{fc_threshold}{Fold change threshold comparted to blanks below which
 data are filtered out}
 
-\item{drop_table}{\code{data.table} of data points that don't meet the blank fold
-threshold from \code{get_blank_drop_table()}}
-
-\item{is_batched}{Whether the data contains batches}
-
 \item{.solo}{Whether \code{get_blank_drop_table()} was called directly (\code{TRUE})
 or through \code{filter_blanks()} (\code{FALSE}). Internally used for formatting alerts.}
+
+\item{drop_table}{\code{data.table} of data points that don't meet the blank fold
+threshold from \code{get_blank_drop_table()}}
 
 \item{blanks}{Vector of blank samples}
 
@@ -39,8 +34,6 @@ or through \code{filter_blanks()} (\code{FALSE}). Internally used for formatting
 \value{
 \code{filter_blanks()}: inputData without the peptides that don't meet
 the threshold and without the blanks used for filtering
-
-NONE, prints an alert with counts of peptides, samples and batches
 
 \code{get_blank_drop_table()}: named list where \code{drop_table} is a
 data.table containing peptides below the set threshold and \code{blanks} are the
@@ -63,9 +56,4 @@ remove using \code{get_batch_drop_table()}. \code{drop_blank_filtered()} drops t
 data by joining \code{input_data} on \code{drop_table}, setting the value column of
 the match to NA and returning only non-blank samples.
 }
-\details{
-Informs user about the number of peptides, samples and batches that contain
-data below the blank fold-change threshold
-}
 \concept{qc}
-\keyword{internal}
