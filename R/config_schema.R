@@ -10,6 +10,7 @@
 #' required fields if they're not provided.
 #'
 #' @keywords internal
+#' @export
 CONFIG_SCHEMA <- list(
   list(field = "project.name", required = TRUE, type = "character", err = "Project name is necesary"),
   list(field = "project.processor", required = TRUE, type = "character", err = "Data processor not specified"),
