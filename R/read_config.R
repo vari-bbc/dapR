@@ -197,6 +197,9 @@ field_checker <- function(current_subfield, key) {
 #'
 #' @keywords internal
 check_required_fields <- function(config, schema) {
+  if (length(config) == 0 || length(schema) == 0) {
+    cli::cli_abort("Neither {.val config} nor {.val schema} should be empty")
+  }
   is_missing <- sapply(schema, is_field_missing, config = config)
   if (!any(is_missing)) {
     return(invisible(NULL))
