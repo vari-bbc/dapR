@@ -28,7 +28,7 @@ filter_blanks <- function(input_data, re_blank, fc_threshold = 3) {
   is_batched <- "Batch" %in% colnames(input_data)
 
   # get list with values to drop and the blanks
-  .c(drop_table, blanks) %=% get_blank_drop_table(input_data, re_blank, fc_threshold, .solo = FALSE, is_batched)
+  .c(drop_table, blanks) %=% get_blank_drop_table(input_data, re_blank, fc_threshold, .solo = FALSE)
   if (nrow(drop_table) == 0) {
     cli::cli_alert_info("No blanks were filtered. Returning input data")
     return(input_data)
@@ -38,10 +38,14 @@ filter_blanks <- function(input_data, re_blank, fc_threshold = 3) {
   res
 }
 
-#' Inform user about the number of peptides, samples and batches that contain data below the blank fold-change threshold
+#' @rdname filter_blanks
+#'
+#' @details
+#' Informs user about the number of peptides, samples and batches that contain
+#' data below the blank fold-change threshold
 #'
 #' @param drop_table a `data.table` containing data falling below the fold-change threshold
-#' @inheritParams get_blank_drop_table is_batched .solo
+#' @param is_batched Whether the data contains batches
 #'
 #' @returns NONE, prints an alert with counts of peptides, samples and batches
 #'
@@ -64,7 +68,6 @@ filter_blanks <- function(input_data, re_blank, fc_threshold = 3) {
 
 #' @rdname filter_blanks
 #'
-#' @param is_batched Whether the data contains batches
 #' @param .solo Whether `get_blank_drop_table()` was called directly (`TRUE`)
 #' or through `filter_blanks()` (`FALSE`). Internally used for formatting alerts.
 #'
@@ -79,9 +82,9 @@ filter_blanks <- function(input_data, re_blank, fc_threshold = 3) {
 #' @importFrom data.table %like% %ilike% .SD
 #'
 #' @export
-get_blank_drop_table <- function(input_data, re_blank, fc_threshold = 3, is_batched = NULL, .solo = TRUE) {
+get_blank_drop_table <- function(input_data, re_blank, fc_threshold = 3, .solo = TRUE) {
   Sample <- NULL
-  is_batched <- is_batched %||% "Batch" %in% colnames(input_data)
+  is_batched <- "Batch" %in% colnames(input_data)
 
   cli::cli_progress_step("Identifying blank samples", msg_done = "Identified blank samples")
   blanks <- funique(fsubset(input_data, Sample %ilike% re_blank)[["Sample"]])
@@ -136,6 +139,7 @@ get_blank_drop_table <- function(input_data, re_blank, fc_threshold = 3, is_batc
 #' @param blanks Vector of blank samples
 #' @param drop_table `data.table` of data points that don't meet the blank fold
 #' threshold from `get_blank_drop_table()`
+#' @param is_batched Whether the data contains batches
 #'
 #' @returns `drop_blank_filtered()`: filtered `input_data` where values in
 #' `drop_table` are set to NA and blank samples removed
