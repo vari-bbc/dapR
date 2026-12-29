@@ -10,6 +10,24 @@
 #' data by joining `input_data` on `drop_table`, setting the value column of
 #' the match to NA and returning only non-blank samples.
 #'
+#' @details
+#' The subtraction between the sample intensity and max blank has a tolerance
+#' equal to `sqrt(.Machine$double.eps)` as in `all.equal()` to ensure
+#' comparison accuracy, allowing a difference to fall below the threshold up to
+#' a tolerance. Without it an effectively equal difference between sample and
+#' blank may be flagged as failing to meet the blank threshold:
+#'
+#' ```{r}
+#' val <- 15 + log2(3)
+#' max_blank <- 15
+#' fc_threshold <- log2(3)
+#' diff <- val - max_blank
+#' diff < fc_threshold # should be FALSE but is not
+#' diff - fc_threshold # because the difference is a small value under standard tolerance
+#' (tolerance <- sqrt(.Machine$double.eps))
+#' diff < (fc_threshold - tolerance)
+#' ```
+#'
 #' @param input_data `data.table` from `read_data()` (or helpers
 #' `read_proteome_discover()`/`read_spectronaut()`)
 #' @param re_blank Regular expression used to extract blank identifier
@@ -113,13 +131,14 @@ get_blank_drop_table <- function(input_data, re_blank, fc_threshold = 3, .solo =
 #' @keywords internal
 .get_batch_drop_table <- function(batch_data, blanks, fc_threshold) {
   Sample <- EG.TotalQuantity <- EG.PrecursorId <- max_blank <- NULL
+  tolerance <- sqrt(.Machine$double.eps)
   non_na_blanks <- fsubset(batch_data, Sample %in% blanks & !is.na(EG.TotalQuantity)) |>
     fgroup_by(EG.PrecursorId) |>
     fsummarize(max_blank = max(EG.TotalQuantity))
   fsubset(batch_data, Sample %notin% blanks) |>
     join(non_na_blanks, on = "EG.PrecursorId", verbose = 0) |>
     fmutate(diff = EG.TotalQuantity - max_blank) |>
-    fsubset(diff < fc_threshold)
+    fsubset(diff < (fc_threshold - tolerance))
 }
 
 #' @rdname filter_blanks

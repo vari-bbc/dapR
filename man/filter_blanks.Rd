@@ -56,4 +56,25 @@ remove using \code{get_batch_drop_table()}. \code{drop_blank_filtered()} drops t
 data by joining \code{input_data} on \code{drop_table}, setting the value column of
 the match to NA and returning only non-blank samples.
 }
+\details{
+The subtraction between the sample intensity and max blank has a tolerance
+equal to \code{sqrt(.Machine$double.eps)} as in \code{all.equal()} to ensure
+comparison accuracy, allowing a difference to fall below the threshold up to
+a tolerance. Without it an effectively equal difference between sample and
+blank may be flagged as failing to meet the blank threshold:
+
+\if{html}{\out{<div class="sourceCode r">}}\preformatted{val <- 15 + log2(3)
+max_blank <- 15
+fc_threshold <- log2(3)
+diff <- val - max_blank
+diff < fc_threshold # should be FALSE but is not
+#> [1] TRUE
+diff - fc_threshold # because the difference is a small value under standard tolerance
+#> [1] -1.776357e-15
+(tolerance <- sqrt(.Machine$double.eps))
+#> [1] 1.490116e-08
+diff < (fc_threshold - tolerance)
+#> [1] FALSE
+}\if{html}{\out{</div>}}
+}
 \concept{qc}
