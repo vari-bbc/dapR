@@ -125,7 +125,7 @@ get_blank_drop_table <- function(input_data, re_blank, fc_threshold = 3, .solo =
 #' @param batch_data Data from a single batch
 #' @param blanks Vector of blank samples
 #'
-#' @importFrom collapse fsubset fgroup_by fsummarize fmutate join
+#' @importFrom collapse fsubset fgroup_by fsummarize fmax fmutate join
 #'
 #' @concept qc
 #' @keywords internal
@@ -134,7 +134,7 @@ get_blank_drop_table <- function(input_data, re_blank, fc_threshold = 3, .solo =
   tolerance <- sqrt(.Machine$double.eps)
   non_na_blanks <- fsubset(batch_data, Sample %in% blanks & !is.na(EG.TotalQuantity)) |>
     fgroup_by(EG.PrecursorId) |>
-    fsummarize(max_blank = max(EG.TotalQuantity))
+    fsummarize(max_blank = fmax(EG.TotalQuantity))
   fsubset(batch_data, Sample %notin% blanks) |>
     join(non_na_blanks, on = "EG.PrecursorId", verbose = 0) |>
     fmutate(diff = EG.TotalQuantity - max_blank) |>
