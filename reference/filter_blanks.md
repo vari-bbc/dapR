@@ -72,3 +72,25 @@ non-blank data that gets removed.
 
 `drop_blank_filtered()`: filtered `input_data` where values in
 `drop_table` are set to NA and blank samples removed
+
+## Details
+
+The subtraction between the sample intensity and max blank has a
+tolerance equal to `sqrt(.Machine$double.eps)` as in
+[`all.equal()`](https://rdrr.io/r/base/all.equal.html) to ensure
+comparison accuracy, allowing a difference to fall below the threshold
+up to a tolerance. Without it an effectively equal difference between
+sample and blank may be flagged as failing to meet the blank threshold:
+
+    val <- 15 + log2(3)
+    max_blank <- 15
+    fc_threshold <- log2(3)
+    diff <- val - max_blank
+    diff < fc_threshold # should be FALSE but is not
+    #> [1] TRUE
+    diff - fc_threshold # because the difference is a small value under standard tolerance
+    #> [1] -1.776357e-15
+    (tolerance <- sqrt(.Machine$double.eps))
+    #> [1] 1.490116e-08
+    diff < (fc_threshold - tolerance)
+    #> [1] FALSE

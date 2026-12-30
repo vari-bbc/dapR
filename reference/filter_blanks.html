@@ -131,6 +131,26 @@ data that gets removed.</p>
 <p><code>drop_blank_filtered()</code>: filtered <code>input_data</code> where values in
 <code>drop_table</code> are set to NA and blank samples removed</p>
     </div>
+    <div class="section level2">
+    <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
+    <p>The subtraction between the sample intensity and max blank has a tolerance
+equal to <code>sqrt(.Machine$double.eps)</code> as in <code><a href="https://rdrr.io/r/base/all.equal.html" class="external-link">all.equal()</a></code> to ensure
+comparison accuracy, allowing a difference to fall below the threshold up to
+a tolerance. Without it an effectively equal difference between sample and
+blank may be flagged as failing to meet the blank threshold:</p>
+<p></p><div class="sourceCode r"><pre><code><span><span class="va">val</span> <span class="op">&lt;-</span> <span class="fl">15</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">log2</a></span><span class="op">(</span><span class="fl">3</span><span class="op">)</span></span>
+<span><span class="va">max_blank</span> <span class="op">&lt;-</span> <span class="fl">15</span></span>
+<span><span class="va">fc_threshold</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">log2</a></span><span class="op">(</span><span class="fl">3</span><span class="op">)</span></span>
+<span><span class="va">diff</span> <span class="op">&lt;-</span> <span class="va">val</span> <span class="op">-</span> <span class="va">max_blank</span></span>
+<span><span class="va">diff</span> <span class="op">&lt;</span> <span class="va">fc_threshold</span> <span class="co"># should be FALSE but is not</span></span>
+<span><span class="co">#&gt; [1] TRUE</span></span>
+<span><span class="va">diff</span> <span class="op">-</span> <span class="va">fc_threshold</span> <span class="co"># because the difference is a small value under standard tolerance</span></span>
+<span><span class="co">#&gt; [1] -1.776357e-15</span></span>
+<span><span class="op">(</span><span class="va">tolerance</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">sqrt</a></span><span class="op">(</span><span class="va">.Machine</span><span class="op">$</span><span class="va">double.eps</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] 1.490116e-08</span></span>
+<span><span class="va">diff</span> <span class="op">&lt;</span> <span class="op">(</span><span class="va">fc_threshold</span> <span class="op">-</span> <span class="va">tolerance</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] FALSE</span></span></code></pre><p></p></div>
+    </div>
 
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>
